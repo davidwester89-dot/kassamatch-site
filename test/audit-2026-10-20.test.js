@@ -23,7 +23,16 @@ test('build: privacyblok, tabellen, menu-Escape, cookieknoppen', () => {
     if (f.endsWith('.html') && s.includes('<body')) assert.ok(s.includes('<script type="module" src="/js/menu.js"></script>') || /http-equiv="refresh"/.test(s), f + ': menu.js');
     for (const m of s.matchAll(/<div class="(table-wrap|tbl)"[^>]*>\s*<table/g)) assert.match(m[0], /tabindex="0" role="region" aria-label="[^"]+"/, f + ': tabel niet focusbaar');
     assert.ok(!/<th( scope="col")?><\/th>/.test(s), f + ': lege kopcel');
-    assert.ok(!/consent-btn\[data-c=no\]\{background/.test(s), f + ': Weigeren anders gestyled');
+    if (s.includes('/js/consent.js')) {
+      assert.match(s, /role="dialog"/, f + ': cookiemuur');
+      assert.match(s, /aria-modal="true"/, f);
+      assert.match(s, /<button type="button" class="consent-btn" data-c="yes">Accepteren<\/button>/, f);
+      assert.match(s, /<button type="button" class="consent-btn" data-c="no">Alleen essentieel<\/button>/, f);
+      assert.ok(!/<a\b[^>]*\sdata-c="no"/.test(s), f + ': essentiële keuze is geen tekstlink');
+      assert.ok(!/consent-btn\[data-c=no\]\{[^}]*(?:background:none|border:0|text-decoration:underline)/.test(s), f + ': essentiële keuze is een echte knop');
+      assert.match(s, /analytics_storage:'denied'/);
+      assert.ok(!/analytics_storage:'granted'/.test(s), f + ': consent default niet al granted');
+    }
   }
   assert.match(readFileSync('dist/js/menu.js', 'utf8'), /Escape/);
 });

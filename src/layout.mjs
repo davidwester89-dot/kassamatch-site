@@ -1,7 +1,8 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { a11yTabellen } from './a11y-tabellen.mjs';
 import { GA_ID as GA_CONFIG } from './analytics.config.mjs';
-import { GA_ID_RE } from './lib/consent.js';
+import { GA_ID_RE, consentBootSource } from './lib/consent.js';
 import { networkFor } from './network.mjs';
 
 export const GA_ID = (process.env.GA_ID ?? GA_CONFIG).trim();
@@ -10,6 +11,9 @@ if (GA_ID && !GA_ID_RE.test(GA_ID)) throw new Error(`Ongeldige GA_ID "${GA_ID}"`
 export const BASE = (process.env.BASE || '').replace(/\/$/, '');
 export const PREVIEW = BASE !== '' || process.env.PREVIEW === '1';
 const G = GA_ID ? { script: ' https://www.googletagmanager.com', connect: ' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com', img: ' https://*.google-analytics.com https://www.googletagmanager.com' } : { script: '', connect: '', img: '' };
+const BOOT = GA_ID ? consentBootSource() : '';
+const BOOT_HASH = BOOT ? createHash('sha256').update(BOOT).digest('base64') : '';
+const SCRIPT_SRC = `'self'${G.script}${BOOT_HASH ? ` 'sha256-${BOOT_HASH}'` : ''}`;
 
 export const SITE = {
   name: 'KassaMatch', domain: 'https://kassamatch.nl', email: 'info@kassamatch.nl',
@@ -70,7 +74,7 @@ export function layout(p) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${G.script}; style-src 'self' 'unsafe-inline'; img-src 'self' data:${G.img}; font-src 'self'; connect-src 'self'${G.connect}; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src ${SCRIPT_SRC}; style-src 'self' 'unsafe-inline'; img-src 'self' data:${G.img}; font-src 'self'; connect-src 'self'${G.connect}; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 ${p.path === '/' ? '<meta name="impact-site-verification" value="411afa60-a00a-4d99-9260-bcdb87ad9dbe">\n<meta name="e08923fead07e26" content="c805cc3c2262098e1a99fce841da04b0" />\n' : ''}<title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
@@ -84,7 +88,7 @@ ${p.article ? `<meta property="article:published_time" content="${p.article.date
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>${CSS}</style>
-${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
+${BOOT ? `<script>${BOOT}</script>\n` : ''}${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body${hasCta ? ' class="has-cta"' : ''}${GA_ID ? ` data-ga="${GA_ID}"` : ''}${BASE ? ` data-base="${BASE}"` : ''}>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -110,6 +114,7 @@ ${networkFooter()}
 <p class="fine">© 2026 ${SITE.name}. Partnerlinks hebben nooit invloed op de volgorde of de match.</p>
 </div></footer>
 ${hasCta ? `<a class="stickycta" href="/kassa-match/" data-cta="sticky_match">${ICONS.match}<span>Bekijk jouw match in 1 minuut</span></a>` : ''}
+${GA_ID ? `<div id="km-consent" class="km-wall" role="dialog" aria-modal="true" aria-labelledby="km-consent-title" aria-describedby="km-consent-text"><div class="km-wall-card"><h2 id="km-consent-title">Cookies</h2><p id="km-consent-text">We gebruiken cookies om bezoeken te meten en de site te verbeteren. <a href="/privacy/#cookies">Privacy en cookies</a></p><div class="consent-btns"><button type="button" class="consent-btn" data-c="yes">Accepteren</button><button type="button" class="consent-btn" data-c="no">Alleen essentieel</button></div></div></div><p class="consent-status sr" role="status"></p>` : ''}
 ${['/js/menu.js', ...(GA_ID ? ['/js/consent.js'] : []), ...(p.scripts || [])].map((s) => `<script type="module" src="${s}"></script>`).join('\n')}
 </body>
 </html>`;
