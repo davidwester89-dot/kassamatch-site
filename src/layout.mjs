@@ -114,7 +114,7 @@ ${networkFooter()}
 <p class="fine">© 2026 ${SITE.name}. Partnerlinks hebben nooit invloed op de volgorde of de match.</p>
 </div></footer>
 ${hasCta ? `<a class="stickycta" href="/kassa-match/" data-cta="sticky_match">${ICONS.match}<span>Bekijk jouw match in 1 minuut</span></a>` : ''}
-${GA_ID ? `<div id="km-consent" class="km-wall" role="dialog" aria-modal="true" aria-labelledby="km-consent-title" aria-describedby="km-consent-text"><div class="km-wall-card"><h2 id="km-consent-title">Cookies</h2><p id="km-consent-text">We gebruiken cookies om bezoeken te meten en de site te verbeteren. <a href="/privacy/#cookies">Privacy en cookies</a></p><div class="consent-btns"><button type="button" class="consent-btn" data-c="yes">Accepteren</button><button type="button" class="consent-btn" data-c="no">Alleen essentieel</button></div></div></div><p class="consent-status sr" role="status"></p>` : ''}
+${GA_ID ? `<div id="km-consent" class="km-wall" role="dialog" aria-modal="true" aria-labelledby="km-consent-name km-consent-title" aria-describedby="km-consent-text"><div class="km-wall-card"><div class="km-wall-brand">${LOGO}<p id="km-consent-name">${BRAND}</p></div><h2 id="km-consent-title">Cookies</h2><p id="km-consent-text">We gebruiken cookies om bezoeken te meten en de site te verbeteren. <a href="/privacy/#cookies">Privacy en cookies</a></p><div class="consent-btns"><button type="button" class="consent-btn" data-c="yes">Accepteren</button><button type="button" class="consent-btn" data-c="no">Alleen essentieel</button></div></div></div><p class="consent-status sr" role="status"></p>` : ''}
 ${['/js/menu.js', ...(GA_ID ? ['/js/consent.js'] : []), ...(p.scripts || [])].map((s) => `<script type="module" src="${s}"></script>`).join('\n')}
 </body>
 </html>`;
