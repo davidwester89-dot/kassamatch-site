@@ -259,6 +259,8 @@ table.ptest-facts td{vertical-align:top}
 /* Netwerk-footer */
 footer.site .net{border-top:1px solid rgba(0,0,0,.1);margin-top:18px;padding-top:10px}
 footer.site .net ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
+footer.site .net li{max-width:100%;min-width:0}
+@media(max-width:599px){footer.site .net ul{gap:2px 0}footer.site .net li{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:baseline}footer.site .net li a{flex-basis:100%;padding:10px 0 0}}
 
 /* Visueel 2026-10: homepage */
 .hero{padding-block:var(--s6) var(--s5)}
