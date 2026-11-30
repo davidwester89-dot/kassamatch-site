@@ -2,9 +2,15 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
-test('privacy: lastmod in de sitemap = PRIVACY_UPDATED (2026-10-21), niet SITE.updated', async () => {
+test('privacy: lastmod in de sitemap = PRIVACY_UPDATED (2026-11-30), niet SITE.updated', async () => {
   const { PRIVACY_UPDATED } = await import('../src/privacy-avg.mjs');
-  assert.equal(PRIVACY_UPDATED, '2026-10-21');
+  assert.equal(PRIVACY_UPDATED, '2026-11-30');
   assert.match(readFileSync('src/pages.mjs', 'utf8'), /path: '\/privacy\/'[^\n]*lastmod: PRIVACY_UPDATED/);
-  if (existsSync('dist/sitemap.xml')) assert.match(readFileSync('dist/sitemap.xml', 'utf8'), /<loc>https:\/\/kassamatch\.nl\/privacy\/<\/loc><lastmod>2026-10-21<\/lastmod>/);
+  assert.match(readFileSync('src/pages.mjs', 'utf8'), /dateModified: PRIVACY_UPDATED/);
+  if (existsSync('dist/sitemap.xml')) assert.match(readFileSync('dist/sitemap.xml', 'utf8'), /<loc>https:\/\/kassamatch\.nl\/privacy\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
+  if (existsSync('dist/privacy/index.html')) {
+    const p = readFileSync('dist/privacy/index.html', 'utf8');
+    assert.match(p, /"dateModified":"2026-11-30"/);
+    assert.match(p, /Laatst bijgewerkt <time datetime="2026-11-30">30 november 2026<\/time>/);
+  }
 });
