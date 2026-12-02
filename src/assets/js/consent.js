@@ -1,5 +1,5 @@
-// Cookiemuur en Google Analytics 4. Doet niets als er geen Metings-ID is (data-ga op <body> ontbreekt).
-// gtag.js wordt pas geladen na "Accepteren". De muur staat in de layout; dit script bedient hem.
+// Cookiebanner en Google Analytics 4. Doet niets als er geen Metings-ID is (data-ga op <body> ontbreekt).
+// gtag.js wordt pas geladen na "Accepteren". De banner staat in de layout; dit script bedient hem.
 // Logica: ./lib/consent.js (getest).
 import { createConsent } from './lib/consent.js';
 
@@ -28,13 +28,9 @@ function isOpen() {
   return !!wall && !wall.hidden && !document.documentElement.classList.contains('km-consent-known');
 }
 
-function setInert(on) {
-  if (!wall) return;
-  for (const el of body.children) {
-    if (el === wall || el.tagName === 'SCRIPT' || el.classList.contains('consent-status')) continue;
-    if (on) el.setAttribute('inert', '');
-    else el.removeAttribute('inert');
-  }
+// Banner, geen muur: niets wordt inert, geen focusval. Alleen ruimte onderaan zodat de footer bereikbaar blijft.
+function setInert() {
+  if (wall && !wall.hidden) document.documentElement.style.setProperty('--consent-h', `${wall.offsetHeight}px`);
 }
 
 function hide() {
@@ -64,26 +60,11 @@ function choose(ok) {
   close();
 }
 
-function focusables() {
-  return [...wall.querySelectorAll('a[href], button:not([disabled])')];
-}
-
 function onKey(e) {
-  if (!isOpen()) return;
-  if (e.key === 'Escape') {
-    e.preventDefault();
-    e.stopPropagation();
-    if (consent.choice()) close();
-    return;
-  }
-  if (e.key !== 'Tab') return;
-  const f = focusables();
-  if (!f.length) return;
-  const first = f[0];
-  const last = f[f.length - 1];
-  const inside = wall.contains(document.activeElement);
-  if (e.shiftKey && (!inside || document.activeElement === first)) { e.preventDefault(); last.focus(); }
-  else if (!e.shiftKey && (!inside || document.activeElement === last)) { e.preventDefault(); first.focus(); }
+  // Opnieuw geopend (er is al een keuze): Escape sluit. Eerste bezoek: Escape doet niets; de banner blokkeert ook niets.
+  if (!isOpen() || e.key !== 'Escape' || !consent.choice()) return;
+  e.preventDefault();
+  close();
 }
 
 function open(focus) {
@@ -114,6 +95,7 @@ if (consent.enabled) {
       if (b) choose(b.dataset.c === 'yes');
     });
     document.addEventListener('keydown', onKey, true);
+    window.addEventListener('resize', () => setInert(true));
   }
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-consent-open], a[data-vendor], a[data-tool], a[data-cta]');

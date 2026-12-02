@@ -24,13 +24,9 @@ test('build: privacyblok, tabellen, menu-Escape, cookieknoppen', () => {
     for (const m of s.matchAll(/<div class="(table-wrap|tbl)"[^>]*>\s*<table/g)) assert.match(m[0], /tabindex="0" role="region" aria-label="[^"]+"/, f + ': tabel niet focusbaar');
     assert.ok(!/<th( scope="col")?><\/th>/.test(s), f + ': lege kopcel');
     if (s.includes('/js/consent.js')) {
-      assert.match(s, /role="dialog"/, f + ': cookiemuur');
-      assert.match(s, /aria-modal="true"/, f);
-      const start = s.indexOf('<div id="km-consent"');
-      const wall = s.slice(start, s.indexOf('class="consent-status', start));
-      assert.match(wall, /aria-labelledby="km-consent-name km-consent-title"/, f + ': toegankelijke naam');
-      assert.ok(wall.includes('<p id="km-consent-name">Kassa<b>Match</b></p>'), f + ': sitenaam in de dialoog');
-      assert.ok(wall.includes('viewBox="0 0 40 40"'), f + ': logo in de dialoog');
+      // Cookiebanner (2-12-2026), geen muur: geen dialoog, aria-modal of inert.
+      assert.ok(!/role="dialog"|aria-modal|\binert\b/.test(s), f + ': cookiemuur-markup');
+      assert.match(s, /<section id="km-consent" class="consent" aria-labelledby="km-consent-title"/, f + ': banner');
       assert.match(s, /<button type="button" class="consent-btn" data-c="yes">Accepteren<\/button>/, f);
       assert.match(s, /<button type="button" class="consent-btn" data-c="no">Alleen essentieel<\/button>/, f);
       assert.ok(!/<a\b[^>]*\sdata-c="no"/.test(s), f + ': essentiële keuze is geen tekstlink');

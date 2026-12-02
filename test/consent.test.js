@@ -131,13 +131,13 @@ test('head-stub: default denied, geen gtag.js, klasse bij bestaande keuze', () =
   const hash = createHash('sha256').update(boot).digest('base64');
   assert.ok(html.includes(`'sha256-${hash}'`), 'CSP-hash van de stub');
   assert.ok(html.includes(`<script>${boot}</script>`));
-  assert.match(html, /role="dialog" aria-modal="true" aria-labelledby="km-consent-name km-consent-title"/);
+  assert.match(html, /<section id="km-consent" class="consent" aria-labelledby="km-consent-title"/);
+  assert.doesNotMatch(html, /role="dialog"|aria-modal/);
+  assert.match(html, /data-c="no">Alleen essentieel<\/button><button type="button" class="consent-btn" data-c="yes">Accepteren<\/button>/);
   assert.match(html, /data-c="yes">Accepteren<\/button>/);
   assert.match(html, /data-c="no">Alleen essentieel<\/button>/);
-  const start = html.indexOf('<div id="km-consent"');
+  const start = html.indexOf('<section id="km-consent"');
   const wall = html.slice(start, html.indexOf('class="consent-status', start));
-  assert.ok(wall.includes(LOGO), 'dialoog gebruikt het headerlogo');
-  assert.ok(wall.includes(`<p id="km-consent-name">${BRAND}</p>`), 'dialoog toont de sitenaam uit de header');
   assert.equal(CONSENT_VERSION, 2);
   assert.ok(!html.includes('googletagmanager.com/gtag/js'));
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));

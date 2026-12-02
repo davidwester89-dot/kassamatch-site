@@ -158,26 +158,21 @@ footer.site .fine{margin-top:22px;font-size:1rem;color:var(--muted)}
 .slot{border:2px dashed #c9a96b;background:#fffbea;border-radius:var(--r);padding:12px 14px;margin:16px 0;font-size:.95rem}
 .notfound{text-align:center;padding:30px 0}.notfound .actions{justify-content:center}
 /* cookiemuur: vast, gecentreerd, pagina erachter onscherp en niet klikbaar. Geen padding op body (geen verspringing). */
-.km-wall{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:rgba(22,27,46,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.km-wall[hidden],html.km-consent-known .km-wall{display:none!important}
-.km-wall-card{width:min(34rem,100%);max-width:100%;background:#fff;color:var(--ink);border-radius:20px;padding:28px 24px 24px;box-shadow:0 24px 64px rgba(22,27,46,.28)}
-.km-wall-brand{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;margin:0 0 12px;min-width:0;max-width:100%}
-.km-wall-brand svg{width:38px;height:38px;flex:none}
-.km-wall .km-wall-brand p{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 1.25rem/1.1 var(--head);letter-spacing:-.02em;color:var(--ink)}
-.km-wall-brand b{color:var(--brand)}
-.km-wall h2{margin:0 0 8px;font-size:1rem;font-weight:700;letter-spacing:0;color:var(--muted)}
-.km-wall p{margin:0 0 20px;font-size:1.05rem;line-height:1.5}
-.km-wall .consent-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.km-wall .consent-btn{width:100%;min-width:0;min-height:48px;height:100%;padding:12px 16px;border:2px solid var(--brand);border-radius:999px;font-weight:700;line-height:1.2;text-align:center}
-.km-wall .consent-btn[data-c=yes]{background:var(--brand);color:#fff}
-.km-wall .consent-btn[data-c=yes]:hover{background:var(--brand-d);border-color:var(--brand-d);color:#fff}
-.km-wall .consent-btn[data-c=no]{background:#fff;color:var(--brand-d)}
-.km-wall .consent-btn[data-c=no]:hover{background:var(--sand);border-color:var(--brand-d);color:var(--brand-d)}
-.km-wall .consent-btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-@media(max-width:419px){.km-wall-card{padding:22px 16px 18px}.km-wall .consent-btns{grid-template-columns:1fr}}
-html:not(.km-consent-known) body>:not(.km-wall):not(script){filter:blur(6px);pointer-events:none;user-select:none}
+/* Cookiebanner (gedeeld ontwerp, alle Matchcheck-sites): onderaan, geen overlay, pagina blijft bruikbaar. "Alleen essentieel" (weigeren) en "Accepteren" even groot (min. 48px). */
+.consent{position:fixed;left:0;right:0;bottom:0;z-index:80;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px));pointer-events:none}
+.consent[hidden]{display:none!important}
+html.km-consent-known .consent{display:none!important}
+.consent-in{pointer-events:auto;box-sizing:border-box;max-width:60rem;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 28px rgba(0,0,0,.2);padding:14px 16px}
+.consent-in p{flex:1 1 22rem;margin:0;font-size:.95rem;line-height:1.45;color:inherit}
+.consent-in a{color:var(--brand-d);font-weight:600}
+.consent-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:0 0 auto}
+.consent .consent-btn{box-sizing:border-box;width:100%;min-height:48px;min-width:9rem;margin:0;padding:10px 18px;border:2px solid var(--brand);border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-weight:700;line-height:1.2;cursor:pointer}
+.consent .consent-btn:hover{background:var(--brand-d);border-color:var(--brand-d);color:#fff}
+.consent .consent-btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+html:not(.km-consent-known) body{padding-bottom:var(--consent-h,0px)}
+@media(max-width:599px){.consent-btns{flex:1 1 100%}.consent .consent-btn{min-width:0;padding:10px 8px;font-size:.95rem}}
+@media print{.consent{display:none!important}}
 main[tabindex="-1"]:focus{outline:none}
-@media print{.km-wall{display:none!important}html:not(.km-consent-known) body>:not(.km-wall):not(script){filter:none;pointer-events:auto;user-select:auto}}
 @media print{header.site,footer.site,.slot,nav.main,.presets,.mobilebar{display:none}.result{position:static}body{background:#fff}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* methode */
@@ -502,7 +497,6 @@ table.matrix td{min-width:118px}
 /* Audit 20-10-2026 (snelheid-mobiel-ux): bronlinks breken af, skiplink en consentlink 48 px, partnerlabel en voetnoten >= 15 px */
 .src a,.report a{overflow-wrap:anywhere}
 .skip:focus{min-height:48px}
-.km-wall a{display:inline-flex;align-items:center;min-height:48px;font-weight:700;color:var(--brand-d)}
 .partner{font-size:.9375rem}
 .fnote{font-size:.9375rem}
 
