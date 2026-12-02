@@ -8,7 +8,7 @@ import { vergelijkPin, besteplan, fmtEur } from './lib/kosten.js';
 import { knop } from './lib/partnerlinks.js';
 import { VRAGEN, REKEN } from './lib/match.js';
 import { HERO_ART } from './hero-art.mjs';
-import { by, bron, bronnenVan, matchCta, article, faqHtml, faqSchema, eur, hwTekst, planTekst, pinVoorbeeld, tarievenTabel, acard, methodBox, kortNaam, vlag } from './parts.mjs';
+import { by, bron, bronnenVan, matchCta, article, faqHtml, faqSchema, eur, hwTekst, planTekst, pinVoorbeeld, tarievenTabel, acard, methodBox, kortNaam, vlag, ptag, peerst, rijKnop } from './parts.mjs';
 
 const BD = [['Belastingdienst: Het kassasysteem in uw bedrijf (brochure)', 'https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/brochures_en_publicaties/uw_bedrijf_en_het_kassasysteem'], ['Belastingdienst ODB: informatie afrekensystemen', 'https://odb.belastingdienst.nl/afrekensystemen-kassa/informatie-afrekensystemen-kassa/']];
 const top = (aantal, bedrag, opts) => vergelijkPin(aantal, bedrag, opts)[0];
@@ -42,7 +42,7 @@ const NIET = {
 const homeFaq = [
   ['Wat is de goedkoopste pinautomaat?', `Dat hangt af van hoeveel je pint. Bij weinig betalingen ben je het goedkoopst uit zonder vaste kosten, zoals bij SumUp of myPOS One. Pin je veel, dan wint een vast bedrag per betaling, zoals bij CCV (€ 0,068) of myPOS Pro (€ 0,06). Zie <a href="/goedkoopste-pinautomaat/">goedkoopste pinautomaat</a>.`],
   ['Waar komen de bedragen vandaan?', 'Van de prijspagina\'s van de aanbieders zelf. Op de pagina <a href="/bronnen/">bronnen</a> staat per aanbieder de link en de datum waarop we het controleerden. Publiceert een aanbieder iets niet, dan staat er "onbekend" of "op offerte".'],
-  ['Verdient KassaMatch aan de aanbevelingen?', 'Soms. Bij een aanbieder met een partnerlink kunnen we een vergoeding krijgen als je via ons een account opent. Zo\'n link wordt bij de knoppen vermeld en telt nooit mee in de match of de volgorde.'],
+  ['Verdient KassaMatch aan de aanbevelingen?', 'Soms. Bij een aanbieder met een partnerlink kunnen we een vergoeding krijgen als je via ons een account opent. Zo\'n link wordt bij de knoppen vermeld. In overzichten staan partners bovenaan, met de tag Partner; in de match telt een partnerlink nooit mee.'],
 ];
 const ex = vergelijkPin(300, 25);
 export const home = {
@@ -62,21 +62,21 @@ ${HERO_ART}
 <ul class="trustbar">
 <li>${ICONS.kalender}<span>Tarieven gecontroleerd op <time datetime="${CHECKED}">${fmtDate(CHECKED)}</time></span></li>
 <li>${ICONS.bron}<span>Bron bij elk bedrag</span></li>
-<li>${ICONS.schild}<span>Volgorde nooit betaald</span></li>
+<li>${ICONS.schild}<span>Match altijd onafhankelijk</span></li>
 <li>${ICONS.gratis}<span>Gratis, zonder account</span></li>
 </ul>
 </section>
 <section class="sec">
 <h2>Wat kost pinnen per maand?</h2>
-<p class="sub">Voorbeeld: 300 pinbetalingen per maand van gemiddeld € 25 met een Nederlandse betaalpas. Per aanbieder het goedkoopste plan bij dit volume, goedkoopste eerst. Het pinapparaat betaal je eenmalig.</p>
-${pinVoorbeeld(300, 25)}
+<p class="sub">Voorbeeld: 300 pinbetalingen per maand van gemiddeld € 25 met een Nederlandse betaalpas. Per aanbieder het goedkoopste plan bij dit volume. Partners eerst, daarna goedkoopste eerst. Het pinapparaat betaal je eenmalig.</p>
+${pinVoorbeeld(300, 25, { partnersEerst: true })}
 <p>Bij dit voorbeeld is ${link(ex[0].id)} het goedkoopst per maand${ex[0].id === 'ccv' ? ', maar een CCV-automaat koop je vanaf € 399, plus maandelijkse kosten vanaf € 16' : ''}. Met andere aantallen kan de volgorde omdraaien. <a href="/pinautomaat-vergelijken/">Reken het uit met je eigen aantallen →</a></p>
 ${ex[0].id === 'ccv' ? bron([['CCV: pinautomaat kopen', 'https://www.ccv.eu/nl/betaaloplossingen/pinautomaten/pinautomaat-kopen']]) : ''}
 </section>
 <section class="sec tint">
 <h2>Kassasystemen op een rij</h2>
 <p class="sub">Prijs zoals de aanbieder die toont. Mplus en het volledige unTill werken op offerte.</p>
-<div class="table-wrap"><table class="data stack"><thead><tr><th scope="col">Kassasysteem</th><th scope="col">Prijs</th><th scope="col">Horeca</th><th scope="col">Winkel</th><th scope="col">Webshop of online</th></tr></thead><tbody>${['sumup', 'zettle', ...KASSA_IDS].map((id) => `<tr><th scope="row">${link(id)}</th><td data-l="Prijs">${esc(A[id].soort === 'pin' ? (id === 'sumup' ? 'Software € 0 of € 49 per maand, kassa € 399' : 'Kassa-app € 0, terminal € 199') : A[id].vanafTekst)}</td><td data-l="Horeca">${vlag(A[id].horeca ?? null)}</td><td data-l="Winkel">${vlag(A[id].winkel ?? null)}</td><td data-l="Webshop of online">${vlag(A[id].online.ja)}</td></tr>`).join('')}</tbody></table></div>
+<div class="table-wrap out"><table class="data stack"><thead><tr><th scope="col">Kassasysteem</th><th scope="col">Prijs</th><th scope="col">Horeca</th><th scope="col">Winkel</th><th scope="col">Webshop of online</th></tr></thead><tbody>${peerst(['sumup', 'zettle', ...KASSA_IDS]).map((id) => `<tr><th scope="row">${link(id)}${ptag(id)}${rijKnop(id, 'home_kassa')}</th><td data-l="Prijs">${esc(A[id].soort === 'pin' ? (id === 'sumup' ? 'Software € 0 of € 49 per maand, kassa € 399' : 'Kassa-app € 0, terminal € 199') : A[id].vanafTekst)}</td><td data-l="Horeca">${vlag(A[id].horeca ?? null)}</td><td data-l="Winkel">${vlag(A[id].winkel ?? null)}</td><td data-l="Webshop of online">${vlag(A[id].online.ja)}</td></tr>`).join('')}</tbody></table></div>
 <p><a href="/kassasysteem-vergelijken/">Alle kassasystemen vergelijken →</a></p>
 </section>
 <section class="sec">
@@ -88,7 +88,7 @@ ${ex[0].id === 'ccv' ? bron([['CCV: pinautomaat kopen', 'https://www.ccv.eu/nl/b
 <ol class="steps">
 <li><strong>Tarieven van de aanbieder zelf.</strong> Elk bedrag komt van de prijspagina van de aanbieder, met link op de pagina <a href="/bronnen/">bronnen</a>.</li>
 <li><strong>Rekenen, niet raden.</strong> Vaste kosten plus aantal betalingen keer het tarief. Wat niet gepubliceerd is, noemen we onbekend.</li>
-<li><strong>Partnerlinks veranderen niets.</strong> Eerst wat past, dan de kosten. Commissie telt nooit mee.</li>
+<li><strong>De match is eerlijk.</strong> Eerst wat past, dan de kosten. In overzichten staan partners bovenaan, met de tag Partner.</li>
 </ol>
 <p class="author">Door <a href="/over/">${SITE.owner}</a> · <a href="/over/#methode">Hoe de match werkt</a></p>
 </section>
@@ -153,7 +153,7 @@ ${bron(bronnenVan(...PIN_IDS))}`,
 };
 
 // ---- Kassasystemen vergelijken ----
-const KASSA_RIJ = ['sumup', 'zettle', 'mypos', ...KASSA_IDS];
+const KASSA_RIJ = peerst(['sumup', 'zettle', 'mypos', ...KASSA_IDS]); // partners eerst (Dave 2-12-2026)
 const kassaPrijs = (id) => (id === 'sumup' ? 'Software € 0, of € 49 per maand (POS Plus); kassa € 399 excl. btw' : id === 'zettle' ? 'Kassa-app € 0; PayPal Terminal € 199 excl. btw' : id === 'mypos' ? 'Kassa-app bij Flex (€ 69) en Ultra (€ 179) excl. btw' : A[id].vanafTekst);
 const kassaFaq = [
   ['Wat kost een kassasysteem per maand?', 'Van € 0 voor de kassasoftware van SumUp of Zettle tot € 249 per maand voor Lightspeed Horeca Pro. Lightspeed begint bij € 89 (horeca) of € 99 (retail). unTill Air begint bij € 19. Mplus en het volledige unTill werken op offerte.'],
@@ -166,7 +166,7 @@ export const kassaVergelijk = {
   stamp: { checked: CHECKED, updated: '2026-10-28' }, schema: [faqSchema(kassaFaq)],
   body: `<h1>Kassasystemen vergelijken voor winkel en horeca</h1>${by()}
 <p class="lead">Een kassasysteem doet meer dan afrekenen: producten, voorraad, omzet per dag en soms tafels of een webshop. De prijzen lopen uiteen van € 0 tot een offerte op maat.</p>
-<div class="table-wrap"><table class="data stack"><caption class="sr-only">Kassasystemen naast elkaar</caption><thead><tr><th scope="col">Kassasysteem</th><th scope="col">Prijs</th><th scope="col">Hardware</th><th scope="col"><a href="/kassasysteem-horeca/">Horeca</a></th><th scope="col">Winkel</th><th scope="col">Webshop of online</th></tr></thead><tbody>${KASSA_RIJ.map((id) => `<tr><th scope="row">${link(id)}</th><td data-l="Prijs">${esc(kassaPrijs(id))}</td><td data-l="Hardware">${esc(A[id].soort === 'pin' ? hwTekst(id) : A[id].hardwareNoot)}</td><td data-l="Horeca">${vlag(A[id].horeca ?? null)}</td><td data-l="Winkel">${vlag(A[id].winkel ?? null)}</td><td data-l="Webshop of online">${vlag(A[id].online.ja)}</td></tr>`).join('')}</tbody></table></div>
+<div class="table-wrap"><table class="data stack"><caption class="sr-only">Kassasystemen naast elkaar</caption><thead><tr><th scope="col">Kassasysteem</th><th scope="col">Prijs</th><th scope="col">Hardware</th><th scope="col"><a href="/kassasysteem-horeca/">Horeca</a></th><th scope="col">Winkel</th><th scope="col">Webshop of online</th></tr></thead><tbody>${KASSA_RIJ.map((id) => `<tr><th scope="row">${link(id)}${ptag(id)}</th><td data-l="Prijs">${esc(kassaPrijs(id))}</td><td data-l="Hardware">${esc(A[id].soort === 'pin' ? hwTekst(id) : A[id].hardwareNoot)}</td><td data-l="Horeca">${vlag(A[id].horeca ?? null)}</td><td data-l="Winkel">${vlag(A[id].winkel ?? null)}</td><td data-l="Webshop of online">${vlag(A[id].online.ja)}</td></tr>`).join('')}</tbody></table></div>
 <p class="sub">"Niet vermeld" betekent dat de aanbieder het niet noemt op de pagina die we controleerden. Volgorde: eerst de pinaanbieders met kassasoftware, dan de kassasystemen in alfabetische volgorde.</p>
 <p>Een kassa voor je café of restaurant? Tafels, keukenbon en pinnen aan tafel per systeem staan in <a href="/kassasysteem-horeca/">kassasysteem horeca</a>.</p>
 <h2>Lightspeed: retail en horeca</h2>
@@ -187,8 +187,8 @@ export const aanbiedersHub = {
   description: 'Overzicht van alle pinautomaten en kassasystemen op KassaMatch, met tarieven, hardwareprijzen en voor wie ze passen. Alles met bron.',
   stamp: { checked: CHECKED, updated: '2026-10-28' },
   body: `<h1>Alle aanbieders</h1><p class="lead">${IDS.length} aanbieders: ${PIN_IDS.length} voor pinnen en ${KASSA_IDS.length} kassasystemen. Alfabetisch, met de tarieven van hun eigen site.</p>
-<h2>Pinautomaten</h2><ul class="plist">${[...PIN_IDS].sort().map((id) => acard(id, { level: 'h3', pos: 'hub' })).join('')}</ul>
-<h2>Kassasystemen</h2><ul class="plist">${[...KASSA_IDS].sort().map((id) => acard(id, { level: 'h3', pos: 'hub' })).join('')}</ul>
+<h2>Pinautomaten</h2><ul class="plist">${peerst([...PIN_IDS].sort()).map((id) => acard(id, { level: 'h3', pos: 'hub' })).join('')}</ul>
+<h2>Kassasystemen</h2><ul class="plist">${peerst([...KASSA_IDS].sort()).map((id) => acard(id, { level: 'h3', pos: 'hub' })).join('')}</ul>
 ${matchCta()}`,
 };
 
@@ -599,7 +599,7 @@ export const over = {
   schema: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'Over KassaMatch', about: ORG }],
   body: `<article class="prose"><h1>Over ons</h1><p class="lead">KassaMatch komt van het team achter BoekhoudMatch en ShopMatch. Bij ondernemers met een winkel, horecazaak of marktkraam komt steeds dezelfde vraag terug: welke pinautomaat of kassa past bij mij, en wat kost dat nou echt?</p>
 <p>De tarieven van pinaanbieders zijn lastig te vergelijken: de een rekent een percentage, de ander een vast bedrag, een derde een abonnement. Wij rekenen het voor je uit met de tarieven van de aanbieders zelf.</p>
-<h2>Hoe we werken</h2><ul><li><strong>Alleen de bron.</strong> Elk bedrag komt van de site van de aanbieder. Alle links staan op de pagina <a href="/bronnen/">bronnen</a>.</li><li><strong>Niets verzonnen.</strong> Staat iets niet op de site van de aanbieder, dan zeggen we dat. Geen sterren, geen reviews, geen experts.</li><li><strong>Onafhankelijk.</strong> We verkopen geen pinapparaten of kassa's.</li><li><strong>Partnerlinks tellen nooit mee</strong> in de match of de volgorde. Ze worden bij de knoppen vermeld met één zin per blok.</li></ul>
+<h2>Hoe we werken</h2><ul><li><strong>Alleen de bron.</strong> Elk bedrag komt van de site van de aanbieder. Alle links staan op de pagina <a href="/bronnen/">bronnen</a>.</li><li><strong>Niets verzonnen.</strong> Staat iets niet op de site van de aanbieder, dan zeggen we dat. Geen sterren, geen reviews, geen experts.</li><li><strong>Onafhankelijk.</strong> We verkopen geen pinapparaten of kassa's.</li><li><strong>Partners herkenbaar.</strong> In overzichten staan partners bovenaan, met de tag Partner. In de match tellen partnerlinks nooit mee. Ze worden bij de knoppen vermeld met één zin per blok.</li></ul>
 </article>${methodBox()}<article class="prose"><h2>Hoe werkt de match precies?</h2><p>Zie <a href="/kassa-match/#methode">zo werkt de match</a>. De regels staan in de code van de site en zijn voor iedereen gelijk.</p>
 <p>Fout gezien? Mail naar <a href="mailto:${SITE.email}">${SITE.email}</a>.</p></article>`,
 };

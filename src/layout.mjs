@@ -111,7 +111,7 @@ ${foutGezien(url)}
 <div><p class="fh">Over ons</p><ul><li><a href="/over/">Over KassaMatch</a></li><li><a href="/over/#methode">Zo vergelijken we</a></li><li><a href="/bronnen/">Bronnen</a></li><li><a href="/privacy/">Privacy en cookies</a></li>${GA_ID ? '<li><a href="/privacy/#cookies" data-consent-open>Cookie-instellingen</a></li>' : ''}<li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/contact/">Contact</a></li></ul></div>
 </div>
 ${networkFooter()}
-<p class="fine">© 2026 ${SITE.name}. Partnerlinks hebben nooit invloed op de volgorde of de match.</p>
+<p class="fine">© 2026 ${SITE.name}. Partners staan bovenaan in overzichten; in de match tellen partnerlinks nooit mee.</p>
 </div></footer>
 ${hasCta ? `<a class="stickycta" href="/kassa-match/" data-cta="sticky_match">${ICONS.match}<span>Bekijk jouw match in 1 minuut</span></a>` : ''}
 ${GA_ID ? `<section id="km-consent" class="consent" aria-labelledby="km-consent-title" aria-describedby="km-consent-text"><div class="consent-in"><p id="km-consent-text"><strong id="km-consent-title">Cookies</strong> Mogen we bezoeken meten met Google Analytics? Zonder toestemming plaatsen we geen statistiekcookies. <a href="/privacy/#cookies">Privacy en cookies</a></p><div class="consent-btns"><button type="button" class="consent-btn" data-c="no">Alleen essentieel</button><button type="button" class="consent-btn" data-c="yes">Accepteren</button></div></div></section><p class="consent-status sr" role="status"></p>` : ''}

@@ -2,7 +2,8 @@ import { nuchterDatum } from './src/nuchter-datums.mjs';
 import { mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { layout, SITE, BASE, PREVIEW } from './src/layout.mjs';
-import { partnerNoten } from './src/lib/partnerlinks.js';
+import { partnerNoten, NOOT_HTML } from './src/lib/partnerlinks.js';
+import { DR_UPD, DR_PADEN, kortNoot } from './src/l7-design-0212.mjs';
 import * as P from './src/pages.mjs';
 import { maakLogoCellen } from './src/lib/logo-cellen.mjs';
 import { AANBIEDERS } from './src/lib/aanbieders.js';
@@ -81,8 +82,8 @@ const HUREN_KOPEN_PADEN = new Set(['/gidsen/', '/bronnen/', '/goedkoopste-pinaut
 const CCV_KOOP_UPD = '2026-11-26';
 const CCV_KOOP_PADEN = new Set(['/', '/pinautomaat-vergelijken/']);
 
-export const pages = [P.home, P.quiz, P.pinVergelijk, P.kassaVergelijk, P.aanbiedersHub, ...P.aanbiederPages, P.sumupVsZettle, P.myposVsSumup, P.hurenKopen, P.gidsHub, ...P.guides, P.bronnen, P.over, P.privacy, P.disclaimer, P.contact, P.notfound].map((p) => (LOGO_PADEN.has(p.path) ? bijgewerkt(p, LOGO_UPD) : p)).map((p) => (ZETTLE_PADEN.has(p.path) || MOLLIE_PADEN.has(p.path) ? bijgewerkt(p, ZETTLE_UPD) : p)).map((p) => (LINKS_PADEN.has(p.path) ? bijgewerkt(p, LINKS_UPD) : p)).map((p) => (SHOPIFY_TARIEF_PADEN.has(p.path) ? bijgewerkt(p, SHOPIFY_TARIEF_UPD) : p)).map((p) => (MYPOS_VS_PADEN.has(p.path) ? bijgewerkt(p, MYPOS_VS_UPD) : p)).map((p) => (NEUTRAAL_PADEN.has(p.path) ? bijgewerkt(p, NEUTRAAL_UPD) : p)).map((p) => (BRONLINK2_PADEN.has(p.path) ? bijgewerkt(p, BRONLINK2_UPD) : p)).map((p) => (HUREN_KOPEN_PADEN.has(p.path) ? bijgewerkt(p, HUREN_KOPEN_UPD) : p)).map((p) => (CCV_KOOP_PADEN.has(p.path) ? bijgewerkt(p, CCV_KOOP_UPD) : p)).map(nuchterDatum).map((p) => (G2_PADEN.has(p.path) ? bijgewerkt(p, G2_UPD) : p));
-for (const p of pages) write(p.path.endsWith('.html') ? join(OUT, p.path) : join(OUT, p.path, 'index.html'), partnerNoten(layout(p)));
+export const pages = [P.home, P.quiz, P.pinVergelijk, P.kassaVergelijk, P.aanbiedersHub, ...P.aanbiederPages, P.sumupVsZettle, P.myposVsSumup, P.hurenKopen, P.gidsHub, ...P.guides, P.bronnen, P.over, P.privacy, P.disclaimer, P.contact, P.notfound].map((p) => (LOGO_PADEN.has(p.path) ? bijgewerkt(p, LOGO_UPD) : p)).map((p) => (ZETTLE_PADEN.has(p.path) || MOLLIE_PADEN.has(p.path) ? bijgewerkt(p, ZETTLE_UPD) : p)).map((p) => (LINKS_PADEN.has(p.path) ? bijgewerkt(p, LINKS_UPD) : p)).map((p) => (SHOPIFY_TARIEF_PADEN.has(p.path) ? bijgewerkt(p, SHOPIFY_TARIEF_UPD) : p)).map((p) => (MYPOS_VS_PADEN.has(p.path) ? bijgewerkt(p, MYPOS_VS_UPD) : p)).map((p) => (NEUTRAAL_PADEN.has(p.path) ? bijgewerkt(p, NEUTRAAL_UPD) : p)).map((p) => (BRONLINK2_PADEN.has(p.path) ? bijgewerkt(p, BRONLINK2_UPD) : p)).map((p) => (HUREN_KOPEN_PADEN.has(p.path) ? bijgewerkt(p, HUREN_KOPEN_UPD) : p)).map((p) => (CCV_KOOP_PADEN.has(p.path) ? bijgewerkt(p, CCV_KOOP_UPD) : p)).map(nuchterDatum).map((p) => (G2_PADEN.has(p.path) ? bijgewerkt(p, G2_UPD) : p)).map((p) => (DR_PADEN.has(p.path) ? bijgewerkt(p, DR_UPD) : p));
+for (const p of pages) write(p.path.endsWith('.html') ? join(OUT, p.path) : join(OUT, p.path, 'index.html'), kortNoot(p.path, partnerNoten(layout(p)), NOOT_HTML));
 cpSync('src/assets/js', join(OUT, 'js'), { recursive: true });
 cpSync('src/lib', join(OUT, 'js/lib'), { recursive: true, filter: (p) => !/logo-(rechten|cellen)\.m?js$/.test(p) }); // alleen build-time, niet publiceren
 cpSync('src/assets/og', join(OUT, 'og'), { recursive: true });

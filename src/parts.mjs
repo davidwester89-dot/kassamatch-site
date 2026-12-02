@@ -1,3 +1,4 @@
+import { PARTNERLINKS as PL_MAP } from './lib/partnerlinks.js';
 import { SITE, esc, ORG, AUTHOR, fmtDate } from './layout.mjs';
 import { logoImg } from './lib/logos.js';
 import { AANBIEDERS, CHECKED, PIN_IDS, goedkoopsteHardware } from './lib/aanbieders.js';
@@ -39,9 +40,20 @@ export const hwTekst = (id) => {
 export const planTekst = (pl) => `${pl.maand ? eur(pl.maand) + ' per maand' : 'geen vaste kosten'} · ${pl.tarief}`;
 
 /** Tabel: pinkosten per aanbieder bij een vast voorbeeld (goedkoopste plan bij dat volume). */
-export function pinVoorbeeld(aantal, bedrag, { caption = true } = {}) {
-  const rows = vergelijkPin(aantal, bedrag).map((r, i) => `<tr><th scope="row">${i + 1}. <a href="/aanbieders/${A[r.id].slug}/">${esc(kortNaam(r.id))}</a><span class="fnote">${esc(r.plan.naam)}</span></th><td class="n" data-l="Vast per maand">${fmtEur(r.maand)}</td><td class="n" data-l="Transactiekosten">${fmtEur(r.transactie)}</td><td class="n" data-l="Totaal per maand"><strong>${fmtEur(r.totaal)}</strong></td><td data-l="Pinapparaat">${hwTekst(r.id)}</td></tr>`).join('');
-  return `<div class="table-wrap"><table class="data stack">${caption ? `<caption class="sr-only">Kosten per maand bij ${aantal} pinbetalingen van gemiddeld ${eur(bedrag)}</caption>` : ''}<thead><tr><th scope="col">Aanbieder en plan</th><th scope="col">Vast per maand</th><th scope="col">Transactiekosten</th><th scope="col">Totaal per maand</th><th scope="col">Pinapparaat</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+// Partners eerst in overzichten (Dave 2-12-2026): tag Partner met groen vinkje; match en rekentool lezen dit nooit.
+export const PTAG = '<span class="ptag">Partner<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 10.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+export const isPartner = (id) => !!PL_MAP[id];
+export const ptag = (id) => (isPartner(id) ? PTAG : '');
+export const peerst = (ids) => [...ids.filter(isPartner), ...ids.filter((id) => !isPartner(id))];
+// Knop per rij: partnerlink naar de aanbieder, anders dezelfde knop naar onze aanbiederpagina (neutrale merken: geen uitgaande CTA).
+export const rijKnop = (id, pos) => (isPartner(id)
+  ? `<span class="ov-cta"><a class="btn" href="${PL_MAP[id]}" rel="sponsored nofollow noopener" target="_blank" data-vendor="${id}" data-pos="${pos}" data-cta="outbound" data-partner-slot="${id}">Bekijk ${esc(kortNaam(id))}<span aria-hidden="true"> ↗</span><span class="sr-only"> (opent in een nieuw tabblad)</span></a></span>`
+  : `<span class="ov-cta"><a class="btn" href="/aanbieders/${A[id].slug}/" data-pos="${pos}">Bekijk ${esc(kortNaam(id))}</a></span>`);
+export function pinVoorbeeld(aantal, bedrag, { caption = true, partnersEerst = false } = {}) {
+  const lijst = vergelijkPin(aantal, bedrag);
+  const volg = partnersEerst ? [...lijst.filter((r) => isPartner(r.id)), ...lijst.filter((r) => !isPartner(r.id))] : lijst;
+  const rows = volg.map((r, i) => `<tr><th scope="row">${partnersEerst ? '' : `${i + 1}. `}<a href="/aanbieders/${A[r.id].slug}/">${esc(kortNaam(r.id))}</a>${partnersEerst ? ptag(r.id) : ''}<span class="fnote">${esc(r.plan.naam)}</span>${partnersEerst ? rijKnop(r.id, 'home_pin') : ''}</th><td class="n" data-l="Vast per maand">${fmtEur(r.maand)}</td><td class="n" data-l="Transactiekosten">${fmtEur(r.transactie)}</td><td class="n" data-l="Totaal per maand"><strong>${fmtEur(r.totaal)}</strong></td><td data-l="Pinapparaat">${hwTekst(r.id)}</td></tr>`).join('');
+  return `<div class="table-wrap${partnersEerst ? ' out' : ''}"><table class="data stack">${caption ? `<caption class="sr-only">Kosten per maand bij ${aantal} pinbetalingen van gemiddeld ${eur(bedrag)}</caption>` : ''}<thead><tr><th scope="col">Aanbieder en plan</th><th scope="col">Vast per maand</th><th scope="col">Transactiekosten</th><th scope="col">Totaal per maand</th><th scope="col">Pinapparaat</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 /** Tarieventabel van alle pinaanbieders (alle plannen). */
@@ -59,9 +71,9 @@ export function acard(id, { level = 'h2', pos = 'lijst' } = {}) {
   const facts = p.soort === 'pin'
     ? [['Vast per maand', p.plannen.map((pl) => (pl.maand ? eur(pl.maand) : '€ 0')).join(' / ')], ['Per pinbetaling', esc(p.plannen[0].tarief)], ['Pinapparaat', hwTekst(id)], ['Kassasoftware', vlag(p.kassa.v)], ['Online betalen', vlag(p.online.ja)]]
     : [['Prijs', esc(p.vanafTekst)], ['Hardware', esc(p.hardwareNoot)], ['Horeca', vlag(p.horeca)], ['Winkel', vlag(p.winkel)], ['Online / webshop', vlag(p.online.ja)]];
-  return `<li class="pcard" data-id="${id}"><div class="pc-head">${logoImg(id)}<span><span class="tag best">${p.soort === 'pin' ? 'Pinautomaat' : 'Kassasysteem'}</span></span><${level}><a href="/aanbieders/${p.slug}/">${esc(p.naam)}</a></${level}><p class="pc-for">${esc(p.kort)}</p></div>
+  return `<li class="pcard" data-id="${id}"><div class="pc-head">${logoImg(id)}<span><span class="tag best">${p.soort === 'pin' ? 'Pinautomaat' : 'Kassasysteem'}</span></span><${level}><a href="/aanbieders/${p.slug}/">${esc(p.naam)}</a>${ptag(id)}</${level}><p class="pc-for">${esc(p.kort)}</p></div>
 <ul class="pc-facts">${facts.map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join('')}</ul>
 <div class="pc-cta">${knop(id, pos, 'btn sm')}<a href="/aanbieders/${p.slug}/">Alles over ${esc(kortNaam(id))} →</a></div></li>`;
 }
 
-export const methodBox = (h = 'h2') => `<section class="method" id="methode"><${h}>Zo vergelijken we</${h}><ol><li><strong>Tarieven van de aanbieder zelf.</strong> Elk bedrag komt van de prijspagina van de aanbieder, met link naar de bron op de pagina <a href="/bronnen/">bronnen</a>. Publiceert een aanbieder iets niet, dan staat er "onbekend" of "op offerte".</li><li><strong>Rekenen, niet raden.</strong> Pinkosten per maand = vaste kosten + aantal pinbetalingen × tarief. We rekenen met betalingen met een Nederlandse consumentenbetaalpas en kiezen per aanbieder het goedkoopste plan bij jouw volume. Creditcards, zakelijke passen en online betalingen kosten vaak meer.</li><li><strong>Partnerlinks veranderen niets.</strong> De match kijkt eerst naar wat past, dan naar de kosten. Commissie telt nooit mee, en de match leest de partnerlinks niet eens.</li></ol><p class="src">Door ${SITE.owner} · Tarieven gecontroleerd op ${fmtDate(CHECKED)}</p></section>`;
+export const methodBox = (h = 'h2') => `<section class="method" id="methode"><${h}>Zo vergelijken we</${h}><ol><li><strong>Tarieven van de aanbieder zelf.</strong> Elk bedrag komt van de prijspagina van de aanbieder, met link naar de bron op de pagina <a href="/bronnen/">bronnen</a>. Publiceert een aanbieder iets niet, dan staat er "onbekend" of "op offerte".</li><li><strong>Rekenen, niet raden.</strong> Pinkosten per maand = vaste kosten + aantal pinbetalingen × tarief. We rekenen met betalingen met een Nederlandse consumentenbetaalpas en kiezen per aanbieder het goedkoopste plan bij jouw volume. Creditcards, zakelijke passen en online betalingen kosten vaak meer.</li><li><strong>Partners eerst in overzichten.</strong> Aanbieders met een partnerlink staan bovenaan, met de tag Partner. De match kijkt eerst naar wat past, dan naar de kosten; daar telt commissie nooit mee, en de match leest de partnerlinks niet eens.</li></ol><p class="src">Door ${SITE.owner} · Tarieven gecontroleerd op ${fmtDate(CHECKED)}</p></section>`;

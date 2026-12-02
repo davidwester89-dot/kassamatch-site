@@ -24,7 +24,7 @@ test('CCV-koopprijs: / en /pinautomaat-vergelijken/ noemen kopen vanaf € 399, 
 test('L7 26-11: lastmod en zichtbaar bijgewerkt op / en /pinautomaat-vergelijken/; /gidsen/ blijft 25-11', () => {
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
   const d = '2026-11-26';
-  for (const p of PADEN) {
+  for (const p of PADEN.filter((x) => x !== '/')) { // '/' 2-12: partners eerst (eigen bodywijziging), zie nuchter-datums-helper
     assert.equal(revisieDatum(p, '2026-11-03'), d, p);
     assert.match(sm, new RegExp(`<loc>https://kassamatch\\.nl${p.replace(/[/.]/g, '\\$&')}</loc><lastmod>${d}</lastmod>`), p);
     assert.match(html(p), new RegExp(`Laatst bijgewerkt <time datetime="${d}">`));
