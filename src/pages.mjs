@@ -643,7 +643,7 @@ export const contact = {
   schema: [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact KassaMatch', about: ORG }],
   body: `<article class="prose"><h1>Contact</h1>
 <p class="lead">Een vraag, een fout gezien of een tarief dat veranderd is? Mail ons op <a href="mailto:${SITE.email}" data-cta="contact_mail">${SITE.email}</a>.</p>
-<ul><li><strong>Fout of verouderd tarief:</strong> stuur de link naar de bron mee, dan passen we het snel aan.</li><li><strong>Aanbieder?</strong> Je mag ons wijzen op nieuwe tarieven of producten. Een plek in de match of de volgorde kun je niet kopen.</li><li><strong>Persoonlijk advies</strong> over je bedrijf of je belastingen geven we niet.</li></ul></article>`,
+<ul><li><strong>Fout of verouderd tarief:</strong> stuur de link naar de bron mee, dan passen we het snel aan.</li><li><strong>Aanbieder?</strong> Je mag ons wijzen op nieuwe tarieven of producten. Een plek in de match kun je niet kopen.</li><li><strong>Persoonlijk advies</strong> over je bedrijf of je belastingen geven we niet.</li></ul></article>`,
 };
 
 export const notfound = {
