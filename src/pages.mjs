@@ -247,12 +247,17 @@ const vsRows = [[50, 15], [200, 25], [800, 25]];
 const vsFaq = [
   ['Is SumUp of Zettle goedkoper?', `Per betaling met een Nederlandse pas is SumUp goedkoper: 1,49% zonder abonnement tegen 1,95% bij Zettle. Ook het goedkoopste apparaat is bij SumUp goedkoper: de SumUp Solo Lite kost ${eur(goedkoopsteHardware('sumup'))} (met oplaadstation € 44), de PayPal Reader ${eur(goedkoopsteHardware('zettle'))} (beide excl. btw).`],
   ['Heeft Zettle een abonnement?', 'Nee. PayPal noemt geen contracten of terugkerende kosten voor Zettle (PayPal Point of Sale): je betaalt per transactie en voor de hardware.'],
+  // Golf 2 (2-12): twee extra vragen, zelfde cijfers als de tabel en het rekenvoorbeeld.
+  ['Wat kosten SumUp en Zettle bij 200 pinbetalingen per maand?', `Bij 200 betalingen van € 25 met een Nederlandse pas betaal je bij SumUp ${fmtEur(besteplan('sumup', 200, 25).totaal)} per maand (${esc(besteplan('sumup', 200, 25).plan.naam)}) en bij Zettle ${fmtEur(besteplan('zettle', 200, 25).totaal)}.`],
+  ['Is iZettle hetzelfde als PayPal Point of Sale?', 'Ja. Zettle by PayPal heet nu PayPal Point of Sale. PayPal rekent 1,95% per pinbetaling en de kassa-app kost niets extra.'],
 ];
 export const sumupVsZettle = {
   ...article({ path: '/sumup-vs-zettle/', title: 'SumUp vs iZettle 2026: kosten per pinbetaling', h1: 'iZettle vs SumUp: wat is goedkoper voor jou?', description: 'SumUp vs iZettle (nu PayPal Point of Sale): SumUp 1,49%, iZettle 1,95% per pinbetaling. Apparaat, kassa-app en een rekenvoorbeeld per maand naast elkaar.', updated: '2026-11-05', og: 'vs-sumup-zettle', faq: vsFaq }),
   crumb: 'SumUp of Zettle',
   body: `<article class="prose"><h1>iZettle vs SumUp: wat is goedkoper voor jou?</h1>${by()}
-<p class="lead">SumUp en Zettle zijn allebei pinapparaten zonder verplicht abonnement. Het verschil zit in het tarief per betaling, de prijs van het apparaat en wat je aan kassasoftware krijgt.</p>
+<p class="lead">SumUp is per pinbetaling goedkoper dan Zettle: 1,49% zonder abonnement, of 0,99% met Betalingen Plus voor € 19 per maand, tegen 1,95% bij Zettle. Ook het goedkoopste apparaat kost minder: de SumUp Solo Lite ${eur(goedkoopsteHardware('sumup'))} tegen de PayPal Reader ${eur(goedkoopsteHardware('zettle'))} (excl. btw). Zettle rekent wel één tarief voor alle kaarten, ook American Express.</p>
+<p class="note"><strong>Reken het zelf uit:</strong> vul je eigen aantal pinbetalingen in bij <a href="/pinautomaat-vergelijken/">pinautomaat vergelijken</a>, of laat de <a href="/kassa-match/">kassa-match</a> drie opties kiezen.</p>
+<p>SumUp en Zettle zijn allebei pinapparaten zonder verplicht abonnement. Het verschil zit in het tarief per betaling, de prijs van het apparaat en wat je aan kassasoftware krijgt.</p>
 <div class="table-wrap"><table class="data side"><thead><tr><th scope="col"></th><th scope="col">SumUp</th><th scope="col">Zettle (PayPal)</th></tr></thead><tbody>
 <tr><th scope="row">Vaste kosten</th><td data-l="SumUp">€ 0, of € 19 per maand (Betalingen Plus)</td><td data-l="Zettle">€ 0</td></tr>
 <tr><th scope="row">Per pinbetaling</th><td data-l="SumUp">1,49%, met Plus 0,99%</td><td data-l="Zettle">1,95% voor de belangrijkste kaarten, ook AMEX</td></tr>
@@ -403,13 +408,17 @@ const wk0 = (n, b) => { const r = top(n, b, { geenAbonnement: true }); return `$
 const goedkoopFaq = [
   ['Wat is de goedkoopste pinautomaat zonder abonnement?', `Bij 50 betalingen van € 20 per maand zijn SumUp en myPOS One even duur (1,49%). Het goedkoopste losse apparaat in ons overzicht is de SumUp Solo Lite (${eur(goedkoopsteHardware('sumup'))} excl. btw).`],
   ['Is een pinautomaat met vast bedrag per betaling goedkoper?', 'Bij hogere bedragen wel. CCV rekent € 0,068 en myPOS Pro € 0,06 per betaling met een Nederlandse pas, ongeacht het bedrag. Bij een percentage betaal je meer naarmate het bedrag stijgt.'],
+  // Golf 2 (2-12): extra vraag, zelfde rekenvoorbeeld als de tabel.
+  ['Welke pinautomaat is het goedkoopst bij veel pinbetalingen?', `Bij 1.000 betalingen van € 25 per maand is ${nm(top(1000, 25).id)} het goedkoopst (${fmtEur(top(1000, 25).totaal)} per maand), dankzij een vast bedrag per betaling. Zonder abonnement betaal je bij ${nm(top(1000, 25, { geenAbonnement: true }).id)} ${fmtEur(top(1000, 25, { geenAbonnement: true }).totaal)} per maand.`],
   ['Wat kost een pinautomaat eenmalig?', `Van ${eur(Math.min(...PIN_IDS.map(goedkoopsteHardware).filter((x) => x != null)))} tot ${eur(Math.max(...PIN_IDS.map(goedkoopsteHardware).filter((x) => x != null)))} voor het goedkoopste losse apparaat per aanbieder, volgens hun eigen sites. CCV toont op de kooppagina een eenmalige prijs vanaf € 399 plus maandelijkse kosten vanaf € 16.`],
 ];
 export const goedkoopste = {
   ...article({ path: '/goedkoopste-pinautomaat/', title: 'Goedkoopste pinautomaat 2026: wat kost een pinautomaat?', h1: 'Goedkoopste pinautomaat 2026: wat kost een pinautomaat echt?', description: 'Wat kost een pinautomaat per maand? Rekenvoorbeelden bij 50, 300 en 1.000 betalingen met de tarieven van SumUp, myPOS, Zettle, Mollie en CCV.', og: 'goedkoopste', parents: [['/gidsen/', 'Gidsen']], updated: '2026-10-29', faq: goedkoopFaq }),
   crumb: 'Goedkoopste pinautomaat',
   body: `<article class="prose"><h1>Goedkoopste pinautomaat 2026: wat kost een pinautomaat echt?</h1>${by()}
-<p class="lead">De goedkoopste pinautomaat bestaat niet. Wat het goedkoopst is, hangt af van hoeveel je pint en hoe hoog je bedragen zijn. Hieronder drie rekenvoorbeelden met de tarieven van de aanbieders zelf.</p>
+<p class="lead">Welke pinautomaat het goedkoopst is, hangt af van hoeveel je pint. In onze rekenvoorbeelden is ${nm(top(50, 20).id)} het goedkoopst per maand: ${fmtEur(top(50, 20).totaal)} bij 50 betalingen van € 20 en ${fmtEur(top(1000, 25).totaal)} bij 1.000 betalingen van € 25, plus huur of koop van het apparaat. Zonder abonnement koop je een los apparaat vanaf ${eur(HWMIN)} excl. btw.</p>
+<p class="note"><strong>Reken met je eigen aantallen:</strong> <a href="/pinautomaat-vergelijken/">pinautomaat vergelijken</a> rekent de kosten per maand voor elke aanbieder uit, of laat de <a href="/kassa-match/">kassa-match</a> drie opties kiezen.</p>
+<p>Hieronder drie rekenvoorbeelden met de tarieven van de aanbieders zelf.</p>
 <h2>Waaruit bestaan de kosten?</h2><ul><li><strong>Het apparaat.</strong> Eenmalig. Het goedkoopste apparaat per aanbieder kost ${eur(HWMIN)} tot ${eur(HWMAX)} (CCV: huur vanaf € 25 per maand of koop vanaf € 399 plus maandkosten). Wanneer huren of kopen voordeliger is, lees je in <a href="/pinautomaat-huren-of-kopen/">pinautomaat huren of kopen</a>.</li><li><strong>Vaste kosten per maand.</strong> € 0 bij plannen zonder abonnement, tot € 39 bij myPOS Pro.</li><li><strong>Transactiekosten.</strong> Een percentage van het bedrag, een vast bedrag per betaling, of een combinatie.</li></ul>
 <h2>Weinig pinnen: 50 betalingen van € 20</h2><p>Goedkoopst per maand: ${wk(50, 20)}. Vaste kosten wegen hier zwaar, dus een plan zonder abonnement wint vaak. Zonder enig abonnement: ${wk0(50, 20)}. Twijfel je tussen SumUp en Zettle? Bekijk <a href="/sumup-vs-zettle/">SumUp en Zettle naast elkaar</a>.</p>
 ${pinVoorbeeld(50, 20)}

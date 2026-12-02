@@ -34,7 +34,7 @@ test('interne-links-exp L7: bronpagina\'s + hubs op 2026-11-05', () => {
     assert.match(readFileSync(`dist${p}index.html`, 'utf8'), new RegExp(`bijgewerkt <time datetime="${d}">`), p);
   }
   // Article-pagina /sumup-vs-zettle/ heeft dateModified
-  assert.match(readFileSync('dist/sumup-vs-zettle/index.html', 'utf8'), new RegExp(`"dateModified":"${DATUM}"`));
+  assert.match(readFileSync('dist/sumup-vs-zettle/index.html', 'utf8'), new RegExp(`"dateModified":"${revisieDatum('/sumup-vs-zettle/', DATUM)}"`)); // Golf 2 (2-12)
 });
 
 test('interne-links-exp: geen title/H1-wijziging op de 4 KM-targets', () => {
