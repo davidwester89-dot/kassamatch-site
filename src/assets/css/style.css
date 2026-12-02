@@ -631,3 +631,10 @@ a.card{border-left:4px solid var(--soft)}a.card:hover{border-left-color:var(--br
 /* Logo's in tabelcellen (30-10): vast vak, voor elke aanbieder gelijk */
 .cel-logo{display:block;margin:0 0 4px;line-height:0}
 .cel-logo img{display:block;width:80px;height:24px;max-width:100%;object-fit:contain;object-position:left center}
+/* Tapdoelen op touchschermen minimaal 44x44 px (mobiel-optimalisatie 2-12-2026). Alleen layout. */
+@media (pointer:coarse){
+.report a,.src>a,.actions>a:not(.btn),.prose>p>a:only-child,.sec>p>a:only-child,.wrap>p>a:only-child{display:inline-block;padding:12px 0;margin:-12px 0}
+ul.src li,.prose ul li{margin:0}ul.src li>a,.prose ul li>a:only-child{display:block;padding:10px 0}
+footer.site .net li a{display:inline-flex;align-items:center;min-height:44px}
+footer.site li a,.crumbs a,table a{display:inline-block;min-width:44px}
+}
