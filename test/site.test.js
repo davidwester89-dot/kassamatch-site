@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { PARTNERLINKS } from '../src/lib/partnerlinks.js';
+import { PARTNERLINKS as PL_AANBIEDERS, PARTNERLINKS_PAGINA } from '../src/lib/partnerlinks.js';
+const PARTNERLINKS = { ...PL_AANBIEDERS, ...PARTNERLINKS_PAGINA }; // 3-12: ook partners die geen aanbieder zijn (kassarollen)
 import { AANBIEDERS } from '../src/lib/aanbieders.js';
 
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
@@ -25,7 +26,7 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, regels', () => {
     const s = readFileSync(f, 'utf8');
     for (const r of verboden) assert.ok(!r.test(s), `${f} bevat ${r}`);
     // Affiliate-URL's alleen als goedgekeurde partnerlink uit partnerlinks.js.
-    for (const m of s.matchAll(/https:\/\/[^"' ]*(pxf\.io|sjv\.io|impact\.com|awin1|tradetracker|daisycon)[^"' ]*/g)) assert.ok(Object.values(PARTNERLINKS).includes(m[0]) || NETWERK_PRIVACY.includes(m[0]), `${f}: niet-goedgekeurde affiliate-URL ${m[0]}`);
+    for (const m of s.matchAll(/https:\/\/[^"' ]*(pxf\.io|sjv\.io|impact\.com|awin1|tradetracker|daisycon|ds1\.nl|jf79\.net|lt45\.net)[^"' ]*/g)) assert.ok(Object.values(PARTNERLINKS).includes(m[0]) || NETWERK_PRIVACY.includes(m[0]), `${f}: niet-goedgekeurde affiliate-URL ${m[0]}`);
     if (!f.endsWith('404.html')) { assert.match(s, /<link rel="canonical" href="https:\/\/kassamatch.nl\//); assert.ok(!s.includes('noindex'), f); }
     const title = unesc(s.match(/<title>(.*?)<\/title>/)[1]); assert.ok(title.length <= 60, `${f}: titel te lang (${title.length}) ${title}`);
     assert.match(s, /Ook van ons/);

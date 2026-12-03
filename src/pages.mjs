@@ -1,7 +1,7 @@
 import { SITE, esc, ORG, GA_ID, ICONS, fmtDate } from './layout.mjs';
 import { logoImg } from './lib/logos.js';
 import { PRIVACY_UPDATED, cookieTabel, partnerNetwerk, grondslag, doorgifte, bewaartermijnen, rechten } from './privacy-avg.mjs';
-import { PARTNERLINKS } from './lib/partnerlinks.js';
+import { PARTNERLINKS, PARTNERLINKS_PAGINA } from './lib/partnerlinks.js';
 import { AANBIEDERS as A, IDS, PIN_IDS, KASSA_IDS, CHECKED, checkedVan, goedkoopsteHardware } from './lib/aanbieders.js';
 import { TEKSTEN } from './aanbieder-teksten.mjs';
 import { vergelijkPin, besteplan, fmtEur } from './lib/kosten.js';
@@ -146,7 +146,8 @@ ${tarievenTabel()}
 <li><strong>Vast bedrag of percentage.</strong> CCV (€ 0,068) en myPOS Pro (€ 0,06) rekenen een vast bedrag per betaling met een Nederlandse pas. Hoe hoger je gemiddelde bedrag, hoe meer dat scheelt.</li>
 <li><strong>Online betalen.</strong> SumUp, myPOS en Mollie noemen ook online betalingen of betaallinks, tegen andere tarieven.</li>
 <li><strong>Kassa erbij?</strong> SumUp en Zettle hebben kassasoftware, myPOS een kassa-app. Zie <a href="/kassasysteem-vergelijken/">kassasystemen vergelijken</a>.</li>
-<li><strong>SumUp of Zettle?</strong> Het verschil in tarief, apparaat en kassa-app staat in <a href="/sumup-vs-zettle/">SumUp en Zettle vergeleken</a>.</li></ul>
+<li><strong>SumUp of Zettle?</strong> Het verschil in tarief, apparaat en kassa-app staat in <a href="/sumup-vs-zettle/">SumUp en Zettle vergeleken</a>.</li>
+<li><strong>Bonnetjes printen?</strong> Heeft je apparaat een printer, dan heb je rollen nodig. Welke maat past, lees je in <a href="/kassarollen-pinrollen/">kassarollen en pinrollen</a>.</li></ul>
 ${matchCta('Liever een advies op maat?', 'pin_match')}
 ${faqHtml(pinFaq)}
 ${bron(bronnenVan(...PIN_IDS))}`,
@@ -301,6 +302,7 @@ export const myposVsSumup = {
 <tr><th scope="row">Online betalen</th><td data-l="myPOS">Betaallinks en QR; kaart-niet-aanwezig bij One 1,99% + € 0,20</td><td data-l="SumUp">2,50% per onlinebetaling</td></tr>
 <tr><th scope="row">Zakelijke rekening</th><td data-l="myPOS">myPOS levert een rekening met IBAN mee</td><td data-l="SumUp">SumUp betaalt de volgende dag om 07.00 uur op je SumUp Bedrijfsrekening; daarna kun je het naar een andere bankrekening overmaken.</td></tr>
 </tbody></table></div>
+<p>Kies je een apparaat met printer, zoals de myPOS Ultra of de SumUp Terminal, dan heb je pinrollen nodig. Welke maat past en wat een rol kost, lees je in <a href="/kassarollen-pinrollen/">kassarollen en pinrollen</a>.</p>
 <p>Diepere kostentabellen staan op de aanbiederpagina’s: <a href="/aanbieders/mypos/">myPOS kosten</a> en <a href="/aanbieders/sumup/">SumUp kosten</a>.</p>
 <h2>Zonder abonnement</h2>
 <p>Beide starten zonder maandkosten. myPOS One en SumUp Betaal naar gebruik rekenen allebei <strong>1,49%</strong> per betaling met een Nederlandse consumentenbetaalpas. Pin je weinig, dan blijft het verschil klein: je kiest vooral op apparaat, uitbetaling en of je een myPOS-rekening wilt.</p>
@@ -554,7 +556,7 @@ export const gidsHub = {
   description: 'Welke pinautomaat of kassa past bij je zaak? Gidsen over kosten per pinbetaling, huren of kopen, een kassasysteem kiezen en wat de Belastingdienst vraagt.',
   schema: [faqSchema(hubFaq)],
   body: `<h1>Gidsen over pinautomaten en kassasystemen</h1><p class="lead">Uitleg en rekenvoorbeelden, met de tarieven van de aanbieders en de regels van de Belastingdienst.</p>
-<div class="grid cards">${[...GIDSEN, ['/sumup-vs-zettle/', 'SumUp of Zettle', 'Tarief, apparaat en kassa-app naast elkaar.'], ['/mypos-vs-sumup/', 'myPOS of SumUp', 'Maandprijs, percentage en welk plan bij lage of hogere omzet.'], ['/pinautomaat-huren-of-kopen/', 'Huren of kopen', 'Huur, aanschaf en kosten per betaling naast elkaar.']].map(([h, t, d]) => `<a class="card" href="${h}"><h2>${esc(t)}</h2><p>${esc(d)}</p><span class="more">Lees verder →</span></a>`).join('')}</div>
+<div class="grid cards">${[...GIDSEN, ['/sumup-vs-zettle/', 'SumUp of Zettle', 'Tarief, apparaat en kassa-app naast elkaar.'], ['/mypos-vs-sumup/', 'myPOS of SumUp', 'Maandprijs, percentage en welk plan bij lage of hogere omzet.'], ['/pinautomaat-huren-of-kopen/', 'Huren of kopen', 'Huur, aanschaf en kosten per betaling naast elkaar.'], ['/kassarollen-pinrollen/', 'Kassarollen en pinrollen', 'Welke maat past in je pinautomaat of bonprinter, en wat een rol kost.']].map(([h, t, d]) => `<a class="card" href="${h}"><h2>${esc(t)}</h2><p>${esc(d)}</p><span class="more">Lees verder →</span></a>`).join('')}</div>
 <div class="prose">
 <h2>Waar begin je?</h2>
 <p>Begin bij je eigen vraag. Wil je alleen pinbetalingen aannemen, bijvoorbeeld op de markt of bij klanten thuis? Dan zoek je een pinautomaat, en draait het vooral om de kosten per betaling. Wil je ook producten, voorraad, tafels of personeel beheren? Dan zoek je een kassasysteem, met een pinkoppeling erbij.</p>
@@ -617,7 +619,7 @@ ${GA_ID ? `<h2 id="cookies">Cookies en statistieken</h2><p>We gebruiken geen adv
 <p>Je keuze bewaren we 12 maanden in je browser: in lokale opslag en in een cookie van deze site (<code>km-consent</code>). Je kunt je keuze altijd wijzigen via <a href="/privacy/#cookies" data-consent-open>Cookie-instellingen</a> (ook onderaan elke pagina). Kies je daarna "Alleen essentieel", dan stoppen we Google Analytics en wissen we de <code>_ga</code>-cookies.</p>
 <h3>Welke cookies en opslag?</h3>${cookieTabel(GA_ID, 'km-consent')}
 ` : '<h2 id="cookies">Cookies en statistieken</h2><p>We plaatsen geen cookies: geen advertentiecookies en geen statistiekcookies. Zetten we later statistieken aan, dan vragen we eerst je toestemming in een cookiemelding en passen we deze pagina aan.</p>'}<h2>Links naar aanbieders</h2><p>Klik je door naar een aanbieder, dan geldt de privacyverklaring van die aanbieder. Bij een partnerlink ziet de aanbieder dat je via KassaMatch komt.</p>
-${partnerNetwerk(SITE.name, PARTNERLINKS)}
+${partnerNetwerk(SITE.name, { ...PARTNERLINKS, ...PARTNERLINKS_PAGINA })}
 ${grondslag()}
 ${doorgifte()}
 ${bewaartermijnen(14)}
@@ -651,3 +653,5 @@ export const notfound = {
   description: 'Deze pagina bestaat niet.',
   body: `<div class="notfound"><h1>Deze pagina bestaat niet</h1><div class="actions"><a class="btn" href="/kassa-match/" data-cta="404_match">Start de match</a><a class="btn ghost" href="/aanbieders/">Alle aanbieders</a><a class="btn ghost" href="/">Homepage</a></div></div>`,
 };
+
+export { kassarollen } from './kassarollen.mjs';

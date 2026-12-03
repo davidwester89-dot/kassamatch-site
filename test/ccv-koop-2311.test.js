@@ -25,11 +25,13 @@ test('L7 26-11: lastmod en zichtbaar bijgewerkt op / en /pinautomaat-vergelijken
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
   const d = '2026-11-26';
   for (const p of PADEN.filter((x) => x !== '/')) { // '/' 2-12: partners eerst (eigen bodywijziging), zie nuchter-datums-helper
-    assert.equal(revisieDatum(p, '2026-11-03'), d, p);
-    assert.match(sm, new RegExp(`<loc>https://kassamatch\\.nl${p.replace(/[/.]/g, '\\$&')}</loc><lastmod>${d}</lastmod>`), p);
-    assert.match(html(p), new RegExp(`Laatst bijgewerkt <time datetime="${d}">`));
+    const dp = revisieDatum(p, '2026-11-03'); // 3-12: inlink kassarollen tilt /pinautomaat-vergelijken/ verder
+    assert.ok([d, '2026-12-03'].includes(dp), p);
+    assert.match(sm, new RegExp(`<loc>https://kassamatch\\.nl${p.replace(/[/.]/g, '\\$&')}</loc><lastmod>${dp}</lastmod>`), p);
+    assert.match(html(p), new RegExp(`Laatst bijgewerkt <time datetime="${dp}">`));
   }
-  assert.equal(revisieDatum('/gidsen/', '2026-11-25'), '2026-11-25');
-  assert.match(sm, /<loc>https:\/\/kassamatch\.nl\/gidsen\/<\/loc><lastmod>2026-11-25<\/lastmod>/);
-  assert.match(html('/gidsen/'), /Laatst bijgewerkt <time datetime="2026-11-25">/);
+  const dg = revisieDatum('/gidsen/', '2026-11-25'); // 26-11 niet getild; 3-12 eigen kaart kassarollen
+  assert.ok(['2026-11-25', '2026-12-03'].includes(dg));
+  assert.ok(sm.includes(`<loc>https://kassamatch.nl/gidsen/</loc><lastmod>${dg}</lastmod>`));
+  assert.match(html('/gidsen/'), new RegExp(`Laatst bijgewerkt <time datetime="${dg}">`));
 });
