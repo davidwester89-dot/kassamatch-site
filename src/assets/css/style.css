@@ -642,3 +642,6 @@ th .ptag{margin:4px 0 0 6px}
 .ov-cta{display:block;margin-top:8px}.ov-cta .btn{min-height:40px;padding:6px 14px;font-size:.88rem;white-space:nowrap}
 @media(max-width:699px){.ov-cta .btn{width:100%}}
 .table-wrap.out{display:block;margin:0}
+
+/* Partnertag: label "Official Partner" (3-12) */
+.ptag::before{content:"Official";margin-right:.25em}
