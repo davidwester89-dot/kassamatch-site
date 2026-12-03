@@ -6,13 +6,13 @@ import { AANBIEDERS } from './aanbieders.js';
 
 export const PARTNERLINKS = {
   shopify: 'https://shopify.pxf.io/c/7989613/1061744/13624?u=https%3A%2F%2Fwww.shopify.com%2Fnl%2Fpos',
-  mypos: 'https://mypos.sjv.io/c/7989613/3298511/42951',
+  mypos: 'https://mypos.sjv.io/c/7989613/3298511/42951?u=https%3A%2F%2Fwww.mypos.com%2Fnl-nl%2Fkopen-mobiel-pinapparaat', // productpagina pinapparaten (3-12-2026, Impact ?u= getest)
 };
 
 // Partners die geen aanbieder in aanbieders.js zijn (alleen knoppen op inhoudspagina's). De match leest dit NOOIT.
 // Goedkoopste-Kantoorartikelen.nl: Daisycon-campagne 8191, goedgekeurd 3-12-2026; trackinglink getest 3-12 (redirect naar de shop).
 export const PARTNERLINKS_PAGINA = {
-  kantoorartikelen: 'https://ds1.nl/c/?si=8191&li=1384204&wi=445219&ws=',
+  kantoorartikelen: 'https://ds1.nl/c/?si=8191&li=1377583&wi=445219&ws=&dl=categorie%2F7845%2Ftel-en-kassarollen.html', // deeplink tel- en kassarollen (3-12-2026, Daisycon-deeplink-li getest)
 };
 
 // Geen betaalde publisherroute (besluit 10-11-2026). Geen CTA-knop, geen sponsored/ref/utm; alleen een gewone bronlink.
