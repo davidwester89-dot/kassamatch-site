@@ -12,7 +12,7 @@ export const bron = (...lists) => {
   const all = lists.flat();
   const seen = new Set();
   const uniq = all.filter(([, u]) => (seen.has(u) ? false : seen.add(u)));
-  return `<p class="src">Bronnen: ${uniq.map(([t, u]) => `<a href="${u}" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>`;
+  return `<p class="src bronregel">Bronnen: ${uniq.map(([t, u]) => `<a href="${u}" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>`;
 };
 export const bronnenVan = (...ids) => ids.flatMap((id) => A[id].bronnen);
 export const matchCta = (t = 'Twijfel je nog?', pos = 'match') => `<div class="cta"><h2>${t}</h2><p>Zes korte vragen over je zaak, je aantal pinbetalingen en hoe je naar vaste kosten kijkt. Je krijgt de drie opties die het best passen, met kosten per maand.</p><a class="btn" href="/kassa-match/" data-cta="${pos}">Start de match</a></div>`;

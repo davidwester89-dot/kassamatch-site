@@ -116,7 +116,7 @@ ${VRAGEN.map((v, i) => `<fieldset class="q"><legend>${i + 1}. ${esc(v.vraag)}</l
 <aside class="card mpanel" id="result" aria-live="polite"><h2>Jouw beste match</h2><p class="mwait">Beantwoord de vragen. Je top 3 verschijnt hier, met kosten en uitleg.</p><p class="sub">Of bekijk <a href="/pinautomaat-vergelijken/">alle pinautomaten naast elkaar</a>.</p></aside>
 </div>
 <noscript><p class="alert">De match werkt met JavaScript. Zonder JavaScript vind je alle tarieven op <a href="/pinautomaat-vergelijken/">pinautomaten vergelijken</a>.</p></noscript>
-<section class="method" id="methode"><h2>Zo werkt de match</h2><ol><li><strong>Eerst wat past.</strong> Zoek je alleen een pinapparaat, dan kijken we naar de pinaanbieders. Zoek je een kassa, dan tellen kassasoftware, horeca of winkel en een webshop mee. Wil je ook online betalingen, dan gaan aanbieders die dat op hun site noemen voor.</li><li><strong>Dan de kosten.</strong> Voor pinnen rekenen we per aanbieder het goedkoopste plan uit: vaste kosten + aantal betalingen × tarief. We rekenen met ${Object.values(REKEN.aantal).map(fmtN).join(', ')} betalingen per maand en een bedrag van ${Object.values(REKEN.bedrag).map(eur).join(', ')}, afhankelijk van je antwoord. Voor kassasystemen rekenen we met de laagste maandprijs die de aanbieder toont, ook als die alleen bij jaarbetaling geldt, in euro. Toont een aanbieder alleen een prijs in een andere valuta, dan rekenen we die om tegen de ECB-referentiekoers van de controledatum; de valuta bepaalt de volgorde niet. Lightspeed rekenen we voor winkels met het retailpakket en voor horeca en andere zaken met het horecapakket, het goedkoopste pakket dat Lightspeed toont. Wil je een compleet systeem, dan tellen we bij Shopify POS Pro mee. Op offerte komt achteraan.</li><li><strong>Liefst geen abonnement?</strong> Dan rekenen we alleen met plannen zonder vaste maandkosten.</li><li><strong>Bij gelijke stand: alfabetisch.</strong> Partnerlinks tellen nooit mee; de match leest ze niet.</li></ol><p class="src">Tarieven gecontroleerd op ${fmtDate(CHECKED)} bij de aanbieders. <a href="/bronnen/">Alle bronnen</a>.</p></section>`,
+<section class="method" id="methode"><h2>Zo werkt de match</h2><ol><li><strong>Eerst wat past.</strong> Zoek je alleen een pinapparaat, dan kijken we naar de pinaanbieders. Zoek je een kassa, dan tellen kassasoftware, horeca of winkel en een webshop mee. Wil je ook online betalingen, dan gaan aanbieders die dat op hun site noemen voor.</li><li><strong>Dan de kosten.</strong> Voor pinnen rekenen we per aanbieder het goedkoopste plan uit: vaste kosten + aantal betalingen × tarief. We rekenen met ${Object.values(REKEN.aantal).map(fmtN).join(', ')} betalingen per maand en een bedrag van ${Object.values(REKEN.bedrag).map(eur).join(', ')}, afhankelijk van je antwoord. Voor kassasystemen rekenen we met de laagste maandprijs die de aanbieder toont, ook als die alleen bij jaarbetaling geldt, in euro. Toont een aanbieder alleen een prijs in een andere valuta, dan rekenen we die om tegen de ECB-referentiekoers van de controledatum; de valuta bepaalt de volgorde niet. Lightspeed rekenen we voor winkels met het retailpakket en voor horeca en andere zaken met het horecapakket, het goedkoopste pakket dat Lightspeed toont. Wil je een compleet systeem, dan tellen we bij Shopify POS Pro mee. Op offerte komt achteraan.</li><li><strong>Liefst geen abonnement?</strong> Dan rekenen we alleen met plannen zonder vaste maandkosten.</li><li><strong>Bij gelijke stand: alfabetisch.</strong> Partnerlinks tellen nooit mee; de match leest ze niet.</li></ol><p class="src bronregel">Tarieven gecontroleerd op ${fmtDate(CHECKED)} bij de aanbieders. <a href="/bronnen/">Alle bronnen</a>.</p></section>`,
 };
 
 // ---- Pinautomaten vergelijken (met rekentool) ----
@@ -398,7 +398,7 @@ ${HK_VB.map(([n, b]) => `<h3>${fmtN(n)} betalingen van ${eur(b)} per maand</h3>
 ${faqHtml(hkFaq)}
 <div class="actions">${knop('mypos', 'huren_kopen')}</div>
 ${matchCta('Twijfel je nog?', 'huren_kopen')}
-<h2>Bronnen</h2>
+<h2 class="bronregel">Bronnen</h2>
 <ul class="src">${HK_BRONNEN.map(([t, u]) => `<li><a href="${u}" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></article>`,
 };
 
@@ -537,7 +537,7 @@ export const horeca = {
 <ol><li>Werk je met tafels, kijk dan naar unTill Air Horeca, Lightspeed of MplusKASSA met tafelregistratie.</li><li>Tel hoeveel kassa's en handhelds je nodig hebt: bij Lightspeed en unTill Air betaal je per licentie of scherm extra.</li><li>Wil je vaste maandkosten of eenmalig betalen? Dat bepaalt of je bij een abonnement of bij MplusKASSA uitkomt.</li><li>Vraag ook naar de kosten per pinbetaling. Lightspeed noemt die bedragen niet op de prijspagina.</li></ol>
 ${faqHtml(horecaFaq)}
 ${matchCta('Welke kassa past bij jouw horecazaak?', 'gids_match')}
-<h2>Bronnen</h2><ul>${HORECA_BRONNEN.map(([t, u]) => `<li><a href="${u}" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></article>`,
+<h2 class="bronregel">Bronnen</h2><ul>${HORECA_BRONNEN.map(([t, u]) => `<li><a href="${u}" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></article>`,
 };
 export const guides = [goedkoopste, kiezen, transactie, horeca];
 // Gidsen-hub: per thema een korte samenvatting + link (geen volledige antwoorden, om de gidsen zelf niet te beconcurreren).
