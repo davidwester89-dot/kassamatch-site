@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
+import { revisieDatum } from './nuchter-datums-helper.mjs';
 const read = (p) => readFileSync(p, 'utf8');
 const tekst = (s) => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const k = (s) => tekst(s).replace(/\s+/g, '');
@@ -28,7 +29,7 @@ test('Golf 2: direct antwoord + note-CTA, FAQ-schema = zichtbare FAQ, datums 202
     const zichtbaar = [...h.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/gs)].map((m) => [m[1], m[2]]);
     for (const q of faq.mainEntity) assert.ok(zichtbaar.some(([v, a]) => k(v) === k(q.name) && k(a) === k(q.acceptedAnswer.text)), `${p}: ${q.name}`);
   }
-  for (const [p, d] of [['/', '2026-12-02'], ['/aanbieders/', '2026-12-02'], ['/gidsen/', '2026-11-25']]) { // / en /aanbieders/: partners eerst 2-12
+  for (const [p, d] of [['/', '2026-12-02'], ['/aanbieders/', '2026-12-02'], ['/gidsen/', revisieDatum('/gidsen/', '2026-11-25')]]) { // / en /aanbieders/: partners eerst 2-12
     assert.ok(sm.includes(`<loc>https://kassamatch.nl${p}</loc><lastmod>${d}</lastmod>`), p);
   }
 });

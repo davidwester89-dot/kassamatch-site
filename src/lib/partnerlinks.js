@@ -9,6 +9,12 @@ export const PARTNERLINKS = {
   mypos: 'https://mypos.sjv.io/c/7989613/3298511/42951',
 };
 
+// Partners die geen aanbieder in aanbieders.js zijn (alleen knoppen op inhoudspagina's). De match leest dit NOOIT.
+// Goedkoopste-Kantoorartikelen.nl: Daisycon-campagne 8191, goedgekeurd 3-12-2026; trackinglink getest 3-12 (redirect naar de shop).
+export const PARTNERLINKS_PAGINA = {
+  kantoorartikelen: 'https://ds1.nl/c/?si=8191&li=1384204&wi=445219&ws=',
+};
+
 // Geen betaalde publisherroute (besluit 10-11-2026). Geen CTA-knop, geen sponsored/ref/utm; alleen een gewone bronlink.
 // 12-11-2026: SumUp, CCV en Lightspeed erbij (geen goedgekeurde betaalde route; deadline Partnermanager 11-11 17:00 verstreken
 // zonder goedkeuring, sm-km-merken-2026-11-10.md 'Update 10-11 08:56'). myPOS en Shopify POS blijven betaalde knoppen.
