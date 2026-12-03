@@ -29,7 +29,7 @@ test('Golf 2: direct antwoord + note-CTA, FAQ-schema = zichtbare FAQ, datums 202
     const zichtbaar = [...h.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/gs)].map((m) => [m[1], m[2]]);
     for (const q of faq.mainEntity) assert.ok(zichtbaar.some(([v, a]) => k(v) === k(q.name) && k(a) === k(q.acceptedAnswer.text)), `${p}: ${q.name}`);
   }
-  for (const [p, d] of [['/', '2026-12-02'], ['/aanbieders/', '2026-12-02'], ['/gidsen/', revisieDatum('/gidsen/', '2026-11-25')]]) { // / en /aanbieders/: partners eerst 2-12
+  for (const [p, d] of [['/', '2026-12-03'], ['/aanbieders/', '2026-12-03'], ['/gidsen/', revisieDatum('/gidsen/', '2026-11-25')]]) { // / en /aanbieders/: myPOS-deeplink 3-12 (eerder partners eerst 2-12)
     assert.ok(sm.includes(`<loc>https://kassamatch.nl${p}</loc><lastmod>${d}</lastmod>`), p);
   }
 });
