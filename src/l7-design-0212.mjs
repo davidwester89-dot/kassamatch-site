@@ -1,6 +1,7 @@
 // Conversie-design + partners eerst (Dave 2-12-2026). Eigen bodywijziging op deze pagina's; de partnerzin wordt hier korter.
 export const DR_UPD = '2026-12-02';
 // Sitecheck 2-12 avond: partnerzin overal kort, want partners staan bovenaan; contact: 'of de volgorde' eruit. Bodywijziging.
+export const NOOT_UPD = '2026-12-03'; // live na middernacht
 export const NOOT_PADEN = new Set(['/aanbieders/mypos/', '/aanbieders/shopify-pos/', '/kassa-match/', '/mypos-vs-sumup/', '/pinautomaat-huren-of-kopen/', '/contact/']);
 export const DR_PADEN = new Set(['/', '/aanbieders/', '/kassasysteem-vergelijken/', '/over/', ...NOOT_PADEN]);
 export const PEERST_PADEN = new Set(['/', '/aanbieders/', '/kassasysteem-vergelijken/']);

@@ -25,5 +25,6 @@ export const CCV_KOOP_PADEN = new Set(['/', '/pinautomaat-vergelijken/']);
 // 2-12 (AEO + CRO Golf 2): eigen bodywijziging (build.mjs G2_PADEN). Hubs niet tillen.
 export const G2_PADEN_TEST = new Set(['/sumup-vs-zettle/', '/goedkoopste-pinautomaat/']);
 // 2-12 (conversie-design + partners eerst): eigen bodywijziging.
-export const DR_PADEN_TEST = new Set(['/', '/aanbieders/', '/kassasysteem-vergelijken/', '/over/', '/aanbieders/mypos/', '/aanbieders/shopify-pos/', '/kassa-match/', '/mypos-vs-sumup/', '/pinautomaat-huren-of-kopen/', '/contact/']);
-export const revisieDatum = (pad, vorige) => (G2_PADEN_TEST.has(pad) || DR_PADEN_TEST.has(pad)) ? '2026-12-02' : CCV_KOOP_PADEN.has(pad) ? '2026-11-26' : HUREN_KOPEN_PADEN.has(pad) ? '2026-11-25' : BRONLINK2_PADEN.has(pad) ? '2026-11-24' : STIJL_PADEN.has(pad) ? '2026-11-18' : vorige;
+export const DR_PADEN_TEST = new Set(['/', '/aanbieders/', '/kassasysteem-vergelijken/', '/over/']);
+export const NOOT_PADEN_TEST = new Set(['/aanbieders/mypos/', '/aanbieders/shopify-pos/', '/kassa-match/', '/mypos-vs-sumup/', '/pinautomaat-huren-of-kopen/', '/contact/']); // partnerzin kort, live 3-12
+export const revisieDatum = (pad, vorige) => NOOT_PADEN_TEST.has(pad) ? '2026-12-03' : (G2_PADEN_TEST.has(pad) || DR_PADEN_TEST.has(pad)) ? '2026-12-02' : CCV_KOOP_PADEN.has(pad) ? '2026-11-26' : HUREN_KOPEN_PADEN.has(pad) ? '2026-11-25' : BRONLINK2_PADEN.has(pad) ? '2026-11-24' : STIJL_PADEN.has(pad) ? '2026-11-18' : vorige;

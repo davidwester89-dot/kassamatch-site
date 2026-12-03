@@ -16,7 +16,7 @@ test('mypos-vs-sumup: build, title/meta/H1, L7, kannibalisatie, partner myPOS', 
   assert.match(H, /<meta name="description" content="myPOS of SumUp\? Maandprijs, percentage per pinbetaling en welk pakket past bij lage of hogere omzet — alleen cijfers van hun eigen sites\.">/);
   assert.match(main, /<h1>myPOS vs SumUp: tarieven en abonnementen<\/h1>/);
   assert.match(H, /"datePublished":"2026-11-11"/);
-  assert.match(H, /"dateModified":"2026-12-02"/); // 2-12: partnerzin kort
+  assert.match(H, /"dateModified":"2026-12-03"/); // 2-12: partnerzin kort
   assert.match(H, /Redactie KassaMatch/);
   // Maandprijs eerst in snelvergelijking
   assert.ok(tekst.includes('€ 0 per maand'));
@@ -42,7 +42,7 @@ test('mypos-vs-sumup: build, title/meta/H1, L7, kannibalisatie, partner myPOS', 
   assert.ok(main.includes('href="https://www.mypos.com/nl-nl/pricing-and-fees" rel="noopener">prijspagina van myPOS</a>'));
   // Hub lastmod
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
-  assert.match(sm, /mypos-vs-sumup\/<\/loc><lastmod>2026-12-02<\/lastmod>/);
+  assert.match(sm, /mypos-vs-sumup\/<\/loc><lastmod>2026-12-03<\/lastmod>/);
   assert.match(sm, new RegExp(`gidsen/</loc><lastmod>${revisieDatum('/gidsen/', '2026-11-25')}</lastmod>`)); // 25-11: kaart pinautomaat huren of kopen; geen lift 26-11 (geen eigen bodywijziging)
   const hub = readFileSync('dist/gidsen/index.html', 'utf8');
   assert.ok(hub.includes('href="/mypos-vs-sumup/"'));

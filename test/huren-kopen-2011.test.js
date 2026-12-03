@@ -18,10 +18,10 @@ test('huren-of-kopen: build, title/meta/H1/H2, L7, links, alleen myPOS-knop, gee
   const h2 = [...main.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1]);
   for (const h of ['Huren, kopen of kopen zonder abonnement', 'Kosten naast elkaar', 'Rekenvoorbeeld per maand', 'Eén dag of evenement', 'Zo kies je', 'Bronnen']) assert.ok(h2.includes(h), h);
   assert.match(H, /"datePublished":"2026-11-25"/);
-  assert.match(H, /"dateModified":"2026-12-02"/); // 2-12: partnerzin kort
+  assert.match(H, /"dateModified":"2026-12-03"/); // 2-12: partnerzin kort
   assert.match(H, /Redactie KassaMatch/);
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
-  assert.match(sm, /pinautomaat-huren-of-kopen\/<\/loc><lastmod>2026-12-02<\/lastmod>/);
+  assert.match(sm, /pinautomaat-huren-of-kopen\/<\/loc><lastmod>2026-12-03<\/lastmod>/);
   assert.match(sm, new RegExp(`gidsen/</loc><lastmod>${revisieDatum('/gidsen/', '2026-11-25')}</lastmod>`));
   assert.match(sm, /bronnen\/<\/loc><lastmod>2026-11-25<\/lastmod>/);
   assert.match(sm, /goedkoopste-pinautomaat\/<\/loc><lastmod>2026-12-02<\/lastmod>/); // Golf 2 (2-12)
