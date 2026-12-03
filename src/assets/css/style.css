@@ -645,3 +645,5 @@ th .ptag{margin:4px 0 0 6px}
 
 /* Partnertag: label "Official Partner" (3-12) */
 .ptag::before{content:"Official";margin-right:.25em}
+/* 3-12-2026: geen kleine bron-/uitlegtekstjes zichtbaar (bronregels, Bronnen-blokken, onderschriften). */
+.bronregel,h2.bronregel + ul,ul.src,.sources,figcaption{display:none!important}
