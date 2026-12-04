@@ -556,7 +556,7 @@ export const gidsHub = {
   description: 'Welke pinautomaat of kassa past bij je zaak? Gidsen over kosten per pinbetaling, huren of kopen, een kassasysteem kiezen en wat de Belastingdienst vraagt.',
   schema: [faqSchema(hubFaq)],
   body: `<h1>Gidsen over pinautomaten en kassasystemen</h1><p class="lead">Uitleg en rekenvoorbeelden, met de tarieven van de aanbieders en de regels van de Belastingdienst.</p>
-<div class="grid cards">${[...GIDSEN, ['/sumup-vs-zettle/', 'SumUp of Zettle', 'Tarief, apparaat en kassa-app naast elkaar.'], ['/mypos-vs-sumup/', 'myPOS of SumUp', 'Maandprijs, percentage en welk plan bij lage of hogere omzet.'], ['/pinautomaat-huren-of-kopen/', 'Huren of kopen', 'Huur, aanschaf en kosten per betaling naast elkaar.'], ['/kassarollen-pinrollen/', 'Kassarollen en pinrollen', 'Welke maat past in je pinautomaat of bonprinter, en wat een rol kost.']].map(([h, t, d]) => `<a class="card" href="${h}"><h2>${esc(t)}</h2><p>${esc(d)}</p><span class="more">Lees verder →</span></a>`).join('')}</div>
+<div class="grid cards">${[...GIDSEN, ['/sumup-vs-zettle/', 'SumUp of Zettle', 'Tarief, apparaat en kassa-app naast elkaar.'], ['/mypos-vs-sumup/', 'myPOS of SumUp', 'Maandprijs, percentage en welk plan bij lage of hogere omzet.'], ['/pinautomaat-huren-of-kopen/', 'Huren of kopen', 'Huur, aanschaf en kosten per betaling naast elkaar.'], ['/kassarollen-pinrollen/', 'Kassarollen en pinrollen', 'Welke maat past in je pinautomaat of bonprinter, en wat een rol kost.'], ['/klantvragen-winkel-horeca/', 'Klantvragen bundelen', 'WhatsApp, mail en Instagram in één inbox voor je team.']].map(([h, t, d]) => `<a class="card" href="${h}"><h2>${esc(t)}</h2><p>${esc(d)}</p><span class="more">Lees verder →</span></a>`).join('')}</div>
 <div class="prose">
 <h2>Waar begin je?</h2>
 <p>Begin bij je eigen vraag. Wil je alleen pinbetalingen aannemen, bijvoorbeeld op de markt of bij klanten thuis? Dan zoek je een pinautomaat, en draait het vooral om de kosten per betaling. Wil je ook producten, voorraad, tafels of personeel beheren? Dan zoek je een kassasysteem, met een pinkoppeling erbij.</p>
@@ -619,7 +619,7 @@ ${GA_ID ? `<h2 id="cookies">Cookies en statistieken</h2><p>We gebruiken geen adv
 <p>Je keuze bewaren we 12 maanden in je browser: in lokale opslag en in een cookie van deze site (<code>km-consent</code>). Je kunt je keuze altijd wijzigen via <a href="/privacy/#cookies" data-consent-open>Cookie-instellingen</a> (ook onderaan elke pagina). Kies je daarna "Alleen essentieel", dan stoppen we Google Analytics en wissen we de <code>_ga</code>-cookies.</p>
 <h3>Welke cookies en opslag?</h3>${cookieTabel(GA_ID, 'km-consent')}
 ` : '<h2 id="cookies">Cookies en statistieken</h2><p>We plaatsen geen cookies: geen advertentiecookies en geen statistiekcookies. Zetten we later statistieken aan, dan vragen we eerst je toestemming in een cookiemelding en passen we deze pagina aan.</p>'}<h2>Links naar aanbieders</h2><p>Klik je door naar een aanbieder, dan geldt de privacyverklaring van die aanbieder. Bij een partnerlink ziet de aanbieder dat je via KassaMatch komt.</p>
-${partnerNetwerk(SITE.name, { ...PARTNERLINKS, ...PARTNERLINKS_PAGINA })}
+${partnerNetwerk(SITE.name, { ...PARTNERLINKS, ...PARTNERLINKS_PAGINA, ...TRENGO })}
 ${grondslag()}
 ${doorgifte()}
 ${bewaartermijnen(14)}
@@ -655,3 +655,5 @@ export const notfound = {
 };
 
 export { kassarollen } from './kassarollen.mjs';
+export { klantvragen } from './klantcontact-trengo.mjs';
+import { TRENGO } from './klantcontact-trengo.mjs';

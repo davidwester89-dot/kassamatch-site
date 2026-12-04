@@ -1,11 +1,12 @@
 // Aanvullende AVG-blokken voor /privacy/ (audit beveiliging & juridisch 20-10-2026, punt A.6 / F1).
 // Alleen vaststaande feiten: cookielooptijd uit consent.js (cookie_expires), GA4-bewaartermijn uit de property-instelling.
 // "Wie is verantwoordelijk?" staat hier bewust NIET in: dat volgt na het KvK-besluit.
-export const PRIVACY_UPDATED = '2026-12-03';
+export const PRIVACY_UPDATED = '2026-12-04'; // 4-12: Trengo als partnerprogramma erbij
 
 const NETWERKEN = [
   { re: /(^|\.)(pxf|sjv)\.io$|impact\.com$/, naam: 'Impact', privacy: 'https://impact.com/privacy-policy/' },
   { re: /(^|\.)jf79\.net$|ds1\.nl$|daisycon\./, naam: 'Daisycon', privacy: 'https://daisycon.com/en/legal-information/privacy-policy/' },
+  { re: /(^|\.)trengo\.com$/, naam: 'Trengo (eigen partnerprogramma)', privacy: 'https://trengo.com/privacy-statement' }, // 4-12-2026
 ];
 
 /** Privacybeleid van de netwerken (geen affiliate-links; tests laten deze URL's toe). */
