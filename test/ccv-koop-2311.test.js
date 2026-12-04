@@ -31,7 +31,7 @@ test('L7 26-11: lastmod en zichtbaar bijgewerkt op / en /pinautomaat-vergelijken
     assert.match(html(p), new RegExp(`Laatst bijgewerkt <time datetime="${dp}">`));
   }
   const dg = revisieDatum('/gidsen/', '2026-11-25'); // 26-11 niet getild; 3-12 eigen kaart kassarollen
-  assert.ok(['2026-11-25', '2026-12-03'].includes(dg));
+  assert.ok(['2026-11-25', '2026-12-03', '2026-12-04'].includes(dg)); // 4-12: kaart Trengo-blog
   assert.ok(sm.includes(`<loc>https://kassamatch.nl/gidsen/</loc><lastmod>${dg}</lastmod>`));
   assert.match(html('/gidsen/'), new RegExp(`Laatst bijgewerkt <time datetime="${dg}">`));
 });
