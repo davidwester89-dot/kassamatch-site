@@ -220,7 +220,7 @@ export const aanbiederPages = IDS.map((id) => {
     stamp: { checked, ...(p.updated ? { updated: p.updated } : {}) },
     ...(T.faq?.length ? { schema: [faqSchema(T.faq)] } : {}),
     body: `<article class="prose">${logoImg(id)}<h1>${esc(h1)}</h1>${by(checked)}
-<p class="lead">${esc(p.wat)}</p>
+<p class="lead">${esc(T.lead || p.wat)}</p>
 <div class="actions">${knop(id, 'aanbieder_top')}</div>
 ${secties(T.voor)}
 ${pin ? `<h2>Plannen en tarieven</h2><ul class="pkg-grid">${p.plannen.map((pl) => `<li><div class="pkg-card"><h3>${esc(pl.naam)}</h3><p class="pkg-price"><strong>${pl.maand ? eur(pl.maand) : '€ 0'}</strong> <span>per maand</span></p><p class="pkg-facts">${esc(pl.tarief)}</p></div></li>`).join('')}</ul>
