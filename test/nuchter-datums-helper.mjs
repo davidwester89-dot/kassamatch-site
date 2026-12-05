@@ -31,4 +31,6 @@ export const NOOT_PADEN_TEST = new Set(['/aanbieders/mypos/', '/aanbieders/shopi
 export const KR_PADEN_TEST = new Set(['/gidsen/', '/pinautomaat-vergelijken/', '/mypos-vs-sumup/']);
 // 4-12 partnerblog Trengo: nieuwe kaart op /gidsen/.
 export const TR_PADEN_TEST = new Set(['/gidsen/']);
-export const revisieDatum = (pad, vorige) => TR_PADEN_TEST.has(pad) ? '2026-12-04' : (NOOT_PADEN_TEST.has(pad) || KR_PADEN_TEST.has(pad) || pad === '/' || pad === '/aanbieders/' /* myPOS-deeplink 3-12 */) ? '2026-12-03' : (G2_PADEN_TEST.has(pad) || DR_PADEN_TEST.has(pad)) ? '2026-12-02' : CCV_KOOP_PADEN.has(pad) ? '2026-11-26' : HUREN_KOPEN_PADEN.has(pad) ? '2026-11-25' : BRONLINK2_PADEN.has(pad) ? '2026-11-24' : STIJL_PADEN.has(pad) ? '2026-11-18' : vorige;
+// 6-12 SEO/AEO-ronde: lead SumUp, CCV, unTill.
+export const AEO6_PADEN_TEST = new Set(['/aanbieders/sumup/', '/aanbieders/ccv/', '/aanbieders/untill/']);
+export const revisieDatum = (pad, vorige) => AEO6_PADEN_TEST.has(pad) ? '2026-12-06' : TR_PADEN_TEST.has(pad) ? '2026-12-04' : (NOOT_PADEN_TEST.has(pad) || KR_PADEN_TEST.has(pad) || pad === '/' || pad === '/aanbieders/' /* myPOS-deeplink 3-12 */) ? '2026-12-03' : (G2_PADEN_TEST.has(pad) || DR_PADEN_TEST.has(pad)) ? '2026-12-02' : CCV_KOOP_PADEN.has(pad) ? '2026-11-26' : HUREN_KOPEN_PADEN.has(pad) ? '2026-11-25' : BRONLINK2_PADEN.has(pad) ? '2026-11-24' : STIJL_PADEN.has(pad) ? '2026-11-18' : vorige;

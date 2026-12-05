@@ -9,6 +9,8 @@ const pct = (n) => n.toLocaleString('nl-NL') + '%';
 
 export const TEKSTEN = {
   ccv: {
+    // 6-12 SEO/AEO-ronde: direct antwoord als lead.
+    lead: 'CCV rekent een vast bedrag van € 0,068 per pinbetaling met een Nederlandse betaalpas, plus € 4,25 per maand per betaalautomaat. Een pinautomaat huur je vanaf € 25 per maand of koop je vanaf € 399 plus maandkosten vanaf € 16.',
     title: 'CCV transactiekosten en tarieven 2026: pinautomaten en huur',
     description: 'CCV transactiekosten: € 0,068 per pinbetaling met een Nederlandse pas. CCV pinautomaten huren vanaf € 25 per maand of kopen vanaf € 399. Tarieven 2026.',
     h1: 'CCV pinautomaat: tarieven, huur en kosten',
@@ -124,6 +126,8 @@ ${tabel(['Model', 'Eenmalig', 'Per maand'], [['Clover Flex Pocket', '€ 399', '
   },
 
   untill: {
+    // 6-12 SEO/AEO-ronde: direct antwoord als lead.
+    lead: 'Een unTill-kassa kost vanaf € 19 per maand: dat is unTill Air Basis bij een jaarabonnement (€ 21,85 per maand bij maandbetaling, excl. btw). unTill Air is de horecakassa-app die je zelf instelt; unTill Prime is het volledige systeem op maat, op offerte via een unTill-partner.',
     title: 'unTill kassa: prijzen unTill Air en Prime | KassaMatch',
     description: 'Wat kost unTill? unTill Air vanaf € 19 per maand (jaarabonnement, excl. btw), unTill Prime op offerte via een partner. Wat erin zit en voor wie.',
     h1: 'unTill: prijzen en voor wie het past',
@@ -176,6 +180,8 @@ ${tabel(['Pakket', 'Jaarabonnement', 'Maandabonnement', 'Wat erin zit'], [['Basi
   },
 
   sumup: {
+    // 6-12 SEO/AEO-ronde: direct antwoord als lead.
+    lead: 'SumUp kost 1,49% per pinbetaling zonder abonnement, of 0,99% met Betalingen Plus voor € 19 per maand. Het pinapparaat koop je eenmalig: de Solo Lite vanaf € 34, de Terminal met printer € 169 (excl. btw). Zonder abonnement zijn er geen vaste maandkosten.',
     title: 'SumUp kosten 2026: tarieven en pinapparaten | KassaMatch',
     description: 'Wat kost SumUp? 1,49% per pinbetaling zonder abonnement, 0,99% met Betalingen Plus (€ 19 per maand). Solo Lite vanaf € 34, Terminal € 169 excl. btw.',
     h1: 'SumUp: kosten, tarieven en pinapparaten',
