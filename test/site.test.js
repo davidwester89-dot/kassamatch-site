@@ -42,7 +42,7 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, regels', () => {
     assert.ok(!/goodfellas|vanlangenart/i.test(net), `${f}: netwerkfooter bevat een uitgesloten site`);
     for (const a of net.matchAll(/<a [^>]*>/g)) assert.doesNotMatch(a[0], /\srel=/, `${f}: netwerkfooter-rel ${a[0]}`);
     assert.match(s, /<details class="menu">/); assert.match(s, /<footer class="site">/);
-    if (/class="src">Door/.test(s)) assert.match(s, /Door Redactie KassaMatch/);
+    if (/class="src">Door/.test(s)) { assert.match(s, /Door (Niels Dekker|Lotte Vermeulen|Ronald Brouwer) /); assert.doesNotMatch(s, /Redactie|\{\{AUTEUR\}\}/); }
     for (const m of s.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)) JSON.parse(m[1]);
     for (const m of s.matchAll(/href="(\/[^"#?]*)/g)) {
       const p = m[1]; const t = p.endsWith('/') ? join('dist', p, 'index.html') : join('dist', p);
@@ -72,8 +72,8 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, regels', () => {
   const vs = readFileSync('dist/sumup-vs-zettle/index.html', 'utf8');
   assert.match(vs, /Solo Lite € 34 excl\. btw/); assert.ok(!/Solo Lite € 44/.test(vs)); assert.match(vs, /met oplaadstation € 44/);
   // Beide zoekvolgordes (sumup vs izettle / izettle vs sumup); dateModified en lastmod = zichtbare 'Laatst bijgewerkt' (30-10: logo's).
-  assert.match(vs, /<title>SumUp (vs|of) iZettle/); assert.match(vs, /<h1>iZettle vs SumUp/); assert.match(vs, /"dateModified":"2026-12-02"/); assert.match(vs, /Laatst bijgewerkt <time datetime="2026-12-02">/); // Golf 2 (2-12)
-  assert.match(readFileSync('dist/sitemap.xml', 'utf8'), /sumup-vs-zettle\/<\/loc><lastmod>2026-12-02</);
+  assert.match(vs, /<title>SumUp (vs|of) iZettle/); assert.match(vs, /<h1>iZettle vs SumUp/); assert.match(vs, /"dateModified":"2026-12-06"/); assert.match(vs, /Laatst bijgewerkt <time datetime="2026-12-06">/); // auteursnamen 6-12 (Golf 2 was 2-12)
+  assert.match(readFileSync('dist/sitemap.xml', 'utf8'), /sumup-vs-zettle\/<\/loc><lastmod>2026-12-06</);
   // Uitgebreide aanbiederpagina's: zichtbare FAQ + FAQPage, eigen controledatum, ≥ 600 woorden in <main>.
   for (const slug of ['ccv', 'lightspeed', 'mpluskassa', 'shopify-pos', 'untill', 'zettle', 'sumup', 'mypos', 'mollie']) {
     const s = readFileSync(`dist/aanbieders/${slug}/index.html`, 'utf8');

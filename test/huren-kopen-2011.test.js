@@ -18,19 +18,19 @@ test('huren-of-kopen: build, title/meta/H1/H2, L7, links, alleen myPOS-knop, gee
   const h2 = [...main.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1]);
   for (const h of ['Huren, kopen of kopen zonder abonnement', 'Kosten naast elkaar', 'Rekenvoorbeeld per maand', 'Eén dag of evenement', 'Zo kies je', 'Bronnen']) assert.ok(h2.includes(h), h);
   assert.match(H, /"datePublished":"2026-11-25"/);
-  assert.match(H, /"dateModified":"2026-12-03"/); // 2-12: partnerzin kort
-  assert.match(H, /Redactie KassaMatch/);
+  assert.match(H, /"dateModified":"2026-12-06"/); // auteursnamen 6-12
+  assert.match(H, /Door (Niels Dekker|Lotte Vermeulen|Ronald Brouwer) /);
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
-  assert.match(sm, /pinautomaat-huren-of-kopen\/<\/loc><lastmod>2026-12-03<\/lastmod>/);
+  assert.match(sm, /pinautomaat-huren-of-kopen\/<\/loc><lastmod>2026-12-06<\/lastmod>/);
   assert.match(sm, new RegExp(`gidsen/</loc><lastmod>${revisieDatum('/gidsen/', '2026-11-25')}</lastmod>`));
   assert.match(sm, /bronnen\/<\/loc><lastmod>2026-11-25<\/lastmod>/);
-  assert.match(sm, /goedkoopste-pinautomaat\/<\/loc><lastmod>2026-12-02<\/lastmod>/); // Golf 2 (2-12)
+  assert.match(sm, /goedkoopste-pinautomaat\/<\/loc><lastmod>2026-12-06<\/lastmod>/); // Golf 2 (2-12)
   assert.ok(readFileSync('dist/bronnen/index.html', 'utf8').includes('href="https://www.ccv.eu/nl/betaaloplossingen/apps-diensten/tap-to-pay"'));
   assert.ok(readFileSync('dist/gidsen/index.html', 'utf8').includes('href="/pinautomaat-huren-of-kopen/"'));
   const goedkoop = readFileSync('dist/goedkoopste-pinautomaat/index.html', 'utf8');
   assert.match(goedkoop, /<a href="\/pinautomaat-huren-of-kopen\/">pinautomaat huren of kopen<\/a>/);
-  assert.match(goedkoop, /"dateModified":"2026-12-02"/); // Golf 2 (2-12)
-  assert.match(goedkoop, /Laatst bijgewerkt <time datetime="2026-12-02">2 december 2026<\/time>/);
+  assert.match(goedkoop, /"dateModified":"2026-12-06"/); // auteursnamen 6-12
+  assert.match(goedkoop, /Laatst bijgewerkt <time datetime="2026-12-06">6 december 2026<\/time>/);
   assert.doesNotMatch(goedkoop, /CCV publiceert de prijs van de (betaal)?automaat/);
   assert.match(goedkoop, /CCV toont op de kooppagina een eenmalige prijs vanaf € 399 plus maandelijkse kosten vanaf € 16/);
   assert.match(goedkoop, /De eenmalige koopprijs staat niet op de tarievenpagina, maar wel op de CCV-pagina over pinautomaat kopen: vanaf € 399 plus maandelijkse kosten vanaf € 16/);

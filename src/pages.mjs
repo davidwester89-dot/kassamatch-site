@@ -1,4 +1,5 @@
 import { SITE, esc, ORG, GA_ID, ICONS, fmtDate } from './layout.mjs';
+import { AUTEUR } from './auteurs.mjs';
 import { logoImg } from './lib/logos.js';
 import { PRIVACY_UPDATED, cookieTabel, partnerNetwerk, grondslag, doorgifte, bewaartermijnen, rechten } from './privacy-avg.mjs';
 import { PARTNERLINKS, PARTNERLINKS_PAGINA } from './lib/partnerlinks.js';
@@ -90,7 +91,7 @@ ${ex[0].id === 'ccv' ? bron([['CCV: pinautomaat kopen', 'https://www.ccv.eu/nl/b
 <li><strong>Rekenen, niet raden.</strong> Vaste kosten plus aantal betalingen keer het tarief. Wat niet gepubliceerd is, noemen we onbekend.</li>
 <li><strong>De match is eerlijk.</strong> Eerst wat past, dan de kosten. In overzichten staan partners bovenaan, met de tag Partner.</li>
 </ol>
-<p class="author">Door <a href="/over/">${SITE.owner}</a> · <a href="/over/#methode">Hoe de match werkt</a></p>
+<p class="author">Door ${AUTEUR} · <a href="/over/#methode">Hoe de match werkt</a></p>
 </section>
 <section class="sec tint"><div class="faq-sec">
 ${faqHtml(homeFaq)}
@@ -641,7 +642,7 @@ export const disclaimer = {
 
 export const contact = {
   path: '/contact/', title: 'Contact | KassaMatch', h1: 'Contact', crumb: 'Contact', og: 'home',
-  description: 'Vraag, fout gezien of een tarief veranderd? Mail de redactie van KassaMatch. We passen het aan met bron.',
+  description: 'Vraag, fout gezien of een tarief veranderd? Mail KassaMatch. We passen het aan met bron.',
   schema: [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact KassaMatch', about: ORG }],
   body: `<article class="prose"><h1>Contact</h1>
 <p class="lead">Een vraag, een fout gezien of een tarief dat veranderd is? Mail ons op <a href="mailto:${SITE.email}" data-cta="contact_mail">${SITE.email}</a>.</p>

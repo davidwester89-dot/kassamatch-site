@@ -27,7 +27,7 @@ test('on-page SEO: unieke titels, meta 70-155, één H1, canonical, og, schema, 
     assert.ok(sm.includes(`<loc>${url}</loc>`), `${f}: sitemap`);
     const ld = [...s.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     if (url !== 'https://kassamatch.nl/') assert.ok(ld.some((x) => x['@type'] === 'BreadcrumbList'), `${f}: BreadcrumbList`);
-    for (const a of ld.filter((x) => x['@type'] === 'Article')) assert.equal(a.author.name, 'Redactie KassaMatch');
+    for (const a of ld.filter((x) => x['@type'] === 'Article')) assert.match(a.author.name, /^(Niels Dekker|Lotte Vermeulen|Ronald Brouwer)$/);
     const faq = ld.find((x) => x['@type'] === 'FAQPage');
     if (faq) assert.ok((s.match(/<details>/g) || []).length >= faq.mainEntity.length, `${f}: FAQPage zonder zichtbare FAQ`);
     // Koppen in volgorde: geen sprong van h1 naar h3 vóór de eerste h2.

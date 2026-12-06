@@ -15,8 +15,8 @@ const H = 'dist/kassasysteem-horeca/index.html';
 test('horeca: title, meta, byline en één og:image', () => {
   const h = read(H);
   assert.match(h, /<title>Kassasysteem horeca: prijzen en functies vergeleken<\/title>/);
-  assert.ok(tekst(h).includes('Redactie KassaMatch · 3 november 2026'));
-  assert.match(h, /"author":\{"@type":"Organization","name":"Redactie KassaMatch"/);
+  assert.match(tekst(h), /Door (Niels Dekker|Lotte Vermeulen|Ronald Brouwer) · /);
+  assert.match(h, /"author":\{"@type":"Person","name":"(Niels Dekker|Lotte Vermeulen|Ronald Brouwer)"/);
   assert.equal((h.match(/property="og:image"/g) || []).length, 1);
 });
 
@@ -43,6 +43,6 @@ test('L7 3-11: nieuwe gids (hub /gidsen/ later 5-11) op de pushdatum', () => {
   assert.match(sm, /<loc>https:\/\/kassamatch\.nl\/bronnen\/<\/loc><lastmod>2026-11-25<\/lastmod>/); // 25-11: bron CCV Tap to Pay (gids huren of kopen)
   assert.match(sm, new RegExp(`<loc>https://kassamatch\\.nl/gidsen/</loc><lastmod>${revisieDatum('/gidsen/', '2026-11-25')}</lastmod>`)); // 25-11: kaart huren of kopen; geen lift 26-11 (geen eigen bodywijziging)
   const h = read(H);
-  assert.match(h, /"datePublished":"2026-11-03","dateModified":"2026-11-18"/);
-  assert.match(h, /bijgewerkt <time datetime="2026-11-18">/i);
+  assert.match(h, /"datePublished":"2026-11-03","dateModified":"2026-12-06"/); // auteursnamen 6-12
+  assert.match(h, /bijgewerkt <time datetime="2026-12-06">/i);
 });
