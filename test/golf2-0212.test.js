@@ -15,9 +15,10 @@ test('Golf 2: direct antwoord + note-CTA, FAQ-schema = zichtbare FAQ, datums 202
   const sm = read('dist/sitemap.xml');
   for (const p of G2_PADEN) {
     const h = read(`dist${p}index.html`);
-    assert.ok(sm.includes(`<loc>https://kassamatch.nl${p}</loc><lastmod>${G2_UPD}</lastmod>`), p);
-    assert.match(h, new RegExp(`Laatst bijgewerkt <time datetime="${G2_UPD}">2 december 2026</time>`), p);
-    assert.match(h, new RegExp(`"dateModified": ?"${G2_UPD}"`), p);
+    const dG = revisieDatum(p, G2_UPD); // auteursnamen 6-12 tilt verder
+    assert.ok(sm.includes(`<loc>https://kassamatch.nl${p}</loc><lastmod>${dG}</lastmod>`), p);
+    assert.match(h, new RegExp(`Laatst bijgewerkt <time datetime="${dG}">`), p);
+    assert.match(h, new RegExp(`"dateModified": ?"${dG}"`), p);
     assert.match(h, /"datePublished": ?"2026-10-19"/, p);
     const na = h.slice(h.indexOf('</h1>'));
     const lead = tekst(na.match(/<p class="lead">(.*?)<\/p>/s)[1]);
@@ -29,7 +30,7 @@ test('Golf 2: direct antwoord + note-CTA, FAQ-schema = zichtbare FAQ, datums 202
     const zichtbaar = [...h.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/gs)].map((m) => [m[1], m[2]]);
     for (const q of faq.mainEntity) assert.ok(zichtbaar.some(([v, a]) => k(v) === k(q.name) && k(a) === k(q.acceptedAnswer.text)), `${p}: ${q.name}`);
   }
-  for (const [p, d] of [['/', '2026-12-03'], ['/aanbieders/', '2026-12-03'], ['/gidsen/', revisieDatum('/gidsen/', '2026-11-25')]]) { // / en /aanbieders/: myPOS-deeplink 3-12 (eerder partners eerst 2-12)
+  for (const [p, d] of [['/', revisieDatum('/', '2026-12-03')], ['/aanbieders/', '2026-12-03'], ['/gidsen/', revisieDatum('/gidsen/', '2026-11-25')]]) { // / en /aanbieders/: myPOS-deeplink 3-12 (eerder partners eerst 2-12)
     assert.ok(sm.includes(`<loc>https://kassamatch.nl${p}</loc><lastmod>${d}</lastmod>`), p);
   }
 });

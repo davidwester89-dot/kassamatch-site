@@ -26,7 +26,7 @@ test('L7 26-11: lastmod en zichtbaar bijgewerkt op / en /pinautomaat-vergelijken
   const d = '2026-11-26';
   for (const p of PADEN.filter((x) => x !== '/')) { // '/' 2-12: partners eerst (eigen bodywijziging), zie nuchter-datums-helper
     const dp = revisieDatum(p, '2026-11-03'); // 3-12: inlink kassarollen tilt /pinautomaat-vergelijken/ verder
-    assert.ok([d, '2026-12-03'].includes(dp), p);
+    assert.ok([d, '2026-12-03', '2026-12-06' /* auteursnamen 6-12 */].includes(dp), p);
     assert.match(sm, new RegExp(`<loc>https://kassamatch\\.nl${p.replace(/[/.]/g, '\\$&')}</loc><lastmod>${dp}</lastmod>`), p);
     assert.match(html(p), new RegExp(`Laatst bijgewerkt <time datetime="${dp}">`));
   }

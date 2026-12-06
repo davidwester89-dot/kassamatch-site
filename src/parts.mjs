@@ -1,4 +1,5 @@
 import { PARTNERLINKS as PL_MAP } from './lib/partnerlinks.js';
+import { AUTEUR } from './auteurs.mjs';
 import { SITE, esc, ORG, AUTHOR, fmtDate } from './layout.mjs';
 import { logoImg } from './lib/logos.js';
 import { AANBIEDERS, CHECKED, PIN_IDS, goedkoopsteHardware } from './lib/aanbieders.js';
@@ -7,7 +8,7 @@ import { knop } from './lib/partnerlinks.js';
 export const A = AANBIEDERS;
 export const DATE = '2026-10-19';
 export const kortNaam = (id) => A[id].naam.split(' (')[0];
-export const by = (d = DATE) => `<p class="src">Door ${SITE.owner} · ${fmtDate(d)}</p>`;
+export const by = (d = DATE) => `<p class="src">Door ${AUTEUR} · ${fmtDate(d)}</p>`;
 export const bron = (...lists) => {
   const all = lists.flat();
   const seen = new Set();
@@ -76,4 +77,4 @@ export function acard(id, { level = 'h2', pos = 'lijst' } = {}) {
 <div class="pc-cta">${knop(id, pos, 'btn sm')}<a href="/aanbieders/${p.slug}/">Alles over ${esc(kortNaam(id))} →</a></div></li>`;
 }
 
-export const methodBox = (h = 'h2') => `<section class="method" id="methode"><${h}>Zo vergelijken we</${h}><ol><li><strong>Tarieven van de aanbieder zelf.</strong> Elk bedrag komt van de prijspagina van de aanbieder, met link naar de bron op de pagina <a href="/bronnen/">bronnen</a>. Publiceert een aanbieder iets niet, dan staat er "onbekend" of "op offerte".</li><li><strong>Rekenen, niet raden.</strong> Pinkosten per maand = vaste kosten + aantal pinbetalingen × tarief. We rekenen met betalingen met een Nederlandse consumentenbetaalpas en kiezen per aanbieder het goedkoopste plan bij jouw volume. Creditcards, zakelijke passen en online betalingen kosten vaak meer.</li><li><strong>Partners eerst in overzichten.</strong> Aanbieders met een partnerlink staan bovenaan, met de tag Partner. De match kijkt eerst naar wat past, dan naar de kosten; daar telt commissie nooit mee, en de match leest de partnerlinks niet eens.</li></ol><p class="src">Door ${SITE.owner} · Tarieven gecontroleerd op ${fmtDate(CHECKED)}</p></section>`;
+export const methodBox = (h = 'h2') => `<section class="method" id="methode"><${h}>Zo vergelijken we</${h}><ol><li><strong>Tarieven van de aanbieder zelf.</strong> Elk bedrag komt van de prijspagina van de aanbieder, met link naar de bron op de pagina <a href="/bronnen/">bronnen</a>. Publiceert een aanbieder iets niet, dan staat er "onbekend" of "op offerte".</li><li><strong>Rekenen, niet raden.</strong> Pinkosten per maand = vaste kosten + aantal pinbetalingen × tarief. We rekenen met betalingen met een Nederlandse consumentenbetaalpas en kiezen per aanbieder het goedkoopste plan bij jouw volume. Creditcards, zakelijke passen en online betalingen kosten vaak meer.</li><li><strong>Partners eerst in overzichten.</strong> Aanbieders met een partnerlink staan bovenaan, met de tag Partner. De match kijkt eerst naar wat past, dan naar de kosten; daar telt commissie nooit mee, en de match leest de partnerlinks niet eens.</li></ol><p class="src">Door ${AUTEUR} · Tarieven gecontroleerd op ${fmtDate(CHECKED)}</p></section>`;
