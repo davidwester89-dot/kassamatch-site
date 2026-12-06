@@ -253,7 +253,7 @@ const vsFaq = [
   ['Is iZettle hetzelfde als PayPal Point of Sale?', 'Ja. Zettle by PayPal heet nu PayPal Point of Sale. PayPal rekent 1,95% per pinbetaling en de kassa-app kost niets extra.'],
 ];
 export const sumupVsZettle = {
-  ...article({ path: '/sumup-vs-zettle/', title: 'SumUp vs iZettle 2026: kosten per pinbetaling', h1: 'iZettle vs SumUp: wat is goedkoper voor jou?', description: 'SumUp vs iZettle (nu PayPal Point of Sale): SumUp 1,49%, iZettle 1,95% per pinbetaling. Apparaat, kassa-app en een rekenvoorbeeld per maand naast elkaar.', updated: '2026-11-05', og: 'vs-sumup-zettle', faq: vsFaq }),
+  ...article({ path: '/sumup-vs-zettle/', title: 'SumUp of iZettle? Kosten per pinbetaling vergeleken (2026)', h1: 'iZettle vs SumUp: wat is goedkoper voor jou?', description: 'SumUp vs iZettle (nu PayPal Point of Sale): SumUp 1,49%, iZettle 1,95% per pinbetaling. Apparaat, kassa-app en een rekenvoorbeeld per maand naast elkaar.', updated: '2026-11-05', og: 'vs-sumup-zettle', faq: vsFaq }),
   crumb: 'SumUp of Zettle',
   body: `<article class="prose"><h1>iZettle vs SumUp: wat is goedkoper voor jou?</h1>${by()}
 <p class="lead">SumUp is per pinbetaling goedkoper dan Zettle: 1,49% zonder abonnement, of 0,99% met Betalingen Plus voor € 19 per maand, tegen 1,95% bij Zettle. Ook het goedkoopste apparaat kost minder: de SumUp Solo Lite ${eur(goedkoopsteHardware('sumup'))} tegen de PayPal Reader ${eur(goedkoopsteHardware('zettle'))} (excl. btw). Zettle rekent wel één tarief voor alle kaarten, ook American Express.</p>
