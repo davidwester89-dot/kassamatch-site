@@ -12,19 +12,19 @@ const T = {
  "winkel": {
   "doel": "/ai-voor-webshops/",
   "kop": "Klantvragen en productteksten met AI",
-  "tekst": "Verkoop je in de winkel én online? Een AI-tool op maat zet antwoorden op klantvragen over levertijd en voorraad voor je klaar en schrijft productteksten in jouw stijl. Jij keurt goed. Vaste prijs vanaf €950, eerst een gratis demo.",
+  "tekst": "Verkoop je in de winkel én online? Een AI-tool op maat zet antwoorden op klantvragen over levertijd en voorraad voor je klaar en schrijft productteksten in jouw stijl. Jij keurt goed. Vaste prijs vanaf €895, eerst een gratis demo.",
   "knop": "Bekijk AI voor winkels bij AI Tool Match"
  },
  "horeca": {
   "doel": "/ai-voor-horeca/",
   "kop": "Reserveringsvragen en reviews met AI",
-  "tekst": "Een AI-tool op maat beantwoordt reserveringsvragen, groepsaanvragen en reviews in de toon van jouw zaak. Jij keurt goed voordat er iets verstuurd wordt. Vaste prijs vanaf €950, eerst een gratis demo.",
+  "tekst": "Een AI-tool op maat beantwoordt reserveringsvragen, groepsaanvragen en reviews in de toon van jouw zaak. Jij keurt goed voordat er iets verstuurd wordt. Vaste prijs vanaf €895, eerst een gratis demo.",
   "knop": "Bekijk AI voor horeca bij AI Tool Match"
  },
  "klantvragen": {
   "doel": "/klantenservice-automatiseren-met-ai/",
   "kop": "Klantvragen sneller beantwoorden met AI",
-  "tekst": "Een AI-tool op maat zet antwoorden op mail, chat en WhatsApp voor je klaar, met de kennis van jouw zaak: openingstijden, assortiment en levertijden. Jij keurt goed. Vaste prijs vanaf €950, eerst een gratis demo.",
+  "tekst": "Een AI-tool op maat zet antwoorden op mail, chat en WhatsApp voor je klaar, met de kennis van jouw zaak: openingstijden, assortiment en levertijden. Jij keurt goed. Vaste prijs vanaf €895, eerst een gratis demo.",
   "knop": "Bekijk AI voor klantvragen bij AI Tool Match"
  }
 };
