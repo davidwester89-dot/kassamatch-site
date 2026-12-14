@@ -5,7 +5,8 @@ import { execSync } from 'node:child_process';
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { PARTNERLINKS as PL_AANBIEDERS, PARTNERLINKS_PAGINA } from '../src/lib/partnerlinks.js';
-const PARTNERLINKS = { ...PL_AANBIEDERS, ...PARTNERLINKS_PAGINA }; // 3-12: ook partners die geen aanbieder zijn (kassarollen)
+import { SHOPIFY_PRIJZEN } from '../src/shopify-pos-kosten.mjs';
+const PARTNERLINKS = { ...PL_AANBIEDERS, ...PARTNERLINKS_PAGINA, shopifyPrijzen: SHOPIFY_PRIJZEN }; // 14-12: Shopify-deeplink prijspagina (blog) // 3-12: ook partners die geen aanbieder zijn (kassarollen)
 import { AANBIEDERS } from '../src/lib/aanbieders.js';
 
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
