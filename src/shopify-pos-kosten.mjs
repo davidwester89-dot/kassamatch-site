@@ -6,6 +6,7 @@ import { esc } from './layout.mjs';
 import { article, by, faqHtml, matchCta, PTAG } from './parts.mjs';
 
 export const SP_DATE = '2026-12-14';
+export const SP_UPD = '2026-12-18'; // Taalronde 18-12: rekenvoorbeeld vaste kosten verduidelijkt (L7)
 export const SP_PATH = '/shopify-pos-kosten/';
 // Niet in lib/partnerlinks.js: dat bestand laadt ook client-side (/kassa-match/). De match leest deze link nooit.
 export const SHOPIFY_PRIJZEN = 'https://shopify.pxf.io/c/7989613/1061744/13624?u=https%3A%2F%2Fwww.shopify.com%2Fnl%2Fpos%2Fprijzen';
@@ -26,9 +27,9 @@ const spFaq = [
 ];
 
 export const shopifyPosKosten = {
-  ...article({ path: SP_PATH, title: 'Shopify POS kosten: wat betaal je voor kassa en webshop?', h1: 'Shopify POS kosten: wat betaal je voor kassa en webshop samen?', description: 'Wat kost Shopify POS? Abonnementen, POS Pro, kaarttarieven in de winkel en voor welke winkel met webshop het loont.', date: SP_DATE, updated: SP_DATE, og: 'kassa', parents: [['/gidsen/', 'Gidsen']], faq: spFaq }),
+  ...article({ path: SP_PATH, title: 'Shopify POS kosten: wat betaal je voor kassa en webshop?', h1: 'Shopify POS kosten: wat betaal je voor kassa en webshop samen?', description: 'Wat kost Shopify POS? Abonnementen, POS Pro, kaarttarieven in de winkel en voor welke winkel met webshop het loont.', date: SP_DATE, updated: SP_UPD, og: 'kassa', parents: [['/gidsen/', 'Gidsen']], faq: spFaq }),
   crumb: 'Shopify POS kosten',
-  stamp: { checked: SP_DATE, updated: SP_DATE },
+  stamp: { checked: SP_DATE, updated: SP_UPD },
   body: `<article class="prose"><h1>Shopify POS kosten: wat betaal je voor kassa en webshop samen?</h1>${by(SP_DATE)}
 <p class="lead">Heb je een winkel en een webshop, dan wil je één voorraad en één klantenlijst. Shopify POS is de kassa van Shopify en werkt samen met je Shopify-webshop. Hier lees je wat het kost per maand, wat je per pinbetaling betaalt en wanneer je POS Pro nodig hebt.</p>
 <div class="out">${spKnop('shopifypos_top', 'Bekijk de prijzen van Shopify POS')}</div>
@@ -53,7 +54,7 @@ ${PLANS.map(([n, m, p, w]) => `<tr><th scope="row">${n}</th><td class="n" data-l
 </ul>
 <p>Sta je alleen in je winkel, dan heb je POS Pro meestal niet nodig. Werk je met personeel of meerdere winkels, dan loont het vaak wel.</p>
 <h2 id="rekenvoorbeeld">Wat kost het per maand voor een kleine winkel?</h2>
-<p>Stel: je hebt een webshop op Basic en verkoopt in je winkel voor € 5.000 per maand met de pin, in 200 betalingen. Dan betaal je € 28 abonnement, € 37,50 aan percentage en € 20 aan vaste kosten per betaling. Samen is dat ongeveer € 86 per maand. Een kaartlezer koop je eenmalig. Hoe dat zich verhoudt tot andere kassa's, zie je in <a href="/transactiekosten-vergelijken/">transactiekosten vergelijken</a>.</p>
+<p>Stel: je hebt een webshop op Basic en verkoopt in je winkel voor € 5.000 per maand met de pin, in 200 betalingen. Dan betaal je € 28 abonnement, € 37,50 aan percentage en € 20 aan vaste kosten (€ 0,10 per betaling). Samen is dat ongeveer € 86 per maand. Een kaartlezer koop je eenmalig. Hoe dat zich verhoudt tot andere kassa's, zie je in <a href="/transactiekosten-vergelijken/">transactiekosten vergelijken</a>.</p>
 <h2 id="vergelijken">Shopify POS of een andere kassa?</h2>
 <p>Shopify POS is sterk als je al een Shopify-webshop hebt of wilt. Heb je geen webshop, of een horecazaak, dan passen andere kassa's vaak beter. Alle kassa's naast elkaar staan in <a href="/kassasysteem-vergelijken/">kassasysteem vergelijken</a>. Twijfel je tussen webshopplatforms, lees dan op ShopMatch <a href="https://shopmatch.nl/blog/shopify-wix-jouwweb-kleine-webshop/" rel="noopener">Shopify, Wix of JouwWeb voor een kleine webshop</a>.</p>
 <p>Print je bonnetjes? Lees dan welke rollen je nodig hebt in <a href="/kassarollen-pinrollen/">kassarollen en pinrollen</a>.</p>
