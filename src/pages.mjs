@@ -503,7 +503,7 @@ export const horeca = {
   crumb: 'Kassasysteem horeca', stamp: { checked: HORECA_CHECKED, updated: HORECA_UPD },
   body: `<article class="prose"><h1>Kassasysteem horeca: prijzen en functies vergeleken</h1>${by(HORECA_UPD)}
 <p class="lead">Een kassa voor je café of restaurant moet meer kunnen dan afrekenen. Denk aan tafels, bonnen voor de keuken en pinnen aan tafel. Hieronder zie je wat ${link('lightspeed')}, ${link('untill')} en ${link('mplus')} daarvoor bieden en wat het kost, met de prijzen van hun eigen sites.</p>
-<p>Alle kassasystemen naast elkaar, ook voor winkels, staan in <a href="/kassasysteem-vergelijken/">kassasysteem vergelijken</a>.</p>
+<p>Alle kassasystemen naast elkaar, ook voor winkels, staan in <a href="/kassasysteem-vergelijken/">kassasysteem vergelijken</a>. Wil je ook online reserveringen aannemen, lees dan wat een <a href="/reserveringssysteem-restaurant/">reserveringssysteem voor je restaurant</a> kost.</p>
 <h2>Wat moet een horecakassa kunnen?</h2>
 <ul><li><strong>Tafels en plattegrond.</strong> unTill Air Horeca heeft een tafelplan met tafelstatus: aan de kleur zie je of een tafel bezet is en met welke gang hij bezig is. MplusKASSA toont de tafels op een plattegrond die je zelf indeelt, of in een lijst.</li>
 <li><strong>Bonnen voor keuken en bar.</strong> Bij unTill Air print je keuken- en barbonnen vanaf het pakket Standaard. Lightspeed en MplusKASSA hebben ook een keukenscherm, zodat bestellingen digitaal in de keuken binnenkomen.</li>
@@ -557,7 +557,7 @@ export const gidsHub = {
   description: 'Welke pinautomaat of kassa past bij je zaak? Gidsen over kosten per pinbetaling, huren of kopen, een kassasysteem kiezen en wat de Belastingdienst vraagt.',
   schema: [faqSchema(hubFaq)],
   body: `<h1>Gidsen over pinautomaten en kassasystemen</h1><p class="lead">Uitleg en rekenvoorbeelden, met de tarieven van de aanbieders en de regels van de Belastingdienst.</p>
-<div class="grid cards">${[...GIDSEN, ['/sumup-vs-zettle/', 'SumUp of Zettle', 'Tarief, apparaat en kassa-app naast elkaar.'], ['/mypos-vs-sumup/', 'myPOS of SumUp', 'Maandprijs, percentage en welk plan bij lage of hogere omzet.'], ['/pinautomaat-huren-of-kopen/', 'Huren of kopen', 'Huur, aanschaf en kosten per betaling naast elkaar.'], ['/kassarollen-pinrollen/', 'Kassarollen en pinrollen', 'Welke maat past in je pinautomaat of bonprinter, en wat een rol kost.'], ['/klantvragen-winkel-horeca/', 'Klantvragen bundelen', 'WhatsApp, mail en Instagram in één inbox voor je team.'], ['/shopify-pos-kosten/', 'Shopify POS kosten', 'Abonnement, POS Pro en pinkosten voor winkel en webshop samen.']].map(([h, t, d]) => `<a class="card" href="${h}"><h2>${esc(t)}</h2><p>${esc(d)}</p><span class="more">Lees verder →</span></a>`).join('')}</div>
+<div class="grid cards">${[...GIDSEN, ['/sumup-vs-zettle/', 'SumUp of Zettle', 'Tarief, apparaat en kassa-app naast elkaar.'], ['/mypos-vs-sumup/', 'myPOS of SumUp', 'Maandprijs, percentage en welk plan bij lage of hogere omzet.'], ['/pinautomaat-huren-of-kopen/', 'Huren of kopen', 'Huur, aanschaf en kosten per betaling naast elkaar.'], ['/kassarollen-pinrollen/', 'Kassarollen en pinrollen', 'Welke maat past in je pinautomaat of bonprinter, en wat een rol kost.'], ['/klantvragen-winkel-horeca/', 'Klantvragen bundelen', 'WhatsApp, mail en Instagram in één inbox voor je team.'], ['/shopify-pos-kosten/', 'Shopify POS kosten', 'Abonnement, POS Pro en pinkosten voor winkel en webshop samen.'], ['/reserveringssysteem-restaurant/', 'Reserveringssysteem restaurant', 'Wat online reserveren kost, no-shows voorkomen en waar je op let.']].map(([h, t, d]) => `<a class="card" href="${h}"><h2>${esc(t)}</h2><p>${esc(d)}</p><span class="more">Lees verder →</span></a>`).join('')}</div>
 <div class="prose">
 <h2>Waar begin je?</h2>
 <p>Begin bij je eigen vraag. Wil je alleen pinbetalingen aannemen, bijvoorbeeld op de markt of bij klanten thuis? Dan zoek je een pinautomaat, en draait het vooral om de kosten per betaling. Wil je ook producten, voorraad, tafels of personeel beheren? Dan zoek je een kassasysteem, met een pinkoppeling erbij.</p>
@@ -620,7 +620,7 @@ ${GA_ID ? `<h2 id="cookies">Cookies en statistieken</h2><p>We gebruiken geen adv
 <p>Je keuze bewaren we 12 maanden in je browser: in lokale opslag en in een cookie van deze site (<code>km-consent</code>). Je kunt je keuze altijd wijzigen via <a href="/privacy/#cookies" data-consent-open>Cookie-instellingen</a> (ook onderaan elke pagina). Kies je daarna "Alleen essentieel", dan stoppen we Google Analytics en wissen we de <code>_ga</code>-cookies.</p>
 <h3>Welke cookies en opslag?</h3>${cookieTabel(GA_ID, 'km-consent')}
 ` : '<h2 id="cookies">Cookies en statistieken</h2><p>We plaatsen geen cookies: geen advertentiecookies en geen statistiekcookies. Zetten we later statistieken aan, dan vragen we eerst je toestemming in een cookiemelding en passen we deze pagina aan.</p>'}<h2>Links naar aanbieders</h2><p>Klik je door naar een aanbieder, dan geldt de privacyverklaring van die aanbieder. Bij een partnerlink ziet de aanbieder dat je via KassaMatch komt.</p>
-${partnerNetwerk(SITE.name, { ...PARTNERLINKS, ...PARTNERLINKS_PAGINA, ...TRENGO })}
+${partnerNetwerk(SITE.name, { ...PARTNERLINKS, ...PARTNERLINKS_PAGINA, ...TRENGO, ...COUVERTO })}
 ${grondslag()}
 ${doorgifte()}
 ${bewaartermijnen(14)}
@@ -658,4 +658,6 @@ export const notfound = {
 export { kassarollen } from './kassarollen.mjs';
 export { klantvragen } from './klantcontact-trengo.mjs';
 export { shopifyPosKosten } from './shopify-pos-kosten.mjs';
+export { reserveringssysteem } from './reserveringssysteem-restaurant.mjs';
+import { COUVERTO } from './reserveringssysteem-restaurant.mjs';
 import { TRENGO } from './klantcontact-trengo.mjs';
