@@ -56,7 +56,7 @@ ${PLANS.map(([n, m, p, w]) => `<tr><th scope="row">${n}</th><td class="n" data-l
 <h2 id="rekenvoorbeeld">Wat kost het per maand voor een kleine winkel?</h2>
 <p>Stel: je hebt een webshop op Basic en verkoopt in je winkel voor € 5.000 per maand met de pin, in 200 betalingen. Dan betaal je € 28 abonnement, € 37,50 aan percentage en € 20 aan vaste kosten (€ 0,10 per betaling). Samen is dat ongeveer € 86 per maand. Een kaartlezer koop je eenmalig. Hoe dat zich verhoudt tot andere kassa's, zie je in <a href="/transactiekosten-vergelijken/">transactiekosten vergelijken</a>.</p>
 <h2 id="vergelijken">Shopify POS of een andere kassa?</h2>
-<p>Shopify POS is sterk als je al een Shopify-webshop hebt of wilt. Heb je geen webshop, of een horecazaak, dan passen andere kassa's vaak beter. Alle kassa's naast elkaar staan in <a href="/kassasysteem-vergelijken/">kassasysteem vergelijken</a>. Twijfel je tussen webshopplatforms, lees dan op ShopMatch <a href="https://shopmatch.nl/blog/shopify-wix-jouwweb-kleine-webshop/" rel="noopener">Shopify, Wix of JouwWeb voor een kleine webshop</a>.</p>
+<p>Shopify POS is sterk als je al een Shopify-webshop hebt of wilt. Heb je geen webshop, of een horecazaak, dan passen andere kassa's vaak beter. Alle kassa's staan naast elkaar in <a href="/kassasysteem-vergelijken/">kassasysteem vergelijken</a>. Twijfel je tussen webshopplatforms, lees dan op ShopMatch <a href="https://shopmatch.nl/blog/shopify-wix-jouwweb-kleine-webshop/" rel="noopener">Shopify, Wix of JouwWeb voor een kleine webshop</a>.</p>
 <p>Print je bonnetjes? Lees dan welke rollen je nodig hebt in <a href="/kassarollen-pinrollen/">kassarollen en pinrollen</a>.</p>
 <div class="out">${spKnop('shopifypos_slot', 'Start met Shopify POS')}</div>
 ${faqHtml(spFaq)}
