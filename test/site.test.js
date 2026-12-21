@@ -7,7 +7,8 @@ import { join } from 'node:path';
 import { PARTNERLINKS as PL_AANBIEDERS, PARTNERLINKS_PAGINA } from '../src/lib/partnerlinks.js';
 import { SHOPIFY_PRIJZEN } from '../src/shopify-pos-kosten.mjs';
 import { COUVERTO } from '../src/reserveringssysteem-restaurant.mjs';
-const PARTNERLINKS = { ...PL_AANBIEDERS, ...PARTNERLINKS_PAGINA, shopifyPrijzen: SHOPIFY_PRIJZEN, ...COUVERTO }; // 19-12: Couverto (blog) // 14-12: Shopify-deeplink prijspagina (blog) // 3-12: ook partners die geen aanbieder zijn (kassarollen)
+import { MYPOS_GLASS } from '../src/telefoon-als-pinautomaat.mjs';
+const PARTNERLINKS = { ...PL_AANBIEDERS, ...PARTNERLINKS_PAGINA, shopifyPrijzen: SHOPIFY_PRIJZEN, ...COUVERTO, myposGlass: MYPOS_GLASS }; // 21-12: myPOS Glass-deeplink (blog Tap to Pay) // 19-12: Couverto (blog) // 14-12: Shopify-deeplink prijspagina (blog) // 3-12: ook partners die geen aanbieder zijn (kassarollen)
 import { AANBIEDERS } from '../src/lib/aanbieders.js';
 
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });

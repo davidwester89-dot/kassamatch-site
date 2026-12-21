@@ -101,9 +101,11 @@ ${tabel(['Model', 'Eenmalig', 'Per maand'], [['Clover Flex Pocket', '€ 399', '
   },
 
   shopify: {
-    title: 'Shopify POS: kosten en POS Pro in Nederland | KassaMatch',
-    description: 'Wat kost Shopify POS in Nederland? Abonnement vanaf € 28 per maand, POS Pro + € 79 per locatie, kaarttarieven en hardware. Met bron en controledatum.',
-    h1: 'Shopify POS: kosten en voor wie het past',
+    // 21-12 zoekvolume (GSC: 'shopify kassasysteem' meeste vertoningen, ook 'shopify kassa', 'shopify pos integratie').
+    lead: 'Het kassasysteem van Shopify heet Shopify POS. De kassa zit in elk Shopify-abonnement, vanaf € 28 per maand (Basic, maandelijks). POS Pro kost € 79 per maand per locatie extra, of € 59 bij jaarbetaling. Pinnen in de winkel kost bij Basic 0,75% + € 0,10 per betaling. Winkel en webshop delen producten, voorraad en klanten.',
+    title: 'Shopify kassasysteem (POS): kosten en POS Pro | KassaMatch',
+    description: 'Shopify kassasysteem (Shopify POS): abonnement vanaf € 28 per maand, POS Pro € 79 per locatie, kaarttarieven en hardware. Koppelt met je webshop.',
+    h1: 'Shopify kassasysteem (POS): kosten en voor wie het past',
     voor: [['Wat kost Shopify POS?', `<p>Shopify POS kost je op vier manieren: een Shopify-abonnement, eventueel POS Pro per winkel, een tarief per kaartbetaling en hardware. Shopify toont de bedragen op de <a href="https://www.shopify.com/nl/pos/prijzen" rel="noopener">Nederlandse POS-prijspagina</a> in euro. Wij controleerden ze op 27 oktober 2026.</p>
 <p>Het abonnement begint bij € 28 per maand (Basic, maandelijks abonnement). POS Pro komt daar per locatie bij: € 79 per maand bij maandelijkse betaling, of € 59 per maand bij jaarbetaling.</p>`]],
     na: [
@@ -118,6 +120,8 @@ ${tabel(['Model', 'Eenmalig', 'Per maand'], [['Clover Flex Pocket', '€ 399', '
       ['Shopify POS of Lightspeed?', `<p>Shopify POS past vooral als je al een Shopify-webshop hebt: winkel en webshop delen producten, voorraad en klanten. <a href="/aanbieders/lightspeed/">Lightspeed</a> heeft eCom in de retailpakketten, aparte horecapakketten en prijzen in euro. Zoek je alleen een simpel pinapparaat zonder abonnement, kijk dan naar <a href="/aanbieders/zettle/">Zettle</a>. Hulp bij kiezen vind je in <a href="/kassasysteem-kiezen/">kassasysteem kiezen</a>, en alles naast elkaar in <a href="/kassasysteem-vergelijken/">kassasysteem vergelijken</a>.</p>`],
     ],
     faq: [
+      ['Wat is het Shopify kassasysteem?', 'Shopify POS is de kassa-app van Shopify voor verkopen in je winkel. Je kunt afrekenen zonder extra hardware of met een iPad-standaard, barcodescanner, kassalade en bonprinter. De kassa zit in elk betaald Shopify-abonnement.'],
+      ['Koppelt het Shopify kassasysteem met mijn webshop?', 'Ja. Shopify POS en je Shopify-webshop delen producten, voorraad en klanten. Verkoop je iets in de winkel, dan zie je dat ook in de voorraad van je webshop. Je hebt geen aparte koppeling nodig.'],
       ['Wat kost Shopify POS?', 'Een Shopify-abonnement vanaf € 28 per maand (Basic, maandelijks), eventueel POS Pro voor € 79 per maand per locatie (bij jaarbetaling € 59), plus kaarttarieven en hardware. Prijzen gecontroleerd op 27 oktober 2026.'],
       ['Werkt Shopify POS in Nederland?', 'Ja. Volgens Shopify kun je POS in bijna elk land gebruiken, en Nederland staat in de lijst van landen met Shopify Payments. De Nederlandse prijspagina toont de tarieven in euro.'],
       ['Wat is Shopify POS Pro?', 'Een uitbreiding per winkel voor € 79 per maand, of € 59 per maand bij jaarbetaling. Je krijgt onder meer onbeperkt medewerkers met toegang, rollen en toestemmingen, voorraadbeheer en uitgebreidere rapporten.'],
