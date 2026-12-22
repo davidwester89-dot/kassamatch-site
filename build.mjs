@@ -105,7 +105,8 @@ const TAAL21_UPD = '2026-12-21';
 const TAAL21_PADEN = new Set(['/aanbieders/lightspeed/', '/aanbieders/shopify-pos/', '/gidsen/', '/pinautomaat-huren-of-kopen/']);
 // L7 22-12 (taalronde): 'staan naast elkaar in' (huren of kopen), 'De kosten ... bestaan uit vier delen' (Shopify POS), 'Volgens SumUp gebeurt dat' (Tap to Pay).
 const TAAL22_UPD = '2026-12-22';
-const TAAL22_PADEN = new Set(['/pinautomaat-huren-of-kopen/', '/aanbieders/shopify-pos/', '/telefoon-als-pinautomaat/']);
+const TAAL22_PADEN = new Set(['/pinautomaat-huren-of-kopen/', '/aanbieders/shopify-pos/', '/telefoon-als-pinautomaat/',
+  '/transactiekosten-vergelijken/', '/goedkoopste-pinautomaat/']); // laatste twee: AEO 22-12 (antwoorden op vragen uit GSC)
 const AEO6_UPD = '2026-12-06';
 const AEO6_PADEN = new Set(['/aanbieders/sumup/', '/aanbieders/ccv/', '/aanbieders/untill/']);
 
