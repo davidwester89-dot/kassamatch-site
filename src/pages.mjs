@@ -106,7 +106,7 @@ export const quiz = {
   path: '/kassa-match/', lastmod: '2026-10-28', stamp: { updated: '2026-10-28' }, title: 'Keuzehulp pinautomaat en kassa: doe de KassaMatch', h1: 'Welke pinautomaat of kassa past bij jou?', crumb: 'De match', og: 'match', noCta: true,
   description: 'Zes vragen over je zaak, je pinbetalingen en vaste kosten. Je krijgt de drie pinautomaten of kassasystemen die het best passen, met kosten.',
   scripts: ['/js/quiz.js'],
-  schema: [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'KassaMatch', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', url: SITE.domain + '/kassa-match/', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: ORG }],
+  schema: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'KassaMatch', url: SITE.domain + '/kassa-match/', isAccessibleForFree: true, publisher: ORG }],
   body: `<h1>Welke pinautomaat of kassa past bij jou?</h1><p class="lead">Beantwoord ${VRAGEN.length} korte vragen. Je ziet meteen wat past, wat het per maand kost en waarom.</p>
 <div class="mgrid">
 <form id="form" class="quiz card" novalidate>
