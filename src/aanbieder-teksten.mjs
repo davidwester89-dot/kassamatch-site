@@ -106,7 +106,7 @@ ${tabel(['Model', 'Eenmalig', 'Per maand'], [['Clover Flex Pocket', '€ 399', '
     title: 'Shopify kassasysteem (POS): kosten en POS Pro | KassaMatch',
     description: 'Shopify kassasysteem (Shopify POS): abonnement vanaf € 28 per maand, POS Pro € 79 per locatie, kaarttarieven en hardware. Koppelt met je webshop.',
     h1: 'Shopify kassasysteem (POS): kosten en voor wie het past',
-    voor: [['Wat kost Shopify POS?', `<p>Shopify POS kost je op vier manieren: een Shopify-abonnement, eventueel POS Pro per winkel, een tarief per kaartbetaling en hardware. Shopify toont de bedragen op de <a href="https://www.shopify.com/nl/pos/prijzen" rel="noopener">Nederlandse POS-prijspagina</a> in euro. Wij controleerden ze op 27 oktober 2026.</p>
+    voor: [['Wat kost Shopify POS?', `<p>De kosten van Shopify POS bestaan uit vier delen: een Shopify-abonnement, eventueel POS Pro per winkel, een tarief per kaartbetaling en hardware. Shopify toont de bedragen op de <a href="https://www.shopify.com/nl/pos/prijzen" rel="noopener">Nederlandse POS-prijspagina</a> in euro. Wij controleerden ze op 27 oktober 2026.</p>
 <p>Het abonnement begint bij € 28 per maand (Basic, maandelijks abonnement). POS Pro komt daar per locatie bij: € 79 per maand bij maandelijkse betaling, of € 59 per maand bij jaarbetaling.</p>`]],
     na: [
       ['Abonnementen: Basic, Grow en Advanced', `<p>Elk betaald abonnement heeft standaardfuncties voor verkopen in de winkel. Op de prijspagina noemt Shopify onder meer een beperkt aantal medewerkers met toegang tot POS, eenvoudige klantprofielen en retouren op de oorspronkelijke aankooplocatie.</p>

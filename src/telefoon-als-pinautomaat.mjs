@@ -44,7 +44,7 @@ const tpFaq = [
   ['Kan ik mijn telefoon als pinautomaat gebruiken?', 'Ja. Met Tap to Pay neem je contactloze betalingen aan op je eigen smartphone, zonder los pinapparaat. Je installeert de app van een betaalaanbieder, zoals myPOS Glass, SumUp, Zettle, CCV of Mollie. De klant houdt zijn pas, telefoon of horloge tegen jouw telefoon.'],
   ['Wat kost Tap to Pay?', 'Je betaalt per betaling. Bij myPOS en Zettle is dat hetzelfde tarief als met een pinapparaat, bijvoorbeeld 1,49% bij myPOS One of 1,95% bij Zettle. CCV rekent € 0,25 per betaling met een Nederlandse pas. Vaste kosten zijn er alleen als je een maandplan kiest.'],
   ['Werkt Tap to Pay op iPhone en Android?', 'Bij myPOS Glass, SumUp en Mollie werkt het op iPhone en Android. myPOS noemt iPhone XS of nieuwer en Android 11 of hoger. CCV Tap to Pay werkt alleen op Android.'],
-  ['Kan een klant met pincode betalen via Tap to Pay?', 'Ja. Bij grotere bedragen vraagt de app de klant om een pincode in te voeren op jouw telefoon. SumUp noemt dat meestal bij bedragen boven € 100. Een pas zonder contactloze functie kun je niet aannemen.'],
+  ['Kan een klant met pincode betalen via Tap to Pay?', 'Ja. Bij grotere bedragen vraagt de app de klant om een pincode in te voeren op jouw telefoon. Volgens SumUp gebeurt dat meestal bij bedragen boven € 100. Een pas zonder contactloze functie kun je niet aannemen.'],
   ['Is Tap to Pay hetzelfde als Apple Pay?', 'Nee. Met Apple Pay of Google Pay betaal je zelf. Met Tap to Pay ontvang je als ondernemer een betaling op je telefoon. Klanten kunnen daarbij wel met Apple Pay of Google Pay betalen.'],
 ];
 
