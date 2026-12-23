@@ -422,7 +422,7 @@ export const goedkoopste = {
   crumb: 'Goedkoopste pinautomaat',
   body: `<article class="prose"><h1>Goedkoopste pinautomaat 2026: wat kost een pinautomaat echt?</h1>${by()}
 <p class="lead">Welke pinautomaat het goedkoopst is, hangt af van hoeveel je pint. In onze rekenvoorbeelden is ${nm(top(50, 20).id)} het goedkoopst per maand: ${fmtEur(top(50, 20).totaal)} bij 50 betalingen van € 20 en ${fmtEur(top(1000, 25).totaal)} bij 1.000 betalingen van € 25, plus huur of koop van het apparaat. Zonder abonnement koop je een los apparaat vanaf ${eur(HWMIN)} excl. btw.</p>
-<p class="note"><strong>Reken met je eigen aantallen:</strong> <a href="/pinautomaat-vergelijken/">pinautomaat vergelijken</a> rekent de kosten per maand voor elke aanbieder uit, of laat de <a href="/kassa-match/">kassa-match</a> drie opties kiezen.</p>
+<p class="note"><strong>Reken met je eigen aantallen:</strong> <a href="/pinautomaat-vergelijken/">pinautomaat vergelijken</a> rekent de kosten per maand voor elke aanbieder uit. Of laat de <a href="/kassa-match/">kassa-match</a> drie opties kiezen.</p>
 <p>Hieronder drie rekenvoorbeelden met de tarieven van de aanbieders zelf.</p>
 <h2>Waaruit bestaan de kosten?</h2><ul><li><strong>Het apparaat.</strong> Eenmalig. Het goedkoopste apparaat per aanbieder kost ${eur(HWMIN)} tot ${eur(HWMAX)} (CCV: huur vanaf € 25 per maand of koop vanaf € 399 plus maandkosten). Wanneer huren of kopen voordeliger is, lees je in <a href="/pinautomaat-huren-of-kopen/">pinautomaat huren of kopen</a>.</li><li><strong>Vaste kosten per maand.</strong> € 0 bij plannen zonder abonnement, tot € 39 bij myPOS Pro.</li><li><strong>Transactiekosten.</strong> Een percentage van het bedrag, een vast bedrag per betaling, of een combinatie.</li></ul>
 <h2>Weinig pinnen: 50 betalingen van € 20</h2><p>Goedkoopst per maand: ${wk(50, 20)}. Vaste kosten wegen hier zwaar, dus een plan zonder abonnement wint vaak. Zonder enig abonnement: ${wk0(50, 20)}. Twijfel je tussen SumUp en Zettle? Bekijk <a href="/sumup-vs-zettle/">SumUp en Zettle naast elkaar</a>.</p>
@@ -432,7 +432,7 @@ ${pinVoorbeeld(300, 25)}
 <h2>Veel pinnen: 1.000 betalingen van € 25</h2><p>Goedkoopst per maand: ${wk(1000, 25)}. Zonder abonnement: ${wk0(1000, 25)}.</p>
 ${pinVoorbeeld(1000, 25)}
 <h2>Let op bij CCV</h2><p>CCV is in deze voorbeelden vaak het goedkoopst per maand, omdat je een vast bedrag van € 0,068 per betaling betaalt. De eenmalige koopprijs staat niet op de tarievenpagina, maar wel op de CCV-pagina over pinautomaat kopen: vanaf € 399 plus maandelijkse kosten vanaf € 16. Reken die aanschaf of de huur mee als je over een heel jaar vergelijkt.</p>
-<h2>Zo kies je</h2><ol><li>Tel hoeveel pinbetalingen je per maand verwacht en wat een gemiddeld bedrag is.</li><li>Vul dat in bij <a href="/pinautomaat-vergelijken/">pinautomaat vergelijken</a>.</li><li>Tel het apparaat erbij op voor het eerste jaar.</li><li>Kijk of je ook online betalingen of een kassa nodig hebt.</li></ol>
+<h2>Zo kies je</h2><ol><li>Tel hoeveel pinbetalingen je per maand verwacht en wat het gemiddelde bedrag is.</li><li>Vul dat in bij <a href="/pinautomaat-vergelijken/">pinautomaat vergelijken</a>.</li><li>Tel het apparaat erbij op voor het eerste jaar.</li><li>Kijk of je ook online betalingen of een kassa nodig hebt.</li></ol>
 ${faqHtml(goedkoopFaq)}
 ${matchCta('Welke pinautomaat past bij jouw aantallen?', 'gids_match')}${bron(bronnenVan(...PIN_IDS))}</article>`,
 };
