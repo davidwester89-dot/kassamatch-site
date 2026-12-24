@@ -122,7 +122,7 @@ ${VRAGEN.map((v, i) => `<fieldset class="q"><legend>${i + 1}. ${esc(v.vraag)}</l
 
 // ---- Pinautomaten vergelijken (met rekentool) ----
 const pinFaq = [
-  ['Welke pinautomaat heeft geen abonnement?', `Zonder vaste maandkosten: ${PIN_IDS.filter((id) => A[id].plannen.some((p) => p.maand === 0)).map(nm).join(', ')}. CCV rekent € 4,25 per maand per betaalautomaat.`],
+  ['Welke pinautomaat heeft geen abonnement?', `Zonder vaste maandkosten: ${PIN_IDS.filter((id) => A[id].plannen.some((p) => p.maand === 0)).map(nm).join(', ').replace(/, ([^,]+)$/, ' en $1')}. CCV rekent € 4,25 per maand per betaalautomaat.`],
   ['Zijn de bedragen inclusief btw?', 'SumUp, myPOS en PayPal (Zettle) tonen de pinapparaten exclusief btw. Mollie vermeldt het niet bij de terminals. De transactietarieven nemen we over zoals de aanbieder ze noemt.'],
   ['Waarom rekenen jullie met een Nederlandse betaalpas?', 'Daarmee betalen de meeste klanten in een Nederlandse winkel. Creditcards, zakelijke passen en online betalingen hebben bij de meeste aanbieders hogere tarieven. Die staan op de pagina van elke aanbieder.'],
 ];
@@ -131,7 +131,7 @@ export const pinVergelijk = {
   description: 'Vul je aantal pinbetalingen en je gemiddelde bedrag in en zie per aanbieder de kosten per maand: SumUp, myPOS, Zettle, Mollie en CCV.',
   scripts: ['/js/rekentool.js'], lastmod: '2026-10-29', stamp: { checked: CHECKED, updated: '2026-10-29' }, schema: [faqSchema(pinFaq)],
   body: `<h1>Pinautomaat vergelijken: wat kost pinnen jou per maand?</h1>${by()}
-<p class="lead">Een pinautomaat kost je op drie manieren: het apparaat, vaste kosten per maand en een bedrag per betaling. Vul hieronder je eigen aantallen in. We kiezen per aanbieder het goedkoopste plan.</p>
+<p class="lead">De kosten van een pinautomaat bestaan uit drie delen: het apparaat, vaste kosten per maand en een bedrag per betaling. Vul hieronder je eigen aantallen in. We kiezen per aanbieder het goedkoopste plan.</p>
 <form id="form" class="card kcalc" novalidate>
 <div class="calc-row"><label for="k-aantal">Pinbetalingen per maand</label><input id="k-aantal" name="aantal" type="number" inputmode="numeric" min="1" max="100000" step="1" value="300"></div>
 <div class="calc-row"><label for="k-bedrag">Gemiddeld bedrag per betaling (€)</label><input id="k-bedrag" name="bedrag" type="number" inputmode="decimal" min="1" max="10000" step="0.5" value="25"></div>
@@ -568,7 +568,7 @@ export const gidsHub = {
 <p>Begin bij je eigen vraag. Wil je alleen pinbetalingen aannemen, bijvoorbeeld op de markt of bij klanten thuis? Dan zoek je een pinautomaat, en draait het vooral om de kosten per betaling. Wil je ook producten, voorraad, tafels of personeel beheren? Dan zoek je een kassasysteem, met een pinkoppeling erbij.</p>
 <p>Twijfel je nog? <a href="/kassa-match/">Doe de match</a>. Je beantwoordt zes korte vragen en krijgt de opties die het best passen.</p>
 <h2>Wat kost pinnen?</h2>
-<p>Een pinautomaat kost je op drie manieren: het apparaat, vaste kosten per maand en een bedrag per betaling. Het goedkoopste los te kopen apparaat per aanbieder kost ${eur(HWMIN)} tot ${eur(HWMAX)} (zoals de aanbieders het tonen). Wat je per maand kwijt bent, hangt vooral af van hoeveel je pint en hoe hoog je bedragen zijn.</p>
+<p>De kosten van een pinautomaat bestaan uit drie delen: het apparaat, vaste kosten per maand en een bedrag per betaling. Het goedkoopste los te kopen apparaat per aanbieder kost ${eur(HWMIN)} tot ${eur(HWMAX)} (zoals de aanbieders het tonen). Wat je per maand kwijt bent, hangt vooral af van hoeveel je pint en hoe hoog je bedragen zijn.</p>
 <p>In <a href="/goedkoopste-pinautomaat/">de goedkoopste pinautomaat</a> rekenen we drie voorbeelden door, van weinig tot veel betalingen.</p>
 <h2>Pinautomaat met of zonder abonnement</h2>
 <p>Zonder abonnement betaal je een percentage per betaling, bijvoorbeeld ${pctT(A.sumup.plannen[0].pct)} bij SumUp of ${pctT(A.zettle.plannen[0].pct)} bij Zettle. Met een abonnement betaal je een vast bedrag per maand en minder per betaling. Bij myPOS Pro is dat ${eur(A.mypos.plannen[2].maand)} per maand en ${eur(A.mypos.plannen[2].vast)} per betaling, bij CCV ${eur(A.ccv.plannen[0].maand)} per maand en ${eur(A.ccv.plannen[0].vast)} per betaling.</p>
