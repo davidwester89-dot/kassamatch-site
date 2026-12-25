@@ -43,6 +43,6 @@ test('L7 3-11: nieuwe gids (hub /gidsen/ later 5-11) op de pushdatum', () => {
   assert.match(sm, /<loc>https:\/\/kassamatch\.nl\/bronnen\/<\/loc><lastmod>2026-11-25<\/lastmod>/); // 25-11: bron CCV Tap to Pay (gids huren of kopen)
   assert.match(sm, new RegExp(`<loc>https://kassamatch\\.nl/gidsen/</loc><lastmod>${revisieDatum('/gidsen/', '2026-11-25')}</lastmod>`)); // 25-11: kaart huren of kopen; geen lift 26-11 (geen eigen bodywijziging)
   const h = read(H);
-  assert.match(h, /"datePublished":"2026-11-03","dateModified":"2026-12-19"/); // auteursnamen 6-12; 19-12 inlink Couverto-blog
-  assert.match(h, /bijgewerkt <time datetime="2026-12-19">/i);
+  assert.match(h, /"datePublished":"2026-11-03","dateModified":"2026-12-25"/); // auteursnamen 6-12; 19-12 inlink Couverto-blog; 25-12 taalronde
+  assert.match(h, /bijgewerkt <time datetime="2026-12-25">/i);
 });
