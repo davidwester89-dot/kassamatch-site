@@ -500,7 +500,7 @@ const HORECA_BRONNEN = [
 ];
 const horecaFaq = [
   ['Wat kost een kassasysteem voor horeca per maand?', 'Bij Lightspeed Restaurant € 89 (Basic), € 159 (Core) of € 249 (Pro) per maand. unTill Air Horeca kost € 44,85 per maand bij een maandabonnement, of € 39 per maand bij jaarbetaling, excl. btw. MplusKASSA en unTill Prime werken op offerte.'],
-  ['Kan ik een horecakassa zonder abonnement krijgen?', 'Bij MplusKASSA betaal je volgens MplusKASSA eenmalig voor de hardware en software die je nodig hebt. Voor aanvullende service en online diensten kunnen maandelijkse kosten gelden. Lightspeed en unTill Air werken met een abonnement per maand.'],
+  ['Kan ik een horecakassa zonder abonnement krijgen?', 'Ja, bij MplusKASSA. Volgens de aanbieder betaal je daar eenmalig voor de hardware en software die je nodig hebt. Voor aanvullende service en online diensten kunnen maandelijkse kosten gelden. Lightspeed en unTill Air werken met een abonnement per maand.'],
   ['Kan ik met een horecakassa de rekening splitsen?', 'Ja, bij alle drie. unTill Air splitst de rekening per artikel of in gelijke delen, MplusKASSA deelt het bedrag door het aantal personen of splitst een deel naar een andere tafel, en met Lightspeed Tableside splits je rekeningen op een iPhone.'],
 ];
 export const horeca = {
