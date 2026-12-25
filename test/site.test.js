@@ -33,12 +33,12 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, regels', () => {
     if (!f.endsWith('404.html')) { assert.match(s, /<link rel="canonical" href="https:\/\/kassamatch.nl\//); assert.ok(!s.includes('noindex'), f); }
     const title = unesc(s.match(/<title>(.*?)<\/title>/)[1]); assert.ok(title.length <= 60, `${f}: titel te lang (${title.length}) ${title}`);
     assert.match(s, /Ook van ons/);
-    for (const d of ['boekhoudmatch.nl', 'shopmatch.nl', 'toolmatch.nl', 'matchcheck.nl']) assert.ok(s.includes(`https://${d}/`), `${f}: netwerk ${d}`);
+    for (const d of ['boekhoudmatch.nl', 'shopmatch.nl', 'aitoolmatch.nl', 'matchcheck.nl']) assert.ok(s.includes(`https://${d}/`), `${f}: netwerk ${d}`);
     const net = s.slice(s.indexOf('<div class="net">'), s.indexOf('<p class="fine">'));
     assert.equal(net.trim(), `<div class="net"><p class="fh">Ook van ons</p><ul>${[
       ['https://boekhoudmatch.nl/', 'Boekhoud<b>Match</b>.nl', 'Boekhoudprogramma kiezen'],
       ['https://shopmatch.nl/', 'Shop<b>Match</b>.nl', 'Webshopplatform kiezen'],
-      ['https://toolmatch.nl/', 'Tool<b>Match</b>.nl', 'AI-tools kiezen'],
+      ['https://aitoolmatch.nl/', 'AITool<b>Match</b>.nl', 'AI-tools kiezen'],
       ['https://matchcheck.nl/', 'Onderdeel van <b>Matchcheck</b>', 'Alle vergelijkers'],
     ].map(([url, logo, wat]) => `<li><a href="${url}">${logo}</a> · ${wat}</li>`).join('')}</ul></div>`, `${f}: netwerkfooter`);
     assert.ok(!net.includes('kassamatch.nl'), `${f}: netwerkfooter linkt naar zichzelf`);

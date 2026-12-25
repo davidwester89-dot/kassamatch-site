@@ -105,7 +105,7 @@ const TAAL21_UPD = '2026-12-21';
 const TAAL21_PADEN = new Set(['/aanbieders/lightspeed/', '/aanbieders/shopify-pos/', '/gidsen/', '/pinautomaat-huren-of-kopen/']);
 // L7 22-12 (taalronde): 'staan naast elkaar in' (huren of kopen), 'De kosten ... bestaan uit vier delen' (Shopify POS), 'Volgens SumUp gebeurt dat' (Tap to Pay).
 const TAAL25_UPD = '2026-12-25';
-const TAAL25_PADEN = new Set(['/aanbieders/mollie/', '/aanbieders/mypos/', '/kassasysteem-horeca/', '/kassa-match/', '/pinautomaat-vergelijken/']); // taalronde 25-12 (laatste twee: tekst uit aanbieders.js in de uitslag)
+const TAAL25_PADEN = new Set(['/aanbieders/mollie/', '/aanbieders/mypos/', '/kassasysteem-horeca/', '/kassa-match/', '/pinautomaat-vergelijken/', '/reserveringssysteem-restaurant/']); // naamruil ToolMatch (reserveringssysteem) en taalronde 25-12 (laatste twee: tekst uit aanbieders.js in de uitslag)
 const TAAL24_UPD = '2026-12-24';
 const TAAL24_PADEN = new Set(['/pinautomaat-vergelijken/', '/aanbieders/sumup/', '/gidsen/']); // taalronde 24-12
 const TAAL23_UPD = '2026-12-23';
