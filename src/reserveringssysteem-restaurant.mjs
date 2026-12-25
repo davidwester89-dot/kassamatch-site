@@ -70,7 +70,7 @@ ${PLANS.map(([n, m, w, x]) => `<tr><th scope="row">${n}</th><td class="n" data-l
 </ol>
 <h2 id="kassa">En je kassa?</h2>
 <p>Een reserveringssysteem vervangt je kassa niet. Voor tafels, keukenbonnen en pinnen aan tafel heb je een horecakassa nodig. Prijzen en functies staan naast elkaar in <a href="/kassasysteem-horeca/">kassasysteem horeca</a>. Komen er ook veel vragen en reserveringen binnen via WhatsApp, mail en Instagram, lees dan hoe je die bundelt in <a href="/klantvragen-winkel-horeca/">klantvragen bundelen</a>.</p>
-<p>Wil je dat vragen over openingstijden, allergieën of groepen ook buiten openingstijden beantwoord worden? Op AI Tool Match lees je hoe een <a href="https://aitoolmatch.nl/ai-voor-horeca/" rel="noopener">AI-assistent voor de horeca</a> gasten antwoord geeft en naar je reserveringslink stuurt.</p>
+<p>Wil je dat vragen over openingstijden, allergieën of groepen ook buiten openingstijden beantwoord worden? Op ToolMatch lees je hoe een <a href="https://toolmatch.nl/ai-voor-horeca/" rel="noopener">AI-assistent voor de horeca</a> gasten antwoord geeft en naar je reserveringslink stuurt.</p>
 <div class="out">${cvKnop('couverto_slot', 'Start met Couverto')}</div>
 ${faqHtml(cvFaq)}
 ${matchCta('Op zoek naar een kassa voor je zaak?', 'couverto')}</article>`,
