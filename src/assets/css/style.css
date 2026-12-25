@@ -647,3 +647,7 @@ th .ptag{margin:4px 0 0 6px}
 .ptag::before{content:"Official";margin-right:.25em}
 /* 3-12-2026: geen kleine bron-/uitlegtekstjes zichtbaar (bronregels, Bronnen-blokken, onderschriften). */
 .bronregel,h2.bronregel + ul,ul.src,.sources,figcaption{display:none!important}
+/* Partnerknop onder de lead (25-12) */
+.out.ptip{margin:18px 0 8px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.out.ptip p{flex:1 1 20rem;margin:0}
+@media(max-width:699px){.out.ptip .btn{width:100%}.out.ptip .ptag{margin-left:0}}
