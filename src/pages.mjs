@@ -259,7 +259,7 @@ export const sumupVsZettle = {
   body: `<article class="prose"><h1>iZettle vs SumUp: wat is goedkoper voor jou?</h1>${by()}
 <p class="lead">SumUp is per pinbetaling goedkoper dan Zettle: 1,49% zonder abonnement, of 0,99% met Betalingen Plus voor € 19 per maand, tegen 1,95% bij Zettle. Ook het goedkoopste apparaat kost minder: de SumUp Solo Lite ${eur(goedkoopsteHardware('sumup'))} tegen de PayPal Reader ${eur(goedkoopsteHardware('zettle'))} (excl. btw). Zettle rekent wel één tarief voor alle kaarten, ook American Express.</p>
 <p class="note"><strong>Reken het zelf uit:</strong> vul je eigen aantal pinbetalingen in bij <a href="/pinautomaat-vergelijken/">pinautomaat vergelijken</a>, of laat de <a href="/kassa-match/">kassa-match</a> drie opties kiezen.</p>
-<p>SumUp en Zettle zijn allebei pinapparaten zonder verplicht abonnement. Het verschil zit in het tarief per betaling, de prijs van het apparaat en wat je aan kassasoftware krijgt.</p>
+<p>SumUp en Zettle verkopen allebei pinapparaten zonder verplicht abonnement. Het verschil zit in het tarief per betaling, de prijs van het apparaat en wat je aan kassasoftware krijgt.</p>
 <div class="table-wrap"><table class="data side"><thead><tr><th scope="col"></th><th scope="col">SumUp</th><th scope="col">Zettle (PayPal)</th></tr></thead><tbody>
 <tr><th scope="row">Vaste kosten</th><td data-l="SumUp">€ 0, of € 19 per maand (Betalingen Plus)</td><td data-l="Zettle">€ 0</td></tr>
 <tr><th scope="row">Per pinbetaling</th><td data-l="SumUp">1,49%, met Plus 0,99%</td><td data-l="Zettle">1,95% voor de belangrijkste kaarten, ook AMEX</td></tr>
@@ -286,13 +286,13 @@ const msRows = [[50, 15], [200, 25], [800, 25]];
 const msFaq = [
   ['Is myPOS of SumUp goedkoper zonder abonnement?', "Zonder abonnement rekenen beide 1,49% per betaling met een Nederlandse consumentenbetaalpas. Vergelijk daarnaast het apparaat en de uitbetaling; controleer de actuele hardwareprijzen op de officiële productpagina's."],
   ['Wanneer loont een abonnement?', `SumUp noemt Betalingen Plus (€ 19 per maand, 0,99%) voordelig vanaf ongeveer € 4.645 omzet per maand. myPOS noemt Plus (€ 19 per maand, 0,99%) voordelig vanaf € 4.000 per maand. Pro bij myPOS (€ 39 per maand, € 0,06 per betaling) is bedoeld voor hogere volumes.`],
-  ['Waar vergelijk ik SumUp met Zettle?', 'SumUp naast iZettle/Zettle (PayPal Point of Sale) staat op <a href="/sumup-vs-zettle/">SumUp vs Zettle</a>. Dit stuk is de myPOS-hoek.'],
+  ['Waar vergelijk ik SumUp met Zettle?', 'SumUp naast iZettle/Zettle (PayPal Point of Sale) staat op <a href="/sumup-vs-zettle/">SumUp vs Zettle</a>. Deze pagina vergelijkt myPOS met SumUp.'],
 ];
 export const myposVsSumup = {
   ...article({ path: '/mypos-vs-sumup/', title: 'myPOS vs SumUp: tarieven en abonnementen vergeleken', h1: 'myPOS vs SumUp: tarieven en abonnementen', description: 'myPOS of SumUp? Maandprijs, percentage per pinbetaling en welk pakket past bij lage of hogere omzet — alleen cijfers van hun eigen sites.', date: '2026-11-11', updated: '2026-11-11', og: 'vs-mypos-sumup', parents: [['/gidsen/', 'Gidsen']], faq: msFaq }),
   crumb: 'myPOS of SumUp',
   body: `<article class="prose"><h1>myPOS vs SumUp: tarieven en abonnementen</h1>${by('2026-11-11')}
-<p class="lead">myPOS en SumUp zijn allebei pinapparaten zonder verplicht abonnement. Hier zet je maandprijs, percentage per pinbetaling en hardware naast elkaar — alleen cijfers van hun eigen sites. SumUp naast Zettle staat apart in <a href="/sumup-vs-zettle/">SumUp vs Zettle</a>.</p>
+<p class="lead">myPOS en SumUp verkopen allebei pinapparaten zonder verplicht abonnement. Hier zet je maandprijs, percentage per pinbetaling en hardware naast elkaar — alleen cijfers van hun eigen sites. SumUp naast Zettle staat apart in <a href="/sumup-vs-zettle/">SumUp vs Zettle</a>.</p>
 <h2>Snelvergelijking</h2>
 <div class="table-wrap"><table class="data side"><thead><tr><th scope="col"></th><th scope="col">myPOS</th><th scope="col">SumUp</th></tr></thead><tbody>
 <tr><th scope="row">Zonder abonnement</th><td data-l="myPOS">€ 0 per maand · 1,49% per NL-betaalpas (One)</td><td data-l="SumUp">€ 0 per maand · 1,49% per betaalpas (Betaal naar gebruik)</td></tr>
@@ -309,7 +309,7 @@ export const myposVsSumup = {
 <p>Beide starten zonder maandkosten. myPOS One en SumUp Betaal naar gebruik rekenen allebei <strong>1,49%</strong> per betaling met een Nederlandse consumentenbetaalpas. Pin je weinig, dan blijft het verschil klein: je kiest vooral op apparaat, uitbetaling en of je een myPOS-rekening wilt.</p>
 <p>Voorbeeld: 50 betalingen van € 15. Transactiekosten zonder abonnement: 50 × 1,49% × € 15 = <strong>€ 11,18</strong> bij beide (onze rekensom met hun percentage). Controleer de actuele hardwareprijzen op de officiële productpagina’s.</p>
 <h2>Met abonnement / Plus-achtige plannen</h2>
-<p>Wil je een lager percentage, dan betalen beide € 19 per maand voor 0,99% op fysieke pinbetalingen met een NL-pas: myPOS Plus en SumUp Betalingen Plus. myPOS heeft daarnaast <strong>Pro</strong>: € 39 per maand en € 0,06 per betaling met een Nederlandse bankpas — handig als je veel pint en een vast bedrag per pin wilt.</p>
+<p>Wil je een lager percentage, dan betaal je bij beide € 19 per maand voor 0,99% op fysieke pinbetalingen met een NL-pas: myPOS Plus en SumUp Betalingen Plus. myPOS heeft daarnaast <strong>Pro</strong>: € 39 per maand en € 0,06 per betaling met een Nederlandse bankpas — handig als je veel pint en een vast bedrag per pin wilt.</p>
 <p>SumUp noemt op de prijspagina een omzet van minimaal € 4.645 per maand als punt waarop Betalingen Plus voordeliger is. myPOS noemt Plus voordelig vanaf € 4.000 per maand. Boven € 10.000 omzet per maand biedt SumUp aangepaste tarieven op aanvraag; myPOS noemt offertes op maat voor grote volumes.</p>
 <h2>Hardware</h2>
 <p>myPOS toont Go 2 voor € 39, Flex voor € 69 en Ultra voor € 179, exclusief btw. SumUp biedt onder meer Solo Lite, Terminal en Kassa met twee schermen; controleer de actuele hardwareprijzen op de officiële productpagina’s. Details en bronnen: <a href="/aanbieders/mypos/">myPOS</a> en <a href="/aanbieders/sumup/">SumUp</a>.</p>
