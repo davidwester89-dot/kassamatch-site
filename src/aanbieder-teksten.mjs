@@ -49,12 +49,17 @@ ${tabel(['Model', 'Eenmalig', 'Per maand'], [['Clover Flex Pocket', '€ 399', '
   },
 
   lightspeed: {
-    title: 'Wat kost Lightspeed per maand? Kassasysteem prijzen 2026',
-    description: 'Lightspeed kassasysteem: horeca vanaf € 89 en retail vanaf € 99 per maand, retail met ingebouwde webshop. Wat elk abonnement bevat en wat erbij komt.',
-    h1: 'Lightspeed kassasysteem: prijzen per maand en voor wie het past',
+    // 26-12 zoekvolume: 'lightspeed kassa' (Ahrefs NL >100, Easy; GSC pos 30), 'wat is lightspeed' (15 vert.), 'wat doet lightspeed?' (13 vert.).
+    lead: 'Een Lightspeed-kassa kost vanaf € 89 per maand voor horeca en vanaf € 99 per maand voor een winkel. Hardware en de kosten per betaling komen erbij. Lightspeed is een kassasysteem met betalingen, voorraadbeheer en rapporten; de winkelpakketten hebben ook een webshop.',
+    title: 'Lightspeed kassa: kosten per maand en pakketten 2026',
+    description: 'Lightspeed kassa: horeca vanaf € 89 en winkel vanaf € 99 per maand, winkel met ingebouwde webshop. Wat elk pakket bevat en de kosten per jaar.',
+    h1: 'Lightspeed kassa: kosten per maand en voor wie het past',
     voor: [['Wat kost Lightspeed per maand?', `<p>Lightspeed heeft aparte pakketten voor winkels en voor horeca. Horeca begint bij € 89 per maand (Basic), retail bij € 99 per maand (Basis). Hardware en de kosten per betaling komen erbij. Die bedragen staan niet op de prijspagina's.</p>
 <p>Lightspeed zegt er zelf bij dat prijzen kunnen variëren en dat extra servicekosten kunnen gelden, afhankelijk van het soort onderneming en de branche.</p>`]],
     na: [
+      ['Wat kost een Lightspeed-kassa per jaar?', `<p>Reken je de maandprijs om, dan betaal je per jaar voor het abonnement, zonder hardware en kosten per betaling:</p>
+${tabel(['Pakket', 'Per maand', 'Per jaar'], [['Horeca Basic, 1 kassa', '€ 89', '€ 1.068'], ['Horeca Basic, 2 kassa\'s', '€ 138', '€ 1.656'], ['Horeca Core, 2 licenties', '€ 159', '€ 1.908'], ['Horeca Pro, 3 licenties', '€ 249', '€ 2.988'], ['Retail Basis, 1 kassa', '€ 99', '€ 1.188'], ['Retail Essentieel, 1 kassa', '€ 149', '€ 1.788'], ['Retail Plus', '€ 229', '€ 2.748']])}
+<p>Heb je in de horeca twee kassa's nodig, dan scheelt Basic met een extra licentie (€ 89 + € 49 = € 138) € 21 per maand met Core. Bij Core zitten QR-bestellen, voorraadbeheer en cadeaubonnen er dan wel standaard in.</p>`],
       ['Lightspeed Retail: Basis, Essentieel en Plus', `<p>Alle drie de retailpakketten hebben 1 kassa inbegrepen, geïntegreerde betalingen en de Mobiele Scanner-app. Met die app tel je voorraad en handel je bestellingen af op een iOS- of Android-apparaat. Het verschil zit vooral in de webshop en de extra opties:</p>
 <ul><li><strong>Basis (€ 99 per maand):</strong> voor de dagelijkse taken van zelfstandige winkeliers, met ingebouwde Lightspeed eCom in de variant Venture.</li><li><strong>Essentieel (€ 149 per maand):</strong> voor winkels die willen groeien, met eCom Business.</li><li><strong>Plus (€ 229 per maand):</strong> een pakket op maat met uitgebreide opties voor personalisatie en schaalvergroting, ook met eCom Business.</li></ul>`],
       ['Lightspeed Restaurant (horeca): Basic, Core en Pro', `<p>Voor horeca krijg je per pakket een aantal licenties: Basic (€ 89 per maand) heeft er 1, Core (€ 159) 2 en Pro (€ 249) 3. Een extra licentie kost € 49. Een licentie is een tabletkassa; bij Core en Pro kun je ook kiezen voor de mobiele kassa (Lightspeed Tableside) of een keukenscherm.</p>
@@ -68,6 +73,7 @@ ${tabel(['Model', 'Eenmalig', 'Per maand'], [['Clover Flex Pocket', '€ 399', '
 <p>Minder handig is het als je vooral een pinapparaat zoekt. Je betaalt dan vaste kosten vanaf € 89 per maand, die je bij een pinaanbieder zonder abonnement niet hebt. Zoek je een eenvoudige horecakassa, kijk dan ook naar <a href="/aanbieders/untill/">unTill Air</a>. Alle kassa's staan naast elkaar in <a href="/kassasysteem-vergelijken/">kassasysteem vergelijken</a>, en hulp bij kiezen vind je in <a href="/kassasysteem-kiezen/">kassasysteem kiezen</a>.</p>`],
     ],
     faq: [
+      ['Wat is Lightspeed en wat doet het?', 'Lightspeed is een kassasysteem voor winkels en horeca, met een vestiging in Amsterdam. Je rekent ermee af, houdt je voorraad bij en ziet rapporten over je omzet. De winkelpakketten hebben ook een ingebouwde webshop; voor horeca zijn er functies als QR-bestellen en bestellen aan tafel.'],
       ['Wat kost Lightspeed per maand?', 'Retail: Basis € 99, Essentieel € 149 en Plus € 229 per maand, steeds met 1 kassa. Horeca: Basic € 89, Core € 159 en Pro € 249 per maand. Hardware en de kosten per betaling komen erbij.'],
       ['Wat kost een Lightspeed-kassa voor horeca?', 'Vanaf € 89 per maand voor Basic met 1 licentie. Core kost € 159 (2 licenties) en Pro € 249 (3 licenties). Een extra licentie kost € 49. Veel functies zijn bij Basic een add-on met extra kosten.'],
       ['Wat zijn de transactiekosten van Lightspeed Payments?', 'Die staan niet op de prijspagina\'s van Lightspeed. Bij horeca noemt Lightspeed de verwerkingskosten alleen "Standaard" (Basic) of "Aangepast" (Core en Pro).'],
@@ -132,10 +138,11 @@ ${tabel(['Model', 'Eenmalig', 'Per maand'], [['Clover Flex Pocket', '€ 399', '
   untill: {
     // 6-12 SEO/AEO-ronde: direct antwoord als lead.
     lead: 'Een unTill-kassa kost vanaf € 19 per maand: dat is unTill Air Basis bij een jaarabonnement (€ 21,85 per maand bij maandbetaling, excl. btw). unTill Air is de horecakassa-app die je zelf instelt; unTill Prime is het volledige systeem op maat, op offerte via een unTill-partner.',
-    title: 'unTill kassa: prijzen unTill Air en Prime | KassaMatch',
-    description: 'Wat kost unTill? unTill Air vanaf € 19 per maand (jaarabonnement, excl. btw), unTill Prime op offerte via een partner. Wat erin zit en voor wie.',
-    h1: 'unTill: prijzen en voor wie het past',
-    voor: [['Wat kost unTill?', `<p>unTill heeft twee producten. unTill Air is een kassa-app die je zelf instelt. Die kost vanaf € 19 per maand bij een jaarabonnement, of € 21,85 per maand bij een maandabonnement. Beide bedragen zijn exclusief btw.</p>
+    // 26-12 zoekvolume: 'untill kassa' (>100, GSC pos 32, 74 vert.) en 'untill kassasysteem' (pos 31, 42 vert.).
+    title: 'unTill kassa: prijzen van het kassasysteem 2026',
+    description: 'Wat kost een unTill kassa? unTill Air vanaf € 19 per maand (jaarabonnement, excl. btw), unTill Prime op offerte. Met kosten per jaar en voor wie het past.',
+    h1: 'unTill kassa: prijzen van het kassasysteem en voor wie het past',
+    voor: [['Wat kost een unTill kassa?', `<p>unTill heeft twee producten. unTill Air is een kassa-app die je zelf instelt. Die kost vanaf € 19 per maand bij een jaarabonnement, of € 21,85 per maand bij een maandabonnement. Beide bedragen zijn exclusief btw.</p>
 <p>unTill Prime is het volledige kassasysteem. Daarvoor krijg je een offerte op maat, inclusief hardware, installatie, training en service.</p>`]],
     na: [
       ['unTill Air: de app-kassa', `<p>unTill Air draait op Apple en Android, op je eigen smartphone of tablet. unTill geeft aan dat je het zelf instelt en dezelfde dag live kunt. Je kunt het 14 dagen gratis proberen, zonder betaalmethode.</p>
@@ -144,6 +151,9 @@ ${tabel(['Pakket', 'Jaarabonnement', 'Maandabonnement', 'Wat erin zit'], [['Basi
 <p>Alle bedragen zijn exclusief btw. Op untill.nl staan alleen Basic en Horeca; Standaard staat op untillair.nl.</p>
 <h3>Jaar- of maandabonnement</h3>
 <p>Het jaarabonnement heeft maandfacturering: je betaalt per maand, voor een abonnement van een jaar. Het maandabonnement kost per maand meer. Een abonnement geldt standaard voor 1 apparaat; extra apparaten, zoals een handheld, kosten een meerprijs. Hardware zit er niet in.</p>`],
+      ['Wat kost een unTill kassasysteem per jaar?', `<p>Per apparaat, exclusief btw en zonder hardware:</p>
+${tabel(['Pakket', 'Jaarabonnement', 'Maandabonnement', 'Verschil per jaar'], [['Air Basis', '€ 228', '€ 262,20', '€ 34,20'], ['Air Standaard', '€ 348', '€ 406,20', '€ 58,20'], ['Air Horeca', '€ 468', '€ 538,20', '€ 70,20']])}
+<p>Een jaarabonnement is dus voordeliger als je het hele jaar open bent. Heb je een seizoenszaak die korter dan ongeveer 10 maanden per jaar draait, dan kan een maandabonnement goedkoper uitpakken: 8 maanden Air Horeca kost dan 8 × € 44,85 = € 358,80, tegen € 468 voor een heel jaar.</p>`],
       ['unTill Prime: maatwerk via een partner', `<p>unTill Prime is bedoeld voor zaken die meer nodig hebben: uitgebreide workflows, veel maatwerk en een inrichting rond jouw manier van werken. unTill noemt meer dan 125 koppelingen met horecasoftware. Functies als draadloos bestellen en reserveren kies je zelf.</p>
 <p>Een unTill-partner denkt mee en richt het systeem voor je in. In de partnerlijst op untill.com staat ook Nederland. De offerte is inclusief hardware, installatie, training en service.</p>`],
       ['unTill Payments', `<p>Met unTill Payments gaat het bedrag van de kassa direct naar de betaalterminal, zodat niemand het hoeft over te typen. unTill noemt geen vaste contracten: je betaalt per transactie. Het geld staat binnen twee werkdagen op je rekening.</p>
@@ -153,6 +163,7 @@ ${tabel(['Pakket', 'Jaarabonnement', 'Maandabonnement', 'Wat erin zit'], [['Basi
 <p>Wil je vaste pakketten met meer functies voor horeca, vergelijk dan met <a href="/aanbieders/lightspeed/">Lightspeed</a>. Wil je persoonlijke hulp van een leverancier, kijk dan ook naar <a href="/aanbieders/mpluskassa/">MplusKASSA</a>, dat ook via dealers werkt. Alles naast elkaar staat in <a href="/kassasysteem-vergelijken/">kassasysteem vergelijken</a>, en uitleg in <a href="/kassasysteem-kiezen/">kassasysteem kiezen</a>. Liever direct advies? <a href="/kassa-match/">Doe de match</a>.</p>`],
     ],
     faq: [
+      ['Wat is het unTill kassasysteem?', 'unTill is een kassasysteem voor horeca. Je kiest uit twee versies: unTill Air, een kassa-app op je eigen telefoon of tablet vanaf € 19 per maand, en unTill Prime, een volledig systeem op maat met hardware en installatie via een unTill-partner.'],
       ['Wat kost unTill Air?', 'Basis € 19, Standaard € 29 en Horeca € 39 per maand bij een jaarabonnement. Met een maandabonnement is dat € 21,85, € 33,85 en € 44,85. Alles exclusief btw en exclusief hardware.'],
       ['Wat is het verschil tussen unTill Air en unTill Prime?', 'Air is een kassa-app die je zelf instelt op je eigen Apple- of Android-apparaat, met vaste maandprijzen. Prime is een volledig systeem op maat, met meer dan 125 koppelingen, dat een unTill-partner voor je inricht. Daarvoor krijg je een offerte.'],
       ['Hoe werkt unTill Payments?', 'De kassa stuurt het bedrag direct naar de terminal. Je betaalt per transactie, zonder vast contract, en het geld staat binnen twee werkdagen op je rekening. De tarieven staan niet op de site.'],
@@ -188,7 +199,8 @@ ${tabel(['Pakket', 'Jaarabonnement', 'Maandabonnement', 'Wat erin zit'], [['Basi
     lead: 'SumUp kost 1,49% per pinbetaling zonder abonnement, of 0,99% met Betalingen Plus voor € 19 per maand. Het pinapparaat koop je eenmalig: de Solo Lite vanaf € 34, de Terminal met printer € 169 (excl. btw). Zonder abonnement zijn er geen vaste maandkosten.',
     title: 'SumUp kosten 2026: tarieven en pinapparaten | KassaMatch',
     description: 'Wat kost SumUp? 1,49% per pinbetaling zonder abonnement, 0,99% met Betalingen Plus (€ 19 per maand). Solo Lite vanaf € 34, Terminal € 169 excl. btw.',
-    h1: 'SumUp: kosten, tarieven en pinapparaten',
+    // 26-12 zoekvolume: 'sumup kosten' (Ahrefs NL >100, Easy; GSC pos 31).
+    h1: 'SumUp kosten: tarieven, abonnement en pinapparaten',
     voor: [['Wat kost SumUp?', `<p>Bij SumUp betaal je één keer voor je pinapparaat en daarna een percentage per betaling. Zonder abonnement (Betaal naar gebruik) is dat 1,49% per betaling met een betaalpas, ook voor American Express en premium passen. Er zijn geen vaste maandkosten, geen installatiekosten en geen huur voor het apparaat.</p>
 <p>Met het abonnement Betalingen Plus betaal je € 19 per maand en dan 0,99% per fysieke betaling. Voor American Express, premium passen en passen van buiten de EU blijft het 1,49%. SumUp rekent dat Plus loont vanaf een omzet van € 4.645 per maand. Je kunt Plus 7 dagen gratis proberen en opzeggen wanneer je wilt.</p>`]],
     na: [
@@ -197,6 +209,9 @@ ${tabel(['Pakket', 'Jaarabonnement', 'Maandabonnement', 'Wat erin zit'], [['Basi
       ['Rekenvoorbeeld: zonder abonnement of Betalingen Plus', `<p>Stel: je pint € 5.000 per maand met gewone betaalpassen.</p>
 <ul><li><strong>Betaal naar gebruik:</strong> 1,49% van € 5.000 = € 74,50 per maand.</li><li><strong>Betalingen Plus:</strong> € 19 + 0,99% van € 5.000 (€ 49,50) = € 68,50 per maand.</li></ul>
 <p>Bij € 2.000 per maand is het andersom: zonder abonnement € 29,80, met Plus € 19 + € 19,80 = € 38,80. Pin je weinig of wisselt je omzet sterk per seizoen, dan past Betaal naar gebruik beter. Boven € 10.000 per maand biedt SumUp tarieven op maat. Reken je eigen aantallen uit in <a href="/transactiekosten-vergelijken/">transactiekosten vergelijken</a>.</p>`],
+      ['SumUp kosten per maand bij jouw omzet', `<p>Dit betaal je per maand aan SumUp als al je klanten met een gewone betaalpas in de winkel pinnen. Het pinapparaat komt er eenmalig bij.</p>
+${tabel(['Pinomzet per maand', 'Betaal naar gebruik', 'Betalingen Plus', 'Goedkoopst'], [['€ 1.000', '€ 14,90', '€ 28,90', 'Betaal naar gebruik'], ['€ 2.500', '€ 37,25', '€ 43,75', 'Betaal naar gebruik'], ['€ 3.800', '€ 56,62', '€ 56,62', 'Gelijk'], ['€ 5.000', '€ 74,50', '€ 68,50', 'Betalingen Plus'], ['€ 7.500', '€ 111,75', '€ 93,25', 'Betalingen Plus'], ['€ 10.000', '€ 149,00', '€ 118,00', 'Betalingen Plus']])}
+<p>Met alleen gewone betaalpassen ligt het omslagpunt dus op € 3.800 per maand. SumUp noemt zelf € 4.645. Betalen veel klanten met American Express of een premium pas, dan heb je minder aan Plus, want daarvoor blijft het tarief 1,49%.</p>`],
       ['Uitbetaling en andere kosten', `<p>SumUp betaalt de volgende dag om 7.00 uur uit op je rekening, ook in het weekend en op feestdagen, zonder extra kosten. Een afgewezen betaling kost niets: je betaalt alleen voor geslaagde betalingen. Contante betalingen registreer je in de SumUp Business-app, zonder transactiekosten.</p>
 <p>Online betalingen kosten 2,50% per transactie, bij beide plannen.</p>`],
       ['SumUp Kassa en POS Plus', `<p>SumUp Kassa is een kassasysteem voor op de balie, met een scherm voor jou en een voor je klant. De kassasoftware kost € 0 per maand. Met het abonnement POS Plus (€ 49 per maand) krijg je onder meer plattegrondbeheer, een koppeling met boekhoudsoftware en een barcodescanner, en kun je bestellingen aan tafel opnemen en naar de keuken sturen.</p>
@@ -204,6 +219,7 @@ ${tabel(['Pakket', 'Jaarabonnement', 'Maandabonnement', 'Wat erin zit'], [['Basi
       ['SumUp of een andere aanbieder?', () => `<p>Vergeleken met <a href="/aanbieders/zettle/">Zettle</a> (${pct(A.zettle.plannen[0].pct)}) is SumUp zonder abonnement goedkoper per betaling met een Nederlandse pas. Bij <a href="/aanbieders/mypos/">myPOS</a> zijn de tarieven van One en Plus gelijk aan die van SumUp, maar krijg je er een zakelijke rekening bij. Pin je veel, kijk dan ook naar aanbieders met een vast bedrag per betaling, zoals <a href="/aanbieders/ccv/">CCV</a> (${eur(A.ccv.plannen[0].vast)}). Alles naast elkaar: <a href="/sumup-vs-zettle/">SumUp of Zettle</a> en <a href="/goedkoopste-pinautomaat/">de goedkoopste pinautomaat</a>.</p>`],
     ],
     faq: [
+      ['Wat kost SumUp per maand?', 'Zonder abonnement betaal je geen vast bedrag, alleen 1,49% per betaling. Bij € 2.500 pinomzet is dat € 37,25 per maand. Met Betalingen Plus betaal je € 19 per maand plus 0,99% per betaling: bij € 5.000 pinomzet samen € 68,50.'],
       ['Wat kost SumUp per transactie?', 'Zonder abonnement 1,49% per betaling met een betaalpas, ook American Express. Met Betalingen Plus (€ 19 per maand) 0,99% per fysieke betaling; American Express, premium passen en passen van buiten de EU blijven 1,49%. Online betalingen kosten 2,50%.'],
       ['Heeft SumUp vaste maandkosten?', 'Niet bij Betaal naar gebruik: je betaalt alleen het apparaat en een percentage per betaling. Betalingen Plus kost € 19 per maand. Voor de kassasoftware betaal je € 0, of € 49 per maand voor POS Plus.'],
       ['Wat is het goedkoopste pinapparaat van SumUp?', 'Tap to Pay op je telefoon kost € 0. Het goedkoopste losse apparaat is de Solo Lite voor € 34 excl. btw (met oplaadstation € 44). Die koppel je aan je telefoon. De zelfstandige Solo kost € 79.'],
