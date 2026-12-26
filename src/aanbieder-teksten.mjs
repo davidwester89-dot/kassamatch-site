@@ -22,7 +22,7 @@ export const TEKSTEN = {
 <h3>Andere CCV-automaten (A77, A960, Duo Base)</h3><ul><li>Bancontact (België): € 0,080</li><li>Consumentendebetkaart uit de rest van Europa (EER): 0,9%</li><li>Consumentencreditcard uit Europa (EER): 1,3%</li><li>Kaarten van buiten Europa en zakelijke kaarten: 2,3%</li><li>American Express: vanaf 1,5%</li></ul>
 <p>Extra opties kosten per automaat per maand: retourpinnen € 4,25 (plus € 0,068 per retour), een variabele boekingsperiode € 2,95 en fooi toevoegen € 1,95. Een chargeback kost € 25. CCV laat retourpinnen en fooi niet samen gebruiken.</p>
 <h3>Wat zit er in de transactiekosten?</h3>
-<p>CCV rekent de interchange, de vergoeding die naar de bank van je klant gaat, al in deze tarieven. Daarnaast betaal je € 4,25 per maand per betaalautomaat voor de CCV-transactieverwerking. Huur je je automaat, dan zit dat bedrag in je huurprijs.</p>
+<p>In deze tarieven zit de interchange al: de vergoeding die naar de bank van je klant gaat. Daarnaast betaal je € 4,25 per maand per betaalautomaat voor de CCV-transactieverwerking. Huur je je automaat, dan zit dat bedrag in je huurprijs.</p>
 <h3>Rekenvoorbeeld: CCV transactiekosten per maand</h3>
 <p>Stel, je doet 500 pinbetalingen per maand met een Nederlandse betaalpas en je hebt een gekochte automaat. Dan betaal je 500 × € 0,068 = € 34 aan betalingen, plus € 4,25 voor de transactieverwerking: € 38,25 per maand, exclusief btw. De maandelijkse koopkosten van je automaat komen daar los bij. Betaalt een klant € 50 met een consumentencreditcard, dan kost dat 1,3%: € 0,65.</p>
 <p>Wil je dit naast een aanbieder met een percentage per betaling leggen? Reken het uit in <a href="/transactiekosten-vergelijken/">transactiekosten vergelijken</a>.</p>`],
