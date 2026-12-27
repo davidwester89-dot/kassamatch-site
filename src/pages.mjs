@@ -301,14 +301,14 @@ export const myposVsSumup = {
 <tr><th scope="row">Terminal / groter apparaat</th><td data-l="myPOS">Flex € 69 · Ultra met printer € 179 excl. btw</td><td data-l="SumUp">Terminal met printer; actuele hardwareprijs: zie de officiële productpagina.</td></tr>
 <tr><th scope="row">Kassasoftware</th><td data-l="myPOS">Kassasysteem-app bij Flex en Ultra (Plus en Pro)</td><td data-l="SumUp">Software € 0, of € 49 per maand voor POS Plus</td></tr>
 <tr><th scope="row">Online betalen</th><td data-l="myPOS">Betaallinks en QR; kaart-niet-aanwezig bij One 1,99% + € 0,20</td><td data-l="SumUp">2,50% per onlinebetaling</td></tr>
-<tr><th scope="row">Zakelijke rekening</th><td data-l="myPOS">myPOS levert een rekening met IBAN mee</td><td data-l="SumUp">SumUp betaalt de volgende dag om 07.00 uur op je SumUp Bedrijfsrekening; daarna kun je het naar een andere bankrekening overmaken.</td></tr>
+<tr><th scope="row">Zakelijke rekening</th><td data-l="myPOS">myPOS levert een rekening met IBAN mee</td><td data-l="SumUp">SumUp betaalt de volgende dag om 07.00 uur op je SumUp Bedrijfsrekening; daarna kun je het geld naar een andere bankrekening overmaken.</td></tr>
 </tbody></table></div>
 <p>Kies je een apparaat met printer, zoals de myPOS Ultra of de SumUp Terminal, dan heb je pinrollen nodig. Welke maat past en wat een rol kost, lees je in <a href="/kassarollen-pinrollen/">kassarollen en pinrollen</a>.</p>
 <p>Diepere kostentabellen staan op de aanbiederpagina’s: <a href="/aanbieders/mypos/">myPOS kosten</a> en <a href="/aanbieders/sumup/">SumUp kosten</a>.</p>
 <h2>Zonder abonnement</h2>
 <p>Beide starten zonder maandkosten. myPOS One en SumUp Betaal naar gebruik rekenen allebei <strong>1,49%</strong> per betaling met een Nederlandse consumentenbetaalpas. Pin je weinig, dan blijft het verschil klein: je kiest vooral op apparaat, uitbetaling en of je een myPOS-rekening wilt.</p>
 <p>Voorbeeld: 50 betalingen van € 15. Transactiekosten zonder abonnement: 50 × 1,49% × € 15 = <strong>€ 11,18</strong> bij beide (onze rekensom met hun percentage). Controleer de actuele hardwareprijzen op de officiële productpagina’s.</p>
-<h2>Met abonnement / Plus-achtige plannen</h2>
+<h2>Met abonnement</h2>
 <p>Wil je een lager percentage, dan betaal je bij beide € 19 per maand voor 0,99% op fysieke pinbetalingen met een NL-pas: myPOS Plus en SumUp Betalingen Plus. myPOS heeft daarnaast <strong>Pro</strong>: € 39 per maand en € 0,06 per betaling met een Nederlandse bankpas — handig als je veel pint en een vast bedrag per pin wilt.</p>
 <p>SumUp noemt op de prijspagina een omzet van minimaal € 4.645 per maand als punt waarop Betalingen Plus voordeliger is. myPOS noemt Plus voordelig vanaf € 4.000 per maand. Boven € 10.000 omzet per maand biedt SumUp aangepaste tarieven op aanvraag; myPOS noemt offertes op maat voor grote volumes.</p>
 <h2>Hardware</h2>
