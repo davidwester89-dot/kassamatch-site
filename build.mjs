@@ -8,6 +8,7 @@ import { DR_UPD, DR_PADEN, NOOT_UPD, NOOT_PADEN, DEEPLINK_PADEN, kortNoot } from
 import * as P from './src/pages.mjs';
 import { maakLogoCellen } from './src/lib/logo-cellen.mjs';
 import { AANBIEDERS } from './src/lib/aanbieders.js';
+import { merkBestand } from './src/lib/pinlijst.js';
 import { LOGO_MERK } from './src/lib/logos.js';
 import { PARTNERTIP_PADEN, metPartnertip } from './src/partnertip.mjs';
 const OUT = 'dist';
@@ -106,7 +107,7 @@ const TAAL21_UPD = '2026-12-21';
 const TAAL21_PADEN = new Set(['/aanbieders/lightspeed/', '/aanbieders/shopify-pos/', '/gidsen/', '/pinautomaat-huren-of-kopen/']);
 // L7 22-12 (taalronde): 'staan naast elkaar in' (huren of kopen), 'De kosten ... bestaan uit vier delen' (Shopify POS), 'Volgens SumUp gebeurt dat' (Tap to Pay).
 const TAAL27_UPD = '2026-12-27';
-const TAAL27_PADEN = new Set(['/mypos-vs-sumup/']); // taalronde 27-12
+const TAAL27_PADEN = new Set(['/', '/mypos-vs-sumup/']); // nieuwe homepage 27-12, taalronde 27-12
 const TAAL26_UPD = '2026-12-26';
 const TAAL26_PADEN = new Set(['/aanbieders/ccv/', '/mypos-vs-sumup/', '/sumup-vs-zettle/', '/aanbieders/lightspeed/', '/aanbieders/untill/', '/aanbieders/sumup/']); // laatste drie: zoekwoordronde 26-12; // taalronde 26-12
 const TAAL25_UPD = '2026-12-25';
@@ -127,6 +128,8 @@ export const pages = [P.home, P.quiz, P.pinVergelijk, P.kassaVergelijk, P.aanbie
 for (const p of pages) write(p.path.endsWith('.html') ? join(OUT, p.path) : join(OUT, p.path, 'index.html'), kortNoot(p.path, partnerNoten(layout(p)), NOOT_HTML));
 cpSync('src/assets/js', join(OUT, 'js'), { recursive: true });
 cpSync('src/lib', join(OUT, 'js/lib'), { recursive: true, filter: (p) => !/logo-(rechten|cellen)\.m?js$/.test(p) }); // alleen build-time, niet publiceren
+cpSync('src/assets/img', join(OUT, 'img'), { recursive: true });
+for (const id of Object.keys(AANBIEDERS)) cpSync(`scripts/merken/${merkBestand(id)}.png`, join(OUT, `img/merken/${merkBestand(id)}.png`)); // iconen op de homepage
 cpSync('src/assets/og', join(OUT, 'og'), { recursive: true });
 cpSync('src/assets/logos', join(OUT, 'logos'), { recursive: true, filter: (f) => !f.endsWith('.md') });
 cpSync('src/assets/icons', OUT, { recursive: true });
