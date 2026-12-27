@@ -1,0 +1,96 @@
+/* Alle pagina's behalve de homepage: komt na style.css en apple.css. */
+/* onderpagina's (niet de homepage): geen kaders, vlakken lichtgrijs, tabellen met dunne lijnen */
+main:not(.full) .crumbs a{color:var(--muted)}
+main:not(.full) .lead{color:var(--muted)}
+.tag,.tag.best{background:none;color:var(--brand);padding:0;font-size:.95rem;font-weight:600;border-radius:0;margin:0 0 4px}
+.pcard,.pkg-card,.method,.cta,.aitm{border:0;background:#f5f5f7;border-radius:var(--r);box-shadow:none;padding:26px}
+@media(min-width:900px){.pcard,.pkg-card,.method,.cta{padding:32px}}
+.pcard.first{border:0}
+.plist{gap:16px}
+.pc-head h2,.pc-head h3{font-size:1.5rem;letter-spacing:-.03em;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.pc-price strong{font-size:1.7rem;font-weight:600;letter-spacing:-.035em;line-height:1.2}
+.pkg-facts dt{text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:400;color:var(--muted)}
+.pc-cta{border-top:0;padding-top:4px}
+.pc-cta a:not(.btn),.out a:not(.btn),.cta li a,a.card .more{font-weight:400;color:var(--brand);text-decoration:none}
+.pc-cta a:not(.btn):hover,.out a:not(.btn):hover,.cta li a:hover,a.card:hover .more{text-decoration:underline}
+.pc-facts li{padding-bottom:9px}
+.lbl,.lbl.ok,.lbl.warn,.plus h3,.min h3{color:var(--ink);font-weight:600}
+.fv::before{width:auto;height:auto;background:none!important;font-size:1rem}
+.fv{font-weight:400}.fv.nee,.fv.deels,.fv.nee::before,.fv.deels::before{color:var(--ink)}.fv.nv{color:var(--muted)}.fv.nee::before{color:var(--muted)}.fv.ja,.fv.ja::before{color:#1f7a4a}.fv.ja{color:var(--ink)}
+a.card,a.card:hover{border:0;box-shadow:none;transform:none}a.card:hover{background:#eeeef1}
+a.card h2,a.card h3{font-size:1.25rem}
+/* keuzebox: knop links, uitleg rechts */
+/* tabellen */
+.table-wrap{border:0;border-radius:0;background:none}
+table.data{background:none}
+table.data th,table.data td{border:0;border-bottom:1px solid var(--line);padding:14px 16px 14px 0;vertical-align:top}
+table.data thead th,table.side thead th{background:#fff;color:var(--muted);font-weight:600;border-bottom-color:var(--ink)}
+table.side th[scope=row]{background:#fff}
+table.side th[colspan],table.side th[scope=colgroup]{background:#fff;font-size:1.1rem;letter-spacing:-.02em;padding-top:30px}
+table.data a{color:var(--ink);text-decoration:none}table.data a:hover{color:var(--brand)}
+/* filters en velden */
+.alert,.alert.ok{border:0;background:#f5f5f7;border-radius:18px;padding:16px 20px}
+/* match */
+.mpanel h2,.mpanel h3{color:var(--ink)}.mpanel .big{color:var(--ink);font-weight:600;letter-spacing:-.035em}
+.mtop>li,.mtop>li.first{border:0;background:#fff;border-radius:18px;padding:18px 20px}
+.quiz .opts label{padding:0;min-height:0;border-radius:16px}
+.quiz .opts span{border:0;background:none;border-radius:16px;min-height:54px;padding:10px 20px}
+.quiz .opts input:checked+span{background:none;color:var(--ink)}
+.quiz .opts span:hover{background:none}
+/* uitklapvragen zonder kader */
+main:not(.full) details:not(.menu),.method details{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:0;margin:0}
+main:not(.full) details:not(.menu) summary:hover{color:var(--brand)}
+/* lijsten met links */
+.gidslijst{gap:0 32px}.gidslijst li{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;border-bottom:1px solid var(--line);min-height:60px;padding:8px 0;color:var(--muted)}
+.gidslijst a,.gidslijst a:hover{border:0;background:none;border-radius:0;padding:8px 0;min-height:44px;transform:none;color:var(--ink)}.gidslijst a:hover{color:var(--brand)}
+.article blockquote{background:#f5f5f7;color:var(--ink);border-radius:18px;padding:18px 22px}
+.pkg-price strong,.pkg-card .pkg-price strong{font-weight:600;font-size:1.6rem;letter-spacing:-.035em}
+.quiz fieldset.q legend{font-size:1.2rem;font-weight:600;letter-spacing:-.025em;margin-bottom:12px}
+main:not(.full) .aitm{border:0;border-radius:var(--r);background:#f5f5f7;padding:26px}main:not(.full) .aitm h2{font-size:1.35rem;margin-top:0}
+main:not(.full) .aitm h2+p{color:var(--muted)}
+@media(min-width:900px){main:not(.full) .aitm{padding:32px}.pcard{grid-template-columns:1.25fr 1fr;gap:20px 48px}.pcard.first{grid-template-columns:1fr 1.25fr}}
+th .ptag{margin:4px 0}
+table.side th[scope=colgroup]{background:#fff!important}
+.btn{text-align:center}
+@media(max-width:699px){
+ table.stack th[scope=row]{padding:18px 0 6px;background:#fff}
+ table.stack td{padding:10px 12px 10px 0;border-top:0;border-bottom:1px solid var(--line)}
+ table.stack tbody tr{border-top:0;margin-bottom:18px}
+ table.side{table-layout:fixed}table.side th,table.side td{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto;font-size:.95rem;padding-right:10px}table.side .fv{white-space:normal}
+}
+@media(max-width:419px){.btn{padding-left:20px;padding-right:20px}}
+.mhead{gap:4px 12px}
+.match-cta{margin-top:16px;min-height:0}.match-cta .vlink,.mlinks a,.mtop a:not(.btn){font-weight:400;color:var(--brand);text-decoration:none}
+@media(max-width:699px){th .ptag{margin:4px 0 0 8px}}
+/* partnertip: zelfde vlak als de rest, met lucht eronder */
+.out.ptip{border:0;background:#f5f5f7;border-radius:var(--r);padding:22px 26px;margin:24px 0 8px;gap:14px 20px}
+.pnoot+p:not(.note),.pnoot+ul{margin-top:22px}
+.pnoot+.card,.pnoot+form,.pnoot+.note,.pnoot+.table-wrap,main:not(.full) details:not(.menu)+p{margin-top:24px}
+/* pakketten: drie of zes naast elkaar, vier in twee rijen als de kolom smal is */
+@media(min-width:900px){.pkg-grid:has(>li:nth-child(3):last-child),.pkg-grid:has(>li:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}article .pkg-card{padding:26px}}
+/* koppen boven bedragen staan net als de bedragen rechts */
+@media(min-width:700px){
+ table.data:not(.matrix) td.n{padding-right:30px}
+ table.data:not(.matrix):has(tbody tr:first-child>:nth-child(2).n) thead th:nth-child(2),table.data:not(.matrix):has(tbody tr:first-child>:nth-child(3).n) thead th:nth-child(3),table.data:not(.matrix):has(tbody tr:first-child>:nth-child(4).n) thead th:nth-child(4),table.data:not(.matrix):has(tbody tr:first-child>:nth-child(5).n) thead th:nth-child(5){text-align:right;padding-right:30px}
+ table.data:not(.matrix) tr>:last-child.n,table.data:not(.matrix):has(tbody tr:first-child>:last-child.n) thead th:last-child{padding-right:0}
+}
+/* telefoon: een losse laatste cel krijgt de hele breedte, lege cellen vallen weg */
+@media(max-width:699px){
+ table.stack td:empty{display:none}
+ table.stack th[scope=row]~td:last-child:nth-child(even),table.stack td:first-child~td:last-child:nth-child(odd){grid-column:1/-1}
+}
+/* een kop zonder lijst eronder tonen we niet */
+main:not(.full) h2:has(+ul:empty){display:none}
+/* prijs en "per maand" op een regel in smalle vakken */
+article .pkg-price strong,article .pkg-card .pkg-price strong,.pkg-card .pkg-price strong{font-size:1.35rem}
+/* smalle telefoon: kaarten van aanbieders nooit breder dan het scherm */
+.plist{grid-template-columns:minmax(0,1fr)}.pcard>*{min-width:0}.pc-facts li>*{overflow-wrap:anywhere}.pc-facts li>:first-child{overflow-wrap:normal;min-width:min-content}
+/* tabel met drie of meer kolommen naast de eerste: op de telefoon opzij schuiven in plaats van persen */
+@media(max-width:699px){table.side:has(thead th:nth-child(4)){table-layout:auto;min-width:760px}table.side:has(thead th:nth-child(4)) th[scope=row]{position:sticky;left:0;width:92px;background:#fff}}
+.pkg-price{margin-bottom:6px}
+/* uitslag van de match: logo's op hun plek, prijszin rustig, knop en link naast elkaar */
+.mhead{display:block}.card .cel-logo{margin:0 0 6px}.card .cel-logo img{margin:0;width:auto;height:28px;max-width:112px;border-radius:0}
+.mtop .pc-price{font-size:.97rem;line-height:1.5}.mtop .pc-price strong{font-size:1.2rem;line-height:1.3;letter-spacing:-.022em}
+.match-cta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}.match-cta .vlink{margin:0;padding:10px 0}.match-cta a:not(.btn){font-weight:400;color:var(--brand);text-decoration:none}
+.badge+.tag{margin-left:10px}
+@media(min-width:700px){table.data:not(.side):not(.matrix):has(tbody tr:first-child>td.n:nth-child(2)) thead th:not(:first-child) img{margin-left:auto;width:auto}}

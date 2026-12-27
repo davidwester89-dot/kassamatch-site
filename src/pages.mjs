@@ -1,4 +1,4 @@
-import { SITE, esc, ORG, GA_ID, ICONS, fmtDate } from './layout.mjs';
+import { SITE, esc, ORG, GA_ID, fmtDate } from './layout.mjs';
 import { AUTEUR } from './auteurs.mjs';
 import { logoImg } from './lib/logos.js';
 import { PRIVACY_UPDATED, cookieTabel, partnerNetwerk, grondslag, doorgifte, bewaartermijnen, rechten } from './privacy-avg.mjs';
@@ -8,8 +8,8 @@ import { TEKSTEN } from './aanbieder-teksten.mjs';
 import { vergelijkPin, besteplan, fmtEur } from './lib/kosten.js';
 import { knop } from './lib/partnerlinks.js';
 import { VRAGEN, REKEN } from './lib/match.js';
-import { HERO_ART } from './hero-art.mjs';
-import { by, bron, bronnenVan, matchCta, article, faqHtml, faqSchema, eur, hwTekst, planTekst, pinVoorbeeld, tarievenTabel, acard, methodBox, kortNaam, vlag, ptag, peerst, rijKnop } from './parts.mjs';
+import { homeBody } from './home.mjs';
+import { by, bron, bronnenVan, matchCta, article, faqHtml, faqSchema, eur, hwTekst, planTekst, pinVoorbeeld, tarievenTabel, acard, methodBox, kortNaam, vlag, ptag, peerst } from './parts.mjs';
 
 const BD = [['Belastingdienst: Het kassasysteem in uw bedrijf (brochure)', 'https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/brochures_en_publicaties/uw_bedrijf_en_het_kassasysteem'], ['Belastingdienst ODB: informatie afrekensystemen', 'https://odb.belastingdienst.nl/afrekensystemen-kassa/informatie-afrekensystemen-kassa/']];
 const top = (aantal, bedrag, opts) => vergelijkPin(aantal, bedrag, opts)[0];
@@ -40,65 +40,18 @@ const NIET = {
 };
 
 // ---- Home ----
+export const HOME_UPD = '2026-12-27'; // homepage opnieuw opgezet (src/home.mjs)
 const homeFaq = [
   ['Wat is de goedkoopste pinautomaat?', `Dat hangt af van hoeveel je pint. Bij weinig betalingen ben je het goedkoopst uit zonder vaste kosten, zoals bij SumUp of myPOS One. Pin je veel, dan wint een vast bedrag per betaling, zoals bij CCV (€ 0,068) of myPOS Pro (€ 0,06). Zie <a href="/goedkoopste-pinautomaat/">goedkoopste pinautomaat</a>.`],
   ['Waar komen de bedragen vandaan?', 'Van de prijspagina\'s van de aanbieders zelf. Op de pagina <a href="/bronnen/">bronnen</a> staat per aanbieder de link en de datum waarop we het controleerden. Publiceert een aanbieder iets niet, dan staat er "onbekend" of "op offerte".'],
   ['Verdient KassaMatch aan de aanbevelingen?', 'Soms. Bij een aanbieder met een partnerlink kunnen we een vergoeding krijgen als je via ons een account opent. Zo\'n link wordt bij de knoppen vermeld. In overzichten staan partners bovenaan, met de tag Partner; in de match telt een partnerlink nooit mee.'],
 ];
-const ex = vergelijkPin(300, 25);
 export const home = {
-  path: '/', lastmod: '2026-10-28', stamp: { updated: '2026-10-28' }, title: 'Pinautomaat of kassasysteem kiezen? | KassaMatch', ogTitle: 'KassaMatch: welke pinautomaat of kassa past bij jouw zaak?', h1: 'Pinautomaat of kassa kiezen? Reken het eerst uit.', og: 'home',
+  path: '/', lastmod: HOME_UPD, stamp: { updated: HOME_UPD }, title: 'Pinautomaat of kassasysteem kiezen? | KassaMatch', ogTitle: 'KassaMatch: welke pinautomaat of kassa past bij jouw zaak?', h1: 'Pinautomaat of kassa kiezen? Reken het eerst uit.', og: 'home',
   description: 'Vergelijk SumUp, myPOS, Zettle, Mollie, CCV, Lightspeed, Shopify POS, unTill en MplusKASSA op kosten per maand. Doe de match en zie je top 3.',
   schema: [faqSchema(homeFaq)],
-  body: `<section class="hero sec"><div class="hero-txt">
-<p class="h1-brand">Kassa<b>Match</b>.nl</p>
-<h1 class="tagline">Pinautomaat of kassa kiezen? Reken het eerst uit.</h1>
-<p class="lead">Wat kost pinnen jou per maand? We zetten ${PIN_IDS.length} pinaanbieders en ${KASSA_IDS.length} kassasystemen naast elkaar, met de tarieven van hun eigen site. Beantwoord 6 korte vragen en zie je top 3.</p>
-<div class="actions"><a class="btn" href="/kassa-match/" data-cta="home_hero">Start de match</a><a class="btn ghost" href="/pinautomaat-vergelijken/">Reken je pinkosten uit</a></div>
-</div>
-<div class="hero-side">
-${HERO_ART}
-<div class="hero-q"><p class="hero-q-step">Vraag 1 van ${VRAGEN.length}</p><p class="hero-q-title" id="hq">${esc(VRAGEN[0].vraag)}</p><div class="hero-q-opts" role="group" aria-labelledby="hq">${VRAGEN[0].opties.map(([v, l]) => `<a class="choice" href="/kassa-match/?type=${v}" rel="nofollow" data-cta="home_q1">${esc(l)}<span aria-hidden="true">→</span></a>`).join('')}</div><p class="hero-q-foot">Daarna nog ${VRAGEN.length - 1} korte vragen. Gratis, zonder account.</p></div>
-</div>
-<ul class="trustbar">
-<li>${ICONS.kalender}<span>Tarieven gecontroleerd op <time datetime="${CHECKED}">${fmtDate(CHECKED)}</time></span></li>
-<li>${ICONS.bron}<span>Bron bij elk bedrag</span></li>
-<li>${ICONS.schild}<span>Match altijd onafhankelijk</span></li>
-<li>${ICONS.gratis}<span>Gratis, zonder account</span></li>
-</ul>
-</section>
-<section class="sec">
-<h2>Wat kost pinnen per maand?</h2>
-<p class="sub">Voorbeeld: 300 pinbetalingen per maand van gemiddeld € 25 met een Nederlandse betaalpas. Per aanbieder het goedkoopste plan bij dit volume. Partners eerst, daarna goedkoopste eerst. Het pinapparaat betaal je eenmalig.</p>
-${pinVoorbeeld(300, 25, { partnersEerst: true })}
-<p>Bij dit voorbeeld is ${link(ex[0].id)} het goedkoopst per maand${ex[0].id === 'ccv' ? ', maar een CCV-automaat koop je vanaf € 399, plus maandelijkse kosten vanaf € 16' : ''}. Met andere aantallen kan de volgorde omdraaien. <a href="/pinautomaat-vergelijken/">Reken het uit met je eigen aantallen →</a></p>
-${ex[0].id === 'ccv' ? bron([['CCV: pinautomaat kopen', 'https://www.ccv.eu/nl/betaaloplossingen/pinautomaten/pinautomaat-kopen']]) : ''}
-</section>
-<section class="sec tint">
-<h2>Kassasystemen op een rij</h2>
-<p class="sub">Prijs zoals de aanbieder die toont. Mplus en het volledige unTill werken op offerte.</p>
-<div class="table-wrap out"><table class="data stack"><thead><tr><th scope="col">Kassasysteem</th><th scope="col">Prijs</th><th scope="col">Horeca</th><th scope="col">Winkel</th><th scope="col">Webshop of online</th></tr></thead><tbody>${peerst(['sumup', 'zettle', ...KASSA_IDS]).map((id) => `<tr><th scope="row">${link(id)}${ptag(id)}${rijKnop(id, 'home_kassa')}</th><td data-l="Prijs">${esc(A[id].soort === 'pin' ? (id === 'sumup' ? 'Software € 0 of € 49 per maand, kassa € 399' : 'Kassa-app € 0, terminal € 199') : A[id].vanafTekst)}</td><td data-l="Horeca">${vlag(A[id].horeca ?? null)}</td><td data-l="Winkel">${vlag(A[id].winkel ?? null)}</td><td data-l="Webshop of online">${vlag(A[id].online.ja)}</td></tr>`).join('')}</tbody></table></div>
-<p><a href="/kassasysteem-vergelijken/">Alle kassasystemen vergelijken →</a></p>
-</section>
-<section class="sec">
-<h2>Gidsen</h2>
-<div class="grid cards">${GIDSEN.map(([h, t, d]) => `<a class="card" href="${h}"><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="more">Lees de gids →</span></a>`).join('')}</div>
-</section>
-<section class="band method-band sec">
-<h2>Zo vergelijken we</h2>
-<ol class="steps">
-<li><strong>Tarieven van de aanbieder zelf.</strong> Elk bedrag komt van de prijspagina van de aanbieder, met link op de pagina <a href="/bronnen/">bronnen</a>.</li>
-<li><strong>Rekenen, niet raden.</strong> Vaste kosten plus aantal betalingen keer het tarief. Wat niet gepubliceerd is, noemen we onbekend.</li>
-<li><strong>De match is eerlijk.</strong> Eerst wat past, dan de kosten. In overzichten staan partners bovenaan, met de tag Partner.</li>
-</ol>
-<p class="author">Door ${AUTEUR} · <a href="/over/#methode">Hoe de match werkt</a></p>
-</section>
-<section class="sec tint"><div class="faq-sec">
-${faqHtml(homeFaq)}
-</div></section>
-<section class="sec band-sec">
-<div class="cta-band"><div><h2>Welke pinautomaat of kassa past bij jou?</h2><p>Beantwoord ${VRAGEN.length} korte vragen en zie je top 3. Gratis, zonder account.</p></div><a class="btn" href="/kassa-match/" data-cta="home_band">Start de match</a></div>
-</section>`,
+  full: true, noCta: true, scripts: ['/js/home.js'],
+  body: homeBody({ kassas: peerst(['sumup', 'zettle', ...KASSA_IDS]), gidsen: GIDSEN, faq: homeFaq, auteur: AUTEUR, gecontroleerd: CHECKED, bijgewerkt: HOME_UPD }),
 };
 
 // ---- Match ----

@@ -12,8 +12,8 @@ const main = (h) => (h.match(/<main\b[^>]*>([\s\S]*)<\/main>/i) || [, h])[1];
 test('CCV-koopprijs: / en /pinautomaat-vergelijken/ noemen kopen vanaf € 399, oude claim weg, bron in de lijst', () => {
   for (const p of PADEN) {
     const t = main(html(p));
-    assert.match(t, /koop je vanaf € 399/);
-    assert.match(t, /maandelijkse kosten vanaf € 16/);
+    assert.match(t, /koop je vanaf €\s399/);
+    assert.match(t, /maandelijkse kosten vanaf €\s16/);
     assert.doesNotMatch(t, /CCV publiceert (de prijs van de betaalautomaat|die prijs) niet/);
     assert.doesNotMatch(t, /volgens CCV|aldus CCV/i);
     assert.ok(t.includes(`href="${KOOP}"`), p + ': bronlink kooppagina');

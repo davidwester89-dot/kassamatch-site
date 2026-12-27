@@ -24,7 +24,7 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, regels', () => {
   assert.equal(readFileSync('dist/CNAME', 'utf8').trim(), 'kassamatch.nl');
   const key = readdirSync('dist').find((f) => /^[0-9a-f]{32}\.txt$/.test(f));
   assert.ok(key && readFileSync(join('dist', key), 'utf8') === key.replace('.txt', ''));
-  const verboden = [/Dave/i, /Wester/i, /batterijmatch/i, /goodfellas/i, /reddit/i, /prijs op aanvraag/i, /geraadpleegd op/i, /check altijd/i, /dit is geen advies/i, /★/, /aggregateRating/, /reviewCount/, /ratingValue/, /sterrenbeoordeling/i, /klantbeoordeling/i, /<img [^>]*\.(jpe?g|webp)/i, /shopmatch-site|shopmatch\.nl\/shop-match/];
+  const verboden = [/Dave/i, /Wester/i, /batterijmatch/i, /goodfellas/i, /reddit/i, /prijs op aanvraag/i, /geraadpleegd op/i, /check altijd/i, /dit is geen advies/i, /★/, /aggregateRating/, /reviewCount/, /ratingValue/, /sterrenbeoordeling/i, /klantbeoordeling/i, /<img (?![^>]*src="\/img\/home\/)[^>]*\.(jpe?g|webp)/i /* eigen 3D-beelden van de homepage (27-12) mogen, foto's van anderen niet */, /shopmatch-site|shopmatch\.nl\/shop-match/];
   for (const f of html) {
     const s = readFileSync(f, 'utf8');
     for (const r of verboden) assert.ok(!r.test(s), `${f} bevat ${r}`);
