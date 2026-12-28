@@ -14,7 +14,7 @@ test('Golf 2: direct antwoord + note-CTA, FAQ-schema = zichtbare FAQ, datums 202
   execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1' }, stdio: 'ignore' });
   const sm = read('dist/sitemap.xml');
   for (const p of G2_PADEN) {
-    const h = read(`dist${p}index.html`);
+    const h = read(`dist${p}index.html`).replace(/<!--a-->[\s\S]*?<!--\/a-->/g, ''); // zonder het beeld van de aankleding (28-12)
     const dG = revisieDatum(p, G2_UPD); // auteursnamen 6-12 tilt verder
     assert.ok(sm.includes(`<loc>https://kassamatch.nl${p}</loc><lastmod>${dG}</lastmod>`), p);
     assert.match(h, new RegExp(`Laatst bijgewerkt <time datetime="${dG}">`), p);
