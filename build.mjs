@@ -129,7 +129,7 @@ export const pages = [P.home, P.quiz, P.pinVergelijk, P.kassaVergelijk, P.aanbie
 for (const p of pages) write(p.path.endsWith('.html') ? join(OUT, p.path) : join(OUT, p.path, 'index.html'), kortNoot(p.path, partnerNoten(layout(p)), NOOT_HTML));
 cpSync('src/assets/js', join(OUT, 'js'), { recursive: true });
 cpSync('src/lib', join(OUT, 'js/lib'), { recursive: true, filter: (p) => !/logo-(rechten|cellen)\.m?js$/.test(p) }); // alleen build-time, niet publiceren
-cpSync('src/assets/img', join(OUT, 'img'), { recursive: true });
+cpSync('src/assets/img', join(OUT, 'img'), { recursive: true, filter: (f) => !f.endsWith('.md') });
 for (const id of Object.keys(AANBIEDERS)) cpSync(`scripts/merken/${merkBestand(id)}.png`, join(OUT, `img/merken/${merkBestand(id)}.png`)); // iconen op de homepage
 cpSync('src/assets/og', join(OUT, 'og'), { recursive: true });
 cpSync('src/assets/logos', join(OUT, 'logos'), { recursive: true, filter: (f) => !f.endsWith('.md') });
