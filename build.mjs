@@ -2,6 +2,7 @@ import { nuchterDatum } from './src/nuchter-datums.mjs';
 import { mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { vulAuteur, tilAuteur } from './src/auteurs.mjs';
+import { kleedAan } from './src/aankleding.mjs';
 import { layout, SITE, BASE, PREVIEW } from './src/layout.mjs';
 import { partnerNoten, NOOT_HTML } from './src/lib/partnerlinks.js';
 import { DR_UPD, DR_PADEN, NOOT_UPD, NOOT_PADEN, DEEPLINK_PADEN, kortNoot } from './src/l7-design-0212.mjs';
@@ -19,7 +20,7 @@ export const G2_PADEN = new Set(['/sumup-vs-zettle/', '/goedkoopste-pinautomaat/
 rmSync(OUT, { recursive: true, force: true });
 // Logo's in tabelcellen met precies de naam van een aanbieder (30-10); zelfde vak voor iedereen, alleen beeld.
 const logoCellen = maakLogoCellen(Object.entries(AANBIEDERS).filter(([id]) => LOGO_MERK[id]).map(([id, a]) => ({ namen: [...new Set([a.naam, a.naam.split(' (')[0], LOGO_MERK[id]])], src: `${BASE}/logos/${id}.png`, merk: LOGO_MERK[id] })), { productrijen: true });
-const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, vulAuteur(p, p.endsWith('.html') ? logoCellen(s) : s)); };
+const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, p.endsWith('.html') ? kleedAan(vulAuteur(p, logoCellen(s)), p.slice(OUT.length).replace(/\\/g, '/').replace(/index\.html$/, ''), BASE) : vulAuteur(p, s)); };
 // L7 30-10: pagina's waar logo's van de aanbieders bijkwamen (tabellen, kaarten, aanbiederpagina's, keuzehulp): bijgewerkt-datum, lastmod en dateModified.
 const LOGO_UPD = '2026-10-30';
 // L1/L4 03-11: Zettle PayPal Reader reguliere prijs (€ 79, shop.zettle.com/nl), aanbieding zonder einddatum weg. Pagina's met die prijs of de bronlijst.
