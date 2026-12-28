@@ -115,4 +115,17 @@ main .kopb h1{font-size:clamp(2.1rem,4.4vw,3.3rem);margin:.25em 0 .4em}
 :is(.slotb.slotb,.cta:has(>.slotb-b))>p{max-width:34em}:is(.slotb.slotb,.cta:has(>.slotb-b))>:last-child{margin-bottom:0}
 @media(min-width:760px){:is(.slotb.slotb,.cta:has(>.slotb-b)){padding:52px 44% 52px 48px;min-height:290px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.slotb-b{position:absolute;right:28px;top:24px;bottom:24px;width:38%;margin:0}.slotb-b img{max-height:260px}}
 @media print{.kopb-b,.kaartb,.middenb,.slotb-b{display:none}}
+/* fabrikantfoto's (28-12-2026): product op wit valt weg tegen de achtergrond, sfeerfoto met ronde hoeken, meer foto's naast elkaar */
+img.foto{mix-blend-mode:multiply}img.scene{border-radius:22px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch;width:100%}
+.kaartb.kaartb img{margin:0!important}
+.duo img{display:block;width:100%!important;max-width:none!important;height:auto;max-height:none!important;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+.duo img.foto{object-fit:contain;mix-blend-mode:normal;background:#fff;padding:12px}
+.kopb-b img.scene{max-height:none;width:100%}.kopb-b .duo.n2 img{aspect-ratio:1/1}
+.kaartb:has(>.duo){grid-template-columns:minmax(0,1fr)}.kaartb .duo{gap:10px;max-width:340px}.kaartb .duo img{border-radius:14px}.kaartb .duo img.foto{padding:8px}.kaartb img.scene{border-radius:14px}
+.middenb.groot{padding:0;background:none}.middenb.groot img{width:100%;max-width:none;max-height:none;border-radius:28px}
+.middenb.twee{padding:0;background:none}
+.pc-foto{display:grid;place-items:center;height:190px}.pc-foto img{display:block;width:auto;max-width:100%;height:auto;max-height:190px}
+@media(min-width:900px){.pcard:has(>.pc-foto),.pcard.first:has(>.pc-foto){grid-template-columns:1fr 1.25fr .95fr;gap:20px 36px}.pcard>.pc-foto{grid-column:3;grid-row:1;height:auto}.pcard>.pc-foto img{max-height:230px}.pcard:has(>.pc-foto)>.pc-head{grid-column:1;grid-row:1}.pcard:has(>.pc-foto)>.pc-facts{grid-column:2;grid-row:1}}
+@media print{.pc-foto{display:none}}
 main .kopb{margin-top:-20px}
