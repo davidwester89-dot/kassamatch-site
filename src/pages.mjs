@@ -485,7 +485,7 @@ export const horeca = {
 <p>Bij deze drie kies je tussen een abonnement en eenmalig kopen:</p>
 <ul><li><strong>Abonnement per maand.</strong> Lightspeed en unTill Air. Bij unTill Air is € 39 voor Horeca de prijs van een jaarabonnement met maandfacturering; het maandabonnement kost € 44,85.</li>
 <li><strong>Eenmalig kopen.</strong> MplusKASSA schrijft: "Bij MplusKASSA betaal je eenmalig voor de hardware en software die je nodig hebt. Daarna is de kassa van jou." Voor aanvullende service en online diensten kunnen maandelijkse kosten gelden.</li>
-<li><strong>Op maat met hardware.</strong> Bij unTill Prime zitten hardware, installatie, training en service in de offerte. unTill noemt een onderhoudscontract niet verplicht en laat je je contract opzeggen.</li></ul>
+<li><strong>Op maat met hardware.</strong> Bij unTill Prime zitten hardware, installatie, training en service in de offerte. Bij unTill is een onderhoudscontract niet verplicht en kun je je contract opzeggen.</li></ul>
 <p>Welke kosten er bij een kassasysteem komen kijken, zet unTill zo op een rij: software, de hardware, een betaaloplossing met een tarief per periode of per transactie, en eventueel een onderhoudscontract en koppelingen.</p>
 <h2>Zonder abonnement: kan dat?</h2>
 <p>Ja: MplusKASSA werkt met een eenmalige aankoop. Reken wel op mogelijke maandkosten voor service en online diensten. Vraag daarom altijd een prijsoverzicht op maat met alle maandbedragen erin. Pinaanbieders met een gratis kassa-app vind je in <a href="/kassasysteem-vergelijken/">kassasysteem vergelijken</a>. Hulp bij de keuze lees je in <a href="/kassasysteem-kiezen/">kassasysteem kiezen</a>.</p>
