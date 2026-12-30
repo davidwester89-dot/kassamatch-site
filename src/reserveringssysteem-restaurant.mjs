@@ -38,7 +38,7 @@ export const reserveringssysteem = {
 <li><strong>Online reserveren, dag en nacht.</strong> Een knop of widget op je site, en een eigen reserveringslink voor Instagram, Google of WhatsApp.</li>
 <li><strong>Tafels indelen.</strong> Het systeem zet gasten aan een passende tafel en voorkomt dubbele boekingen.</li>
 <li><strong>Bevestigen en herinneren.</strong> Gasten krijgen automatisch een bevestiging en een herinnering, en kunnen zelf wijzigen of annuleren.</li>
-<li><strong>Gasten kennen.</strong> Allergieën, voorkeuren en hoe vaak iemand al kwam staan bij de reservering.</li>
+<li><strong>Gasten kennen.</strong> Allergieën, voorkeuren en hoe vaak iemand al kwam, staan bij de reservering.</li>
 <li><strong>Telefoon en inloop.</strong> Telefonische reserveringen en inloopgasten zet je er snel bij, zodat het overzicht klopt.</li>
 </ul>
 <h2 id="kosten">Wat kost een reserveringssysteem?</h2>
