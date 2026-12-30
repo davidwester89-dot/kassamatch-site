@@ -18,13 +18,6 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DAG = '2026-11-06';
 const page = (body) => `<html><head><title>Test</title></head><body>${body}</body></html>`;
 
-function ccvActie() {
-  const blok = TEKSTEN.ccv.na.map(([, html]) => html).join('\n');
-  const m = blok.match(/Tot en met 31 december 2026[\s\S]*?<\/p>/);
-  assert.ok(m, 'CCV-actiealinea ontbreekt');
-  return m[0].replace(/<[^>]+>/g, ' ');
-}
-
 test('mutatie: actie + prijs zonder einddatum faalt (regel A)', () => {
   const html = page('<p>Black Friday actie: nu € 9,99 per maand.</p>');
   const f = scanHtml('promo.html', html, DAG);
@@ -65,11 +58,11 @@ test('geen false positive op transactie, actieve terminal, pakketkorting of een 
   assert.equal(beoordeelPassage("Je winkel accepteert euro's.", DAG), null);
 });
 
-test('live copy: CCV-actie heeft einddatum 31 december 2026 en is vandaag groen', () => {
-  const alinea = ccvActie();
+test('CCV: de Clover-actie t/m 31 december 2026 is weg; een afgelopen actie in de tekst valt op', () => {
+  assert.doesNotMatch(TEKSTEN.ccv.na.map(([, html]) => html).join('\n'), /actietarief|Clover-overeenkomsten/);
+  const alinea = 'Tot en met 31 december 2026 heeft CCV een actie: de eerste 3 maanden een actietarief van € 1 per maand.';
   assert.deepEqual(endDates(alinea), ['2026-12-31']);
   assert.equal(beoordeelPassage(alinea, DAG), null);
-  assert.equal(beoordeelPassage(alinea, vandaag()), null);
   assert.equal(beoordeelPassage(alinea, '2027-01-01').regel, 'B');
 });
 
