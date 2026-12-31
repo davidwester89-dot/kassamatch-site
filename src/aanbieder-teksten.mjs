@@ -55,7 +55,7 @@ ${tabel(['Model', 'Eenmalig', 'Per maand'], [['Clover Flex Pocket', '€ 399', '
   lightspeed: {
     // 26-12 zoekvolume: 'lightspeed kassa' (Ahrefs NL >100, Easy; GSC pos 30), 'wat is lightspeed' (15 vert.), 'wat doet lightspeed?' (13 vert.).
     lead: 'Een Lightspeed-kassa kost vanaf € 89 per maand voor horeca en vanaf € 99 per maand voor een winkel. Hardware en de kosten per betaling komen erbij. Lightspeed is een kassasysteem met betalingen, voorraadbeheer en rapporten; de winkelpakketten hebben ook een webshop.',
-    title: 'Lightspeed kassa: kosten per maand en pakketten 2026',
+    title: 'Lightspeed kassa: kosten per maand en pakketten 2027',
     description: 'Lightspeed kassa: horeca vanaf € 89 en winkel vanaf € 99 per maand, winkel met ingebouwde webshop. Wat elk pakket bevat en de kosten per jaar.',
     h1: 'Lightspeed kassa: kosten per maand en voor wie het past',
     voor: [['Wat kost Lightspeed per maand?', `<p>Lightspeed heeft aparte pakketten voor winkels en voor horeca. Horeca begint bij € 89 per maand (Basic), retail bij € 99 per maand (Basis). Hardware en de kosten per betaling komen erbij. Die bedragen staan niet op de prijspagina's.</p>
@@ -143,7 +143,7 @@ ${tabel(['Pakket', 'Per maand', 'Per jaar'], [['Horeca Basic, 1 kassa', '€ 89'
     // 6-12 SEO/AEO-ronde: direct antwoord als lead.
     lead: 'Een unTill-kassa kost vanaf € 19 per maand: dat is unTill Air Basis bij een jaarabonnement (€ 21,85 per maand bij maandbetaling, excl. btw). unTill Air is de horecakassa-app die je zelf instelt; unTill Prime is het volledige systeem op maat, op offerte via een unTill-partner.',
     // 26-12 zoekvolume: 'untill kassa' (>100, GSC pos 32, 74 vert.) en 'untill kassasysteem' (pos 31, 42 vert.).
-    title: 'unTill kassa: prijzen van het kassasysteem 2026',
+    title: 'unTill kassa: prijzen van het kassasysteem 2027',
     description: 'Wat kost een unTill kassa? unTill Air vanaf € 19 per maand (jaarabonnement, excl. btw), unTill Prime op offerte. Met kosten per jaar en voor wie het past.',
     h1: 'unTill kassa: prijzen van het kassasysteem en voor wie het past',
     voor: [['Wat kost een unTill kassa?', `<p>unTill heeft twee producten. unTill Air is een kassa-app die je zelf instelt. Die kost vanaf € 19 per maand bij een jaarabonnement, of € 21,85 per maand bij een maandabonnement. Beide bedragen zijn exclusief btw.</p>
@@ -176,7 +176,7 @@ ${tabel(['Pakket', 'Jaarabonnement', 'Maandabonnement', 'Verschil per jaar'], [[
   },
 
   zettle: {
-    title: 'Zettle kosten 2026: tarief, Reader en Terminal | KassaMatch',
+    title: 'Zettle kosten 2027: tarief, Reader en Terminal | KassaMatch',
     description: 'Wat kost Zettle (PayPal Point of Sale)? 1,95% per kaartbetaling, geen abonnement, Reader € 79 en Terminal € 199 excl. btw. Met rekenvoorbeeld.',
     voor: [['Wat kost Zettle?', `<p>Bij Zettle, dat nu PayPal Point of Sale heet, betaal je 1,95% per kaartbetaling. Er is geen abonnement: PayPal noemt geen contracten of terugkerende kosten. Daarnaast koop je eenmalig een pinapparaat, of je pint met je telefoon.</p>
 <p>De PayPal Reader kost € 79 en de PayPal Terminal € 199. Alle bedragen zijn exclusief btw, plus bezorgkosten.</p>`]],
@@ -201,7 +201,7 @@ ${tabel(['Pakket', 'Jaarabonnement', 'Maandabonnement', 'Verschil per jaar'], [[
   sumup: {
     // 6-12 SEO/AEO-ronde: direct antwoord als lead.
     lead: 'SumUp kost 1,49% per pinbetaling zonder abonnement, of 0,99% met Betalingen Plus voor € 19 per maand. Het pinapparaat koop je eenmalig: de Solo Lite vanaf € 34, de Terminal met printer € 169 (excl. btw). Zonder abonnement zijn er geen vaste maandkosten.',
-    title: 'SumUp kosten 2026: tarieven en pinapparaten | KassaMatch',
+    title: 'SumUp kosten 2027: tarieven en pinapparaten | KassaMatch',
     description: 'Wat kost SumUp? 1,49% per pinbetaling zonder abonnement, 0,99% met Betalingen Plus (€ 19 per maand). Solo Lite vanaf € 34, Terminal € 169 excl. btw.',
     // 26-12 zoekvolume: 'sumup kosten' (Ahrefs NL >100, Easy; GSC pos 31).
     h1: 'SumUp kosten: tarieven, abonnement en pinapparaten',
@@ -232,7 +232,7 @@ ${tabel(['Pinomzet per maand', 'Betaal naar gebruik', 'Betalingen Plus', 'Goedko
   },
 
   mypos: {
-    title: 'myPOS kosten 2026: plannen en pinapparaten | KassaMatch',
+    title: 'myPOS kosten 2027: plannen en pinapparaten | KassaMatch',
     description: 'Wat kost myPOS? One € 0, Plus € 19 en Pro € 39 per maand, vanaf € 0,06 per pinbetaling. Go 2 € 39, Flex € 69, Ultra € 179 excl. btw. Met rekenvoorbeeld.',
     h1: 'myPOS: kosten, plannen en pinapparaten',
     voor: [['Wat kost myPOS?', `<p>myPOS heeft drie accountplannen. Bij One betaal je niets per maand en 1,49% per betaling met een Nederlandse consumentenbetaalpas. Plus kost € 19 per maand, met 0,99%. Pro kost € 39 per maand, met een vast bedrag van € 0,06 per betaling met zo'n pas. myPOS noemt Plus voordelig vanaf € 4.000 per maand.</p>
@@ -258,7 +258,7 @@ ${tabel(['Pinomzet per maand', 'Betaal naar gebruik', 'Betalingen Plus', 'Goedko
   },
 
   mollie: {
-    title: 'Mollie pinautomaat: kosten en terminals 2026 | KassaMatch',
+    title: 'Mollie pinautomaat: kosten en terminals 2027 | KassaMatch',
     description: 'Wat kost Mollie in de winkel? Pay as you go zonder maandkosten of Pro voor € 20 per maand. Tap-terminal € 95, mobiele terminal € 350. Met rekenvoorbeeld.',
     h1: 'Mollie in de winkel: kosten, tarieven en terminals',
     voor: [['Wat kost Mollie in de winkel?', `<p>Voor betalingen in de winkel heeft Mollie twee plannen. Bij Pay as you go betaal je geen vaste maandkosten, alleen een percentage per betaling, en gebruik je maximaal 1 terminal. Pro kost € 20 per maand per terminal, met lagere percentages plus een vast bedrag per betaling. Mollie noemt Pro de beste keuze vanaf € 2.000 per maand. Verwerk je meer dan € 100.000 per maand, dan biedt Mollie volumeprijzen op aanvraag. Je betaalt alleen voor geslaagde betalingen en kunt op elk moment opzeggen.</p>`]],

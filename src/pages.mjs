@@ -22,7 +22,7 @@ const fmtN = (n) => n.toLocaleString('nl-NL');
 const HW = PIN_IDS.map(goedkoopsteHardware).filter((x) => x != null);
 const HWMIN = Math.min(...HW); const HWMAX = Math.max(...HW);
 const GIDSEN = [
-  ['/goedkoopste-pinautomaat/', 'Goedkoopste pinautomaat 2026', 'Wat kost pinnen bij weinig, gemiddeld en veel betalingen?'],
+  ['/goedkoopste-pinautomaat/', 'Goedkoopste pinautomaat 2027', 'Wat kost pinnen bij weinig, gemiddeld en veel betalingen?'],
   ['/kassasysteem-kiezen/', 'Kassasysteem kiezen', 'Welke functies je nodig hebt en wat de Belastingdienst vraagt.'],
   ['/transactiekosten-vergelijken/', 'Transactiekosten vergelijken', 'Percentage of vast bedrag: waar ligt het omslagpunt?'],
   ['/kassasysteem-horeca/', 'Kassasysteem horeca', 'Tafels, keukenbon en pinnen aan tafel: prijzen per maand.'],
@@ -40,7 +40,7 @@ const NIET = {
 };
 
 // ---- Home ----
-export const HOME_UPD = '2026-12-31'; // CCV-tarieven 2027; homepage opnieuw opgezet 27-12 (src/home.mjs)
+export const HOME_UPD = '2027-01-01'; // jaarwissel 1-1; CCV-tarieven 2027; homepage opnieuw opgezet 27-12 (src/home.mjs)
 const homeFaq = [
   ['Wat is de goedkoopste pinautomaat?', `Dat hangt af van hoeveel je pint. Bij weinig betalingen ben je het goedkoopst uit zonder vaste kosten, zoals bij SumUp of myPOS One. Pin je veel, dan wint een vast bedrag per betaling, zoals bij CCV (€ 0,069) of myPOS Pro (€ 0,06). Zie <a href="/goedkoopste-pinautomaat/">goedkoopste pinautomaat</a>.`],
   ['Waar komen de bedragen vandaan?', 'Van de prijspagina\'s van de aanbieders zelf. Op de pagina <a href="/bronnen/">bronnen</a> staat per aanbieder de link en de datum waarop we het controleerden. Publiceert een aanbieder iets niet, dan staat er "onbekend" of "op offerte".'],
@@ -116,7 +116,7 @@ const kassaFaq = [
   ['Kan ik mijn kassa koppelen aan een webshop?', 'Shopify POS deelt producten en voorraad met een Shopify-webshop. De retailpakketten van Lightspeed hebben Lightspeed eCom ingebouwd. Voor het kiezen van een webshop: zie <a href="https://shopmatch.nl/">ShopMatch</a>.'],
 ];
 export const kassaVergelijk = {
-  path: '/kassasysteem-vergelijken/', title: 'Kassasystemen vergelijken 2026: prijzen per maand', h1: 'Kassasystemen vergelijken voor winkel en horeca', lastmod: '2026-10-28', crumb: 'Kassasystemen vergelijken', og: 'kassa',
+  path: '/kassasysteem-vergelijken/', title: 'Kassasystemen vergelijken 2027: prijzen per maand', h1: 'Kassasystemen vergelijken voor winkel en horeca', lastmod: '2026-10-28', crumb: 'Kassasystemen vergelijken', og: 'kassa',
   description: 'Kassasystemen naast elkaar: SumUp, Zettle, myPOS, Lightspeed, Shopify POS, unTill en MplusKASSA. Prijs per maand, horeca of winkel, met bronnen.',
   stamp: { checked: CHECKED, updated: '2026-10-28' }, schema: [faqSchema(kassaFaq)],
   body: `<h1>Kassasystemen vergelijken voor winkel en horeca</h1>${by()}
@@ -166,7 +166,7 @@ export const aanbiederPages = IDS.map((id) => {
   const T = TEKSTEN[id] || {};
   const checked = checkedVan(id);
   const secties = (lijst) => (lijst || []).map(([h, html]) => `<h2>${esc(h)}</h2>${typeof html === 'function' ? html() : html}`).join('\n');
-  const title = T.title || `${kortNaam(id)}: ${pin ? 'kosten en tarieven' : 'prijzen'} 2026 | KassaMatch`;
+  const title = T.title || `${kortNaam(id)}: ${pin ? 'kosten en tarieven' : 'prijzen'} 2027 | KassaMatch`;
   const h1 = T.h1 || `${p.naam}: ${pin ? 'kosten, tarieven en pinapparaten' : 'prijzen en voor wie het past'}`;
   return {
     path, title, h1, crumb: kortNaam(id), parents: [['/aanbieders/', 'Aanbieders']], og: `a-${id}`, lastmod: p.updated || checked,
@@ -207,7 +207,7 @@ const vsFaq = [
   ['Is iZettle hetzelfde als PayPal Point of Sale?', 'Ja. Zettle by PayPal heet nu PayPal Point of Sale. PayPal rekent 1,95% per pinbetaling en de kassa-app kost niets extra.'],
 ];
 export const sumupVsZettle = {
-  ...article({ path: '/sumup-vs-zettle/', title: 'SumUp of iZettle? Kosten per pinbetaling vergeleken (2026)', h1: 'iZettle vs SumUp: wat is goedkoper voor jou?', description: 'SumUp vs iZettle (nu PayPal Point of Sale): SumUp 1,49%, iZettle 1,95% per pinbetaling. Apparaat, kassa-app en een rekenvoorbeeld per maand naast elkaar.', updated: '2026-11-05', og: 'vs-sumup-zettle', faq: vsFaq }),
+  ...article({ path: '/sumup-vs-zettle/', title: 'SumUp of iZettle? Kosten per pinbetaling vergeleken (2027)', h1: 'iZettle vs SumUp: wat is goedkoper voor jou?', description: 'SumUp vs iZettle (nu PayPal Point of Sale): SumUp 1,49%, iZettle 1,95% per pinbetaling. Apparaat, kassa-app en een rekenvoorbeeld per maand naast elkaar.', updated: '2026-11-05', og: 'vs-sumup-zettle', faq: vsFaq }),
   crumb: 'SumUp of Zettle',
   body: `<article class="prose"><h1>iZettle vs SumUp: wat is goedkoper voor jou?</h1>${by()}
 <p class="lead">SumUp is per pinbetaling goedkoper dan Zettle: 1,49% zonder abonnement, of 0,99% met Betalingen Plus voor € 19 per maand, tegen 1,95% bij Zettle. Ook het goedkoopste apparaat kost minder: de SumUp Solo Lite ${eur(goedkoopsteHardware('sumup'))} tegen de PayPal Reader ${eur(goedkoopsteHardware('zettle'))} (excl. btw). Zettle rekent wel één tarief voor alle kaarten, ook American Express.</p>
@@ -371,9 +371,9 @@ const goedkoopFaq = [
   ['Wat kost een pinautomaat eenmalig?', `Van ${eur(Math.min(...PIN_IDS.map(goedkoopsteHardware).filter((x) => x != null)))} tot ${eur(Math.max(...PIN_IDS.map(goedkoopsteHardware).filter((x) => x != null)))} voor het goedkoopste losse apparaat per aanbieder, volgens hun eigen sites. CCV toont op de kooppagina een eenmalige prijs vanaf € 399 plus maandelijkse kosten vanaf € 16.`],
 ];
 export const goedkoopste = {
-  ...article({ path: '/goedkoopste-pinautomaat/', title: 'Goedkoopste pinautomaat 2026: wat kost een pinautomaat?', h1: 'Goedkoopste pinautomaat 2026: wat kost een pinautomaat echt?', description: 'Wat kost een pinautomaat per maand? Rekenvoorbeelden bij 50, 300 en 1.000 betalingen met de tarieven van SumUp, myPOS, Zettle, Mollie en CCV.', og: 'goedkoopste', parents: [['/gidsen/', 'Gidsen']], updated: '2026-10-29', faq: goedkoopFaq }),
+  ...article({ path: '/goedkoopste-pinautomaat/', title: 'Goedkoopste pinautomaat 2027: wat kost een pinautomaat?', h1: 'Goedkoopste pinautomaat 2027: wat kost een pinautomaat echt?', description: 'Wat kost een pinautomaat per maand? Rekenvoorbeelden bij 50, 300 en 1.000 betalingen met de tarieven van SumUp, myPOS, Zettle, Mollie en CCV.', og: 'goedkoopste', parents: [['/gidsen/', 'Gidsen']], updated: '2026-10-29', faq: goedkoopFaq }),
   crumb: 'Goedkoopste pinautomaat',
-  body: `<article class="prose"><h1>Goedkoopste pinautomaat 2026: wat kost een pinautomaat echt?</h1>${by()}
+  body: `<article class="prose"><h1>Goedkoopste pinautomaat 2027: wat kost een pinautomaat echt?</h1>${by()}
 <p class="lead">Welke pinautomaat het goedkoopst is, hangt af van hoeveel je pint. In onze rekenvoorbeelden is ${nm(top(50, 20).id)} het goedkoopst per maand: ${fmtEur(top(50, 20).totaal)} bij 50 betalingen van € 20 en ${fmtEur(top(1000, 25).totaal)} bij 1.000 betalingen van € 25, plus huur of koop van het apparaat. Zonder abonnement koop je een los apparaat vanaf ${eur(HWMIN)} excl. btw.</p>
 <p class="note"><strong>Reken met je eigen aantallen:</strong> <a href="/pinautomaat-vergelijken/">pinautomaat vergelijken</a> rekent de kosten per maand voor elke aanbieder uit. Of laat de <a href="/kassa-match/">kassa-match</a> drie opties kiezen.</p>
 <p>Hieronder drie rekenvoorbeelden met de tarieven van de aanbieders zelf.</p>
@@ -423,7 +423,7 @@ const transFaq = [
 ];
 const BEDRAGEN = [5, 20, 50, 100];
 export const transactie = {
-  ...article({ path: '/transactiekosten-vergelijken/', title: 'Transactiekosten pinnen 2026: wat kost een pintransactie?', h1: 'Transactiekosten pinnen: percentage of vast bedrag per betaling?', description: 'Wat kost een pintransactie? Van € 0,06 tot 1,95% per betaling: SumUp, myPOS, Zettle, Mollie en CCV naast elkaar, met rekenvoorbeelden bij € 5 tot € 100.', og: 'transactie', parents: [['/gidsen/', 'Gidsen']], updated: '2026-10-29', faq: transFaq }),
+  ...article({ path: '/transactiekosten-vergelijken/', title: 'Transactiekosten pinnen 2027: wat kost een pintransactie?', h1: 'Transactiekosten pinnen: percentage of vast bedrag per betaling?', description: 'Wat kost een pintransactie? Van € 0,06 tot 1,95% per betaling: SumUp, myPOS, Zettle, Mollie en CCV naast elkaar, met rekenvoorbeelden bij € 5 tot € 100.', og: 'transactie', parents: [['/gidsen/', 'Gidsen']], updated: '2026-10-29', faq: transFaq }),
   crumb: 'Transactiekosten vergelijken',
   body: `<article class="prose"><h1>Transactiekosten pinnen: percentage of vast bedrag per betaling?</h1>${by()}
 <p class="lead">Een pintransactie met een Nederlandse betaalpas kost € 0,06 tot 1,95% van het bedrag. Per betaling zijn myPOS Pro (€ 0,06, met € 39 per maand) en CCV (€ 0,069, met € 4,37 per maand) het goedkoopst. Zonder vaste kosten betaal je bij SumUp en myPOS One 1,49%. Wat voor jou goedkoper is, hangt vooral af van je gemiddelde bedrag.</p>
