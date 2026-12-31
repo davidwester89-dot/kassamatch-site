@@ -15,7 +15,7 @@ function reken() {
   out.innerHTML = `<div class="table-wrap"><table class="data stack"><caption class="sr-only">Kosten per maand bij ${Math.round(aantal)} pinbetalingen</caption><thead><tr><th scope="col">Aanbieder en plan</th><th scope="col">Vast per maand</th><th scope="col">Transactiekosten</th><th scope="col">Totaal per maand</th><th scope="col">Pinapparaat</th></tr></thead><tbody>${rows.map((r, i) => {
     const p = AANBIEDERS[r.id]; const hw = p.hardware ? `vanaf € ${Math.min(...p.hardware.map((h) => h[1]))} excl. btw` : 'onbekend (niet gepubliceerd)';
     return `<tr><th scope="row">${i + 1}. <a href="${BASE}/aanbieders/${p.slug}/">${esc(p.naam.split(' (')[0])}</a><span class="fnote">${esc(r.plan.naam)}</span></th><td class="n" data-l="Vast per maand">${fmtEur(r.maand)}</td><td class="n" data-l="Transactiekosten">${fmtEur(r.transactie)}</td><td class="n" data-l="Totaal per maand"><strong>${fmtEur(r.totaal)}</strong></td><td data-l="Pinapparaat">${hw}</td></tr>`;
-  }).join('')}</tbody></table></div>${form.geenabo.checked && rows.length < 5 ? '<p class="sub">CCV valt weg: die rekent € 4,25 per maand per betaalautomaat.</p>' : ''}`;
+  }).join('')}</tbody></table></div>${form.geenabo.checked && rows.length < 5 ? '<p class="sub">CCV valt weg: die rekent € 4,37 per maand per betaalautomaat.</p>' : ''}`;
 }
 form.addEventListener('input', reken);
 form.addEventListener('change', reken);

@@ -40,9 +40,9 @@ const NIET = {
 };
 
 // ---- Home ----
-export const HOME_UPD = '2026-12-27'; // homepage opnieuw opgezet (src/home.mjs)
+export const HOME_UPD = '2026-12-31'; // CCV-tarieven 2027; homepage opnieuw opgezet 27-12 (src/home.mjs)
 const homeFaq = [
-  ['Wat is de goedkoopste pinautomaat?', `Dat hangt af van hoeveel je pint. Bij weinig betalingen ben je het goedkoopst uit zonder vaste kosten, zoals bij SumUp of myPOS One. Pin je veel, dan wint een vast bedrag per betaling, zoals bij CCV (€ 0,068) of myPOS Pro (€ 0,06). Zie <a href="/goedkoopste-pinautomaat/">goedkoopste pinautomaat</a>.`],
+  ['Wat is de goedkoopste pinautomaat?', `Dat hangt af van hoeveel je pint. Bij weinig betalingen ben je het goedkoopst uit zonder vaste kosten, zoals bij SumUp of myPOS One. Pin je veel, dan wint een vast bedrag per betaling, zoals bij CCV (€ 0,069) of myPOS Pro (€ 0,06). Zie <a href="/goedkoopste-pinautomaat/">goedkoopste pinautomaat</a>.`],
   ['Waar komen de bedragen vandaan?', 'Van de prijspagina\'s van de aanbieders zelf. Op de pagina <a href="/bronnen/">bronnen</a> staat per aanbieder de link en de datum waarop we het controleerden. Publiceert een aanbieder iets niet, dan staat er "onbekend" of "op offerte".'],
   ['Verdient KassaMatch aan de aanbevelingen?', 'Soms. Bij een aanbieder met een partnerlink kunnen we een vergoeding krijgen als je via ons een account opent. Zo\'n link wordt bij de knoppen vermeld. In overzichten staan partners bovenaan, met de tag Partner; in de match telt een partnerlink nooit mee.'],
 ];
@@ -75,7 +75,7 @@ ${VRAGEN.map((v, i) => `<fieldset class="q"><legend>${i + 1}. ${esc(v.vraag)}</l
 
 // ---- Pinautomaten vergelijken (met rekentool) ----
 const pinFaq = [
-  ['Welke pinautomaat heeft geen abonnement?', `Zonder vaste maandkosten: ${PIN_IDS.filter((id) => A[id].plannen.some((p) => p.maand === 0)).map(nm).join(', ').replace(/, ([^,]+)$/, ' en $1')}. CCV rekent € 4,25 per maand per betaalautomaat.`],
+  ['Welke pinautomaat heeft geen abonnement?', `Zonder vaste maandkosten: ${PIN_IDS.filter((id) => A[id].plannen.some((p) => p.maand === 0)).map(nm).join(', ').replace(/, ([^,]+)$/, ' en $1')}. CCV rekent € 4,37 per maand per betaalautomaat.`],
   ['Zijn de bedragen inclusief btw?', 'SumUp, myPOS en PayPal (Zettle) tonen de pinapparaten exclusief btw. Mollie vermeldt het niet bij de terminals. De transactietarieven nemen we over zoals de aanbieder ze noemt.'],
   ['Waarom rekenen jullie met een Nederlandse betaalpas?', 'Daarmee betalen de meeste klanten in een Nederlandse winkel. Creditcards, zakelijke passen en online betalingen hebben bij de meeste aanbieders hogere tarieven. Die staan op de pagina van elke aanbieder.'],
 ];
@@ -97,7 +97,7 @@ export const pinVergelijk = {
 ${tarievenTabel()}
 <h2>Waar je verder op let</h2>
 <ul><li><strong>Omslagpunt van een abonnement.</strong> Bij SumUp is Betalingen Plus (€ 19 per maand) goedkoper vanaf ongeveer ${eur(omslagSumup)} pinomzet per maand, als je alleen met de tarieven rekent. SumUp noemt zelf € 4.645. Bij myPOS Plus ligt dat omslagpunt ook op ${eur(omslagMypos)}; myPOS noemt € 4.000. Lees meer in <a href="/transactiekosten-vergelijken/">transactiekosten vergelijken</a>.</li>
-<li><strong>Vast bedrag of percentage.</strong> CCV (€ 0,068) en myPOS Pro (€ 0,06) rekenen een vast bedrag per betaling met een Nederlandse pas. Hoe hoger je gemiddelde bedrag, hoe meer dat scheelt.</li>
+<li><strong>Vast bedrag of percentage.</strong> CCV (€ 0,069) en myPOS Pro (€ 0,06) rekenen een vast bedrag per betaling met een Nederlandse pas. Hoe hoger je gemiddelde bedrag, hoe meer dat scheelt.</li>
 <li><strong>Online betalen.</strong> SumUp, myPOS en Mollie noemen ook online betalingen of betaallinks, tegen andere tarieven.</li>
 <li><strong>Kassa erbij?</strong> SumUp en Zettle hebben kassasoftware, myPOS een kassa-app. Zie <a href="/kassasysteem-vergelijken/">kassasystemen vergelijken</a>.</li>
 <li><strong>SumUp of Zettle?</strong> Het verschil in tarief, apparaat en kassa-app staat in <a href="/sumup-vs-zettle/">SumUp en Zettle vergeleken</a>.</li>
@@ -384,7 +384,7 @@ ${pinVoorbeeld(50, 20)}
 ${pinVoorbeeld(300, 25)}
 <h2>Veel pinnen: 1.000 betalingen van € 25</h2><p>Goedkoopst per maand: ${wk(1000, 25)}. Zonder abonnement: ${wk0(1000, 25)}.</p>
 ${pinVoorbeeld(1000, 25)}
-<h2>Let op bij CCV</h2><p>CCV is in deze voorbeelden vaak het goedkoopst per maand, omdat je een vast bedrag van € 0,068 per betaling betaalt. De eenmalige koopprijs staat niet op de tarievenpagina, maar wel op de CCV-pagina over pinautomaat kopen: vanaf € 399 plus maandelijkse kosten vanaf € 16. Reken die aanschaf of de huur mee als je over een heel jaar vergelijkt.</p>
+<h2>Let op bij CCV</h2><p>CCV is in deze voorbeelden vaak het goedkoopst per maand, omdat je een vast bedrag van € 0,069 per betaling betaalt. De eenmalige koopprijs staat niet op de tarievenpagina, maar wel op de CCV-pagina over pinautomaat kopen: vanaf € 399 plus maandelijkse kosten vanaf € 16. Reken die aanschaf of de huur mee als je over een heel jaar vergelijkt.</p>
 <h2>Zo kies je</h2><ol><li>Tel hoeveel pinbetalingen je per maand verwacht en wat het gemiddelde bedrag is.</li><li>Vul dat in bij <a href="/pinautomaat-vergelijken/">pinautomaat vergelijken</a>.</li><li>Tel het apparaat erbij op voor het eerste jaar.</li><li>Kijk of je ook online betalingen of een kassa nodig hebt.</li></ol>
 ${faqHtml(goedkoopFaq)}
 ${matchCta('Welke pinautomaat past bij jouw aantallen?', 'gids_match')}${bron(bronnenVan(...PIN_IDS))}</article>`,
@@ -415,9 +415,9 @@ ${matchCta('Welke kassa past bij jouw zaak?', 'gids_match')}${bron(BD, bronnenVa
 
 const transFaq = [
   // AEO 22-12: vragen die Google ons al toont (GSC 3 mnd: 'welke betaalverwerker heeft de laagste tarieven voor restaurants?' pos 3, 'hoe kunnen restaurants hun pinkosten verlagen?' pos 3).
-  ['Welke betaalverwerker heeft de laagste tarieven voor restaurants?', 'Per pinbetaling zijn myPOS Pro (€ 0,06) en CCV (€ 0,068) het goedkoopst in onze vergelijking. Dat is een vast bedrag, en daar heb je bij restaurantrekeningen voordeel van: op een rekening van € 50 betaal je zo’n 6 tot 7 cent, tegen € 0,75 bij een tarief van 1,49%. Bij myPOS Pro komt er € 39 per maand bij, bij CCV € 4,25 per maand plus de huur of koop van het apparaat.'],
+  ['Welke betaalverwerker heeft de laagste tarieven voor restaurants?', 'Per pinbetaling zijn myPOS Pro (€ 0,06) en CCV (€ 0,069) het goedkoopst in onze vergelijking. Dat is een vast bedrag, en daar heb je bij restaurantrekeningen voordeel van: op een rekening van € 50 betaal je zo’n 6 tot 7 cent, tegen € 0,75 bij een tarief van 1,49%. Bij myPOS Pro komt er € 39 per maand bij, bij CCV € 4,37 per maand plus de huur of koop van het apparaat.'],
   ['Hoe kan een restaurant de pinkosten verlagen?', 'Kies een vast bedrag per betaling in plaats van een percentage zodra je rekeningen hoger worden. Bij 1.000 betalingen van € 50 per maand kost 1,49% je € 745, en CCV-transactieverwerking € 72,25 (zonder het apparaat). Kijk daarna naar creditcards en zakelijke passen, want die zijn bij de meeste aanbieders duurder, en zet extra opties uit die je niet gebruikt.'],
-  ['Wat zijn transactiekosten bij pinnen?', 'Het bedrag dat de aanbieder rekent per pinbetaling. Dat is een percentage van het bedrag (bijvoorbeeld 1,49%), een vast bedrag (bijvoorbeeld € 0,068) of een combinatie (bijvoorbeeld € 0,10 + 1,50%).'],
+  ['Wat zijn transactiekosten bij pinnen?', 'Het bedrag dat de aanbieder rekent per pinbetaling. Dat is een percentage van het bedrag (bijvoorbeeld 1,49%), een vast bedrag (bijvoorbeeld € 0,069) of een combinatie (bijvoorbeeld € 0,10 + 1,50%).'],
   ['Wat is interchange?', 'Volgens CCV is interchange de vergoeding die de betaaldienst van de ondernemer betaalt aan de uitgever van de kaart. Bij CCV zit die in de transactiekosten.'],
   ['Zijn creditcards duurder?', 'Bij de meeste aanbieders wel. Uitzonderingen: Zettle noemt één tarief van 1,95% voor de belangrijkste kaarten, ook American Express. SumUp rekent zonder abonnement 1,49% voor betaalpassen en creditcards, ook American Express.'],
 ];
@@ -426,13 +426,13 @@ export const transactie = {
   ...article({ path: '/transactiekosten-vergelijken/', title: 'Transactiekosten pinnen 2026: wat kost een pintransactie?', h1: 'Transactiekosten pinnen: percentage of vast bedrag per betaling?', description: 'Wat kost een pintransactie? Van € 0,06 tot 1,95% per betaling: SumUp, myPOS, Zettle, Mollie en CCV naast elkaar, met rekenvoorbeelden bij € 5 tot € 100.', og: 'transactie', parents: [['/gidsen/', 'Gidsen']], updated: '2026-10-29', faq: transFaq }),
   crumb: 'Transactiekosten vergelijken',
   body: `<article class="prose"><h1>Transactiekosten pinnen: percentage of vast bedrag per betaling?</h1>${by()}
-<p class="lead">Een pintransactie met een Nederlandse betaalpas kost € 0,06 tot 1,95% van het bedrag. Per betaling zijn myPOS Pro (€ 0,06, met € 39 per maand) en CCV (€ 0,068, met € 4,25 per maand) het goedkoopst. Zonder vaste kosten betaal je bij SumUp en myPOS One 1,49%. Wat voor jou goedkoper is, hangt vooral af van je gemiddelde bedrag.</p>
+<p class="lead">Een pintransactie met een Nederlandse betaalpas kost € 0,06 tot 1,95% van het bedrag. Per betaling zijn myPOS Pro (€ 0,06, met € 39 per maand) en CCV (€ 0,069, met € 4,37 per maand) het goedkoopst. Zonder vaste kosten betaal je bij SumUp en myPOS One 1,49%. Wat voor jou goedkoper is, hangt vooral af van je gemiddelde bedrag.</p>
 <h2>Alle tarieven op een rij</h2>${tarievenTabel()}
 <h2>Kosten per pinbetaling bij verschillende bedragen</h2><p>Alleen de transactiekosten van één betaling met een Nederlandse pas, per plan. Vaste maandkosten tellen hier niet mee.</p>
 <div class="table-wrap"><table class="data stack"><caption class="sr-only">Transactiekosten van één pinbetaling per plan</caption><thead><tr><th scope="col">Aanbieder en plan</th>${BEDRAGEN.map((b) => `<th scope="col">Bij ${eur(b)}</th>`).join('')}</tr></thead><tbody>${PIN_IDS.flatMap((id) => A[id].plannen.map((pl) => `<tr><th scope="row">${link(id)}<span class="fnote">${esc(pl.naam)}</span></th>${BEDRAGEN.map((b) => `<td class="n" data-l="Bij ${eur(b)}">${fmtEur(pl.vast + (pl.pct / 100) * b)}</td>`).join('')}</tr>`)).join('')}</tbody></table></div>
 <p>Hoe hoger het bedrag, hoe meer een vast bedrag per betaling scheelt. Bij kleine bedragen ligt het dichter bij elkaar. Wil je twee aanbieders met een percentage naast elkaar zien, lees dan <a href="/sumup-vs-zettle/">de vergelijking van SumUp en Zettle</a>.</p>
 <h2>Wanneer loont een abonnement?</h2><ul><li><strong>SumUp Betalingen Plus</strong> (€ 19 per maand, 0,99% in plaats van 1,49%): reken je alleen met de tarieven, dan is Plus goedkoper vanaf ongeveer ${eur(omslagSumup)} pinomzet per maand. SumUp noemt zelf een omzet van minimaal € 4.645.</li><li><strong>myPOS Plus</strong> (€ 19 per maand, 0,99% in plaats van 1,49%): ook vanaf ongeveer ${eur(omslagMypos)} pinomzet per maand. myPOS noemt Plus voordelig vanaf € 4.000.</li><li><strong>myPOS Pro</strong> (€ 39 per maand, € 0,06 per betaling met een Nederlandse bankpas): loont bij veel betalingen of hoge bedragen. Reken het uit bij <a href="/pinautomaat-vergelijken/">pinautomaat vergelijken</a>.</li><li><strong>Mollie Pro</strong> (€ 20 per maand): Mollie noemt Pro de beste keuze vanaf € 2.000 per maand. Voor "andere consumentenkaarten" betaal je dan € 0,10 + 1,50% in plaats van 1,80%.</li></ul>
-<h2>Andere kosten om te checken</h2><ul><li><strong>Creditcards en zakelijke passen:</strong> bij CCV 1,3% (consumenten-creditcard, EER) en 2,3% (zakelijk); bij myPOS 2,69% voor "alle andere kaarten" bij One.</li><li><strong>Online betalingen:</strong> SumUp 2,50%; myPOS One 1,99% + € 0,20; Mollie vanaf 1,80% + € 0,25 voor creditcards en € 0,32 voor iDEAL | Wero.</li><li><strong>Extra's:</strong> bij CCV kosten retourpinnen (€ 4,25), fooi (€ 1,95) en een variabele boekingsperiode (€ 2,95) per maand extra. Een chargeback kost € 25.</li></ul>
+<h2>Andere kosten om te checken</h2><ul><li><strong>Creditcards en zakelijke passen:</strong> bij CCV 1,3% (consumenten-creditcard, EER) en 2,3% (zakelijk); bij myPOS 2,69% voor "alle andere kaarten" bij One.</li><li><strong>Online betalingen:</strong> SumUp 2,50%; myPOS One 1,99% + € 0,20; Mollie vanaf 1,80% + € 0,25 voor creditcards en € 0,32 voor iDEAL | Wero.</li><li><strong>Extra's:</strong> bij CCV kosten retourpinnen (€ 4,37), fooi (€ 1,95) en een variabele boekingsperiode (€ 2,95) per maand extra. Een chargeback kost € 25.</li></ul>
 ${faqHtml(transFaq)}
 ${matchCta('Wat kost pinnen bij jouw aantallen?', 'gids_match')}${bron(bronnenVan(...PIN_IDS))}</article>`,
 };

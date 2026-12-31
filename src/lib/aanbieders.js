@@ -92,7 +92,7 @@ export const AANBIEDERS = {
     kort: 'Vast laag bedrag per pinbetaling, Nederlandse aanbieder',
     wat: 'CCV levert betaalautomaten (onder meer Clover) en transactieverwerking. Je betaalt een vast bedrag per pinbetaling in plaats van een percentage.',
     plannen: [
-      { id: 'ccv', naam: 'CCV-transactieverwerking', maand: 4.25, pct: 0, vast: 0.068, tarief: '€ 0,068 per betaling met een Nederlandse consumentenbetaalpas' },
+      { id: 'ccv', naam: 'CCV-transactieverwerking', maand: 4.37, pct: 0, vast: 0.069, tarief: '€ 0,069 per betaling met een Nederlandse consumentenbetaalpas' },
     ],
     // Geen losse koopprijs in de rekentool: bij CCV horen bij huur en koop ook maandbedragen. Wel de bedragen in tekst.
     hardware: null,
@@ -101,9 +101,9 @@ export const AANBIEDERS = {
     online: { ja: null, t: '' },
     kassa: { v: null, t: '' },
     abonnementNodig: true,
-    extra: ['€ 4,25 per maand per betaalautomaat.', 'Opties: retourpinnen € 4,25 per maand, variabele boekingsperiode € 2,95, fooi € 1,95. Chargeback € 25.', 'Creditcards: 1,3% (consument, EER), zakelijke kaarten 2,3%, AMEX vanaf 1,5%.', 'CCV Tap to Pay (Android): € 0,25 per betaling met een Nederlandse betaalpas, € 0 bij 0 transacties.'],
-    bronnen: [['CCV: tarieven transactieverwerking', 'https://www.ccv.eu/nl/betaaloplossingen/transactieverwerking/tarieven'], ['CCV: transactieverwerking', 'https://www.ccv.eu/nl/betaaloplossingen/transactieverwerking'], ['CCV: pinautomaat huren', 'https://www.ccv.eu/nl/betaaloplossingen/pinautomaten/pinautomaat-huren'], ['CCV: pinautomaat kopen', 'https://www.ccv.eu/nl/betaaloplossingen/pinautomaten/pinautomaat-kopen'], ['CCV: Clover-actie', 'https://www.ccv.eu/nl/betaaloplossingen/clover-alles-in-een'], ['CCV: Tap to Pay', 'https://www.ccv.eu/nl/betaaloplossingen/apps-diensten/tap-to-pay']],
-    checked: '2026-10-26',
+    extra: ['€ 4,37 per maand per betaalautomaat.', 'Tarieven vanaf 1 januari 2027.', 'Opties: retourpinnen € 4,37 per maand, variabele boekingsperiode € 2,95, fooi € 1,95. Chargeback € 25.', 'Creditcards: 1,3% (consument, EER), zakelijke kaarten 2,3%, AMEX vanaf 1,5%.', 'CCV Tap to Pay (Android): € 0,25 per betaling met een Nederlandse betaalpas, € 0 bij 0 transacties.'],
+    bronnen: [['CCV: tarieven transactieverwerking', 'https://www.ccv.eu/nl/betaaloplossingen/transactieverwerking/tarieven'], ['CCV: transactieverwerking', 'https://www.ccv.eu/nl/betaaloplossingen/transactieverwerking'], ['CCV: wijzigingen vanaf 1 januari 2027', 'https://www.ccv.eu/nl/service-contact/direct-naar/veelgestelde-vragen/producten-en-diensten/welke-wijzigingen-gelden-er-vanaf-1-januari-2027'], ['CCV: pinautomaat huren', 'https://www.ccv.eu/nl/betaaloplossingen/pinautomaten/pinautomaat-huren'], ['CCV: pinautomaat kopen', 'https://www.ccv.eu/nl/betaaloplossingen/pinautomaten/pinautomaat-kopen'], ['CCV: Clover-actie', 'https://www.ccv.eu/nl/betaaloplossingen/clover-alles-in-een'], ['CCV: Tap to Pay', 'https://www.ccv.eu/nl/betaaloplossingen/apps-diensten/tap-to-pay']],
+    checked: '2026-12-31',
   },
   lightspeed: {
     naam: 'Lightspeed', slug: 'lightspeed', soort: 'kassa', url: 'https://www.lightspeedhq.nl/',
