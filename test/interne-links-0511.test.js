@@ -39,8 +39,8 @@ test('interne-links-exp L7: bronpagina\'s + hubs op 2026-11-05', () => {
 
 test('interne-links-exp: geen title/H1-wijziging op de 4 KM-targets', () => {
   // Targets behouden bestaande titles (geen experiment-title)
-  assert.match(readFileSync('dist/aanbieders/mollie/index.html', 'utf8'), /<title>Mollie pinautomaat: kosten en terminals 2026/);
-  assert.match(readFileSync('dist/aanbieders/mypos/index.html', 'utf8'), /<title>myPOS kosten 2026: plannen en pinapparaten/);
-  assert.match(readFileSync('dist/aanbieders/zettle/index.html', 'utf8'), /<title>Zettle kosten 2026: tarief, Reader en Terminal/);
+  assert.match(readFileSync('dist/aanbieders/mollie/index.html', 'utf8'), /<title>Mollie pinautomaat: kosten en terminals 2027/);
+  assert.match(readFileSync('dist/aanbieders/mypos/index.html', 'utf8'), /<title>myPOS kosten 2027: plannen en pinapparaten/);
+  assert.match(readFileSync('dist/aanbieders/zettle/index.html', 'utf8'), /<title>Zettle kosten 2027: tarief, Reader en Terminal/);
   assert.match(readFileSync('dist/aanbieders/ccv/index.html', 'utf8'), /<title>CCV transactiekosten en tarieven 2027/);
 });
