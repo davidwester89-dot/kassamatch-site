@@ -108,7 +108,7 @@ const TAAL21_UPD = '2026-12-21';
 const TAAL21_PADEN = new Set(['/aanbieders/lightspeed/', '/aanbieders/shopify-pos/', '/gidsen/', '/pinautomaat-huren-of-kopen/']);
 // L7 22-12 (taalronde): 'staan naast elkaar in' (huren of kopen), 'De kosten ... bestaan uit vier delen' (Shopify POS), 'Volgens SumUp gebeurt dat' (Tap to Pay).
 const TAAL31_UPD = '2026-12-31';
-const TAAL31_PADEN = new Set(['/aanbieders/ccv/']); // Clover-actie van CCV liep t/m 31-12 en is weggehaald
+const TAAL31_PADEN = new Set(['/aanbieders/ccv/', '/aanbieders/', '/aanbieders/mollie/', '/aanbieders/sumup/', '/aanbieders/zettle/', '/bronnen/', '/gidsen/', '/goedkoopste-pinautomaat/', '/', '/kassa-match/', '/pinautomaat-huren-of-kopen/', '/pinautomaat-vergelijken/', '/transactiekosten-vergelijken/']); // Clover-actie CCV weg; CCV-tarieven vanaf 1-1-2027 (nieuwsronde 31-12)
 const TAAL30_UPD = '2026-12-30';
 const TAAL30_PADEN = new Set(['/reserveringssysteem-restaurant/']); // taalronde 30-12
 const TAAL29_UPD = '2026-12-29';
