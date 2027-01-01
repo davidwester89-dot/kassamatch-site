@@ -109,7 +109,7 @@ const TAAL21_PADEN = new Set(['/aanbieders/lightspeed/', '/aanbieders/shopify-po
 // L7 22-12 (taalronde): 'staan naast elkaar in' (huren of kopen), 'De kosten ... bestaan uit vier delen' (Shopify POS), 'Volgens SumUp gebeurt dat' (Tap to Pay).
 // Jaarwissel 1-1-2027: H1 en kaart 'Goedkoopste pinautomaat 2027' (titels van andere pagina's: geen bodywijziging).
 const JAAR27_UPD = '2027-01-01';
-const JAAR27_PADEN = new Set(['/', '/gidsen/', '/goedkoopste-pinautomaat/']);
+const JAAR27_PADEN = new Set(['/', '/gidsen/', '/goedkoopste-pinautomaat/', '/aanbieders/ccv/']);
 const TAAL31_UPD = '2026-12-31';
 const TAAL31_PADEN = new Set(['/aanbieders/ccv/', '/aanbieders/', '/aanbieders/mollie/', '/aanbieders/sumup/', '/aanbieders/zettle/', '/bronnen/', '/gidsen/', '/goedkoopste-pinautomaat/', '/', '/kassa-match/', '/pinautomaat-huren-of-kopen/', '/pinautomaat-vergelijken/', '/transactiekosten-vergelijken/']); // Clover-actie CCV weg; CCV-tarieven vanaf 1-1-2027 (nieuwsronde 31-12)
 const TAAL30_UPD = '2026-12-30';

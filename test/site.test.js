@@ -70,7 +70,7 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, regels', () => {
   assert.match(br, /Lightspeed/); assert.match(br, /onbekend/i);
   // CCV: huur- en koopprijzen van ccv.eu zichtbaar, geen 'onbekend' meer voor de automaat.
   const ccv = readFileSync('dist/aanbieders/ccv/index.html', 'utf8');
-  assert.match(ccv, /€ 25/); assert.match(ccv, /€ 399/); assert.match(ccv, /vanaf 1 januari 2027 een vast bedrag van € 0,069/); // tarieven 2027 alleen met ingangsdatum (nieuwsronde 31-12)
+  assert.match(ccv, /€ 25/); assert.match(ccv, /€ 399/); assert.match(ccv, /sinds 1 januari 2027 een vast bedrag van € 0,069/); // tarieven 2027 alleen met ingangsdatum (nieuwsronde 31-12)
   // SumUp Solo Lite € 34 (los) op de vergelijkingspagina; € 44 alleen met oplaadstation.
   const vs = readFileSync('dist/sumup-vs-zettle/index.html', 'utf8');
   assert.match(vs, /Solo Lite € 34 excl\. btw/); assert.ok(!/Solo Lite € 44/.test(vs)); assert.match(vs, /met oplaadstation € 44/);
@@ -83,7 +83,7 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, regels', () => {
     const main = s.slice(s.indexOf('<main'), s.indexOf('</main>'));
     assert.ok(main.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length >= 600, `${slug}: te weinig woorden`);
     assert.match(s, /"@type":"FAQPage"/, slug); assert.match(main, /<details>/, slug);
-    assert.match(main, slug === 'mollie' ? /datetime="2026-10-23"/ : slug === 'ccv' ? /datetime="2026-12-31"/ : slug === 'zettle' ? /datetime="2026-11-01"/ : ['shopify-pos', 'lightspeed', 'untill'].includes(slug) ? /datetime="2026-10-27"/ : /datetime="2026-10-20"/, slug);
+    assert.match(main, slug === 'mollie' ? /datetime="2026-10-23"/ : slug === 'ccv' ? /datetime="2027-01-01"/ : slug === 'zettle' ? /datetime="2026-11-01"/ : ['shopify-pos', 'lightspeed', 'untill'].includes(slug) ? /datetime="2026-10-27"/ : /datetime="2026-10-20"/, slug);
   }
   // Lightspeed: geen onbevestigde maandprijzen op de aanbiederpagina. Retail € 129 maandelijks (of € 99 bij jaarbetaling) is op 27-10 gecontroleerd (tab 'Maandelijks') en staat in de vanafTekst.
   assert.ok(!/\b(129|189|269)\b|€ 29 per extra kassa/.test(readFileSync('dist/aanbieders/lightspeed/index.html', 'utf8')));
